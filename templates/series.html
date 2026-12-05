@@ -19,6 +19,7 @@
       <li><span class="format-name">Ebook and paperback</span><span class="format-state">Coming soon</span></li>
     </ul>
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
+    {% if s.get('listen_steps') %}<p class="listen-callout"><strong>Want the audiobook?</strong> Subscribe on <a href="{{ s.subscribe_url }}" rel="noopener">Substack</a> and reply to the welcome email to get a personal listening link. <a href="#listen">See how it works</a>.</p>{% endif %}
   </div>
 </section>
 
