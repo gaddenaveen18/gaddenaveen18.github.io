@@ -1,11 +1,10 @@
 ---
-draft: true
 title: Problems Return When Lessons Don't
 series: thought-experiment
 tags: ProblemSolving, Leadership, SRE, SystemsThinking, ContinuousImprovement, Reliability
 summary: A fix ends the incident. A solution ends the problem. The iceberg of recurring problems, and a 3-step pattern for fixes that hold.
-image: books/vol5-problems-return-when-lessons-dont.jpg
-image_alt: Cover of the micro-book Problems Return When Lessons Don't, from the series Thought Experiments for the Superintelligence Era.
+image: posts/problems-return-when-lessons-dont.jpg
+image_alt: Illustration for Problems Return When Lessons Don't, from the series Thought Experiments for the Superintelligence Era.
 ---
 
 Imagine you fix a problem perfectly. Six months later, it is back.

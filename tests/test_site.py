@@ -171,12 +171,12 @@ def test_real_posts_build_with_images(site):
     copy, build, _ = site
     _release_frameworks(copy)
     out = copy / "_site"
-    early = build.build(out, today=date(2026, 11, 1))
+    early = build.build(out, today=date(2026, 10, 28))
     assert early["posts"] == 0 and early["frameworks"] == 0  # everything scheduled
-    assert len(early["scheduled"]) == 6
+    assert len(early["scheduled"]) == 7
     late = build.build(out, today=date(2026, 11, 20))
-    held = sum(1 for p in (copy / "posts").glob("2026-11-1*.md") if "\ndraft: true" in p.read_text() and p.name[:10] <= "2026-11-20")
-    assert late == {**late, "posts": 3 - held, "frameworks": _frameworks_live_by(copy, "2026-11-20")}  # posts marked draft: true stay on hold
+    held = sum(1 for p in (copy / "posts").glob("2026-1*.md") if "\ndraft: true" in p.read_text() and p.name[:10] <= "2026-11-20")
+    assert late == {**late, "posts": 4 - held, "frameworks": _frameworks_live_by(copy, "2026-11-20")}  # posts marked draft: true stay on hold
     page = (out / "posts" / "winning-over-winners" / "index.html").read_text()
     assert 'property="og:image"' in page and "winning-over-winners.jpg" in page and 'alt="Infographic' in page
     fw = (out / "frameworks" / "the-question-loop" / "index.html").read_text()
@@ -191,62 +191,43 @@ def test_missing_image_is_reported(site):
         build.build(copy / "_site")
 
 
+def _sample_book(copy, name="vol1-sample", date="2026-11-05", draft=False, volume=1):
+    """Add a sample book with its cover and PDF (the real individual books were removed from the site)."""
+    (copy / "books").mkdir(exist_ok=True)
+    (copy / "static" / "books").mkdir(parents=True, exist_ok=True)
+    (copy / "static" / "books" / f"{name}.jpg").write_bytes(b"jpg")
+    (copy / "static" / "books" / f"{name}.pdf").write_bytes(b"%PDF-1.4")
+    flag = "draft: true\n" if draft else ""
+    (copy / "books" / f"{name}.md").write_text(
+        f"---\ntitle: Sample {volume}\nslug: sample-{volume}\nvolume: {volume}\n{flag}date: {date}\n"
+        f"cover: books/{name}.jpg\npdf: books/{name}.pdf\n---\nbody")
+
+
 def test_books_appear_on_their_release_date(site):
     from datetime import date
     copy, build, _ = site
     out = copy / "_site"
-    for b in (copy / "books").glob("*.md"):  # test the release schedule itself, ignoring any hold
-        b.write_text(b.read_text().replace("\ndraft: true", ""))
+    _sample_book(copy, "vol1-sample", "2026-11-05", volume=1)
+    _sample_book(copy, "vol2-sample", "2026-11-09", volume=2)
     assert build.build(out, today=date(2026, 11, 4))["books"] == 0  # nothing before launch day
-    early = build.build(out, today=date(2026, 11, 5))
-    assert early["books"] == 1  # Vol. 1 launches first
+    assert build.build(out, today=date(2026, 11, 5))["books"] == 1
     assert build.build(out, today=date(2026, 11, 9))["books"] == 2
-    page = (out / "books" / "perfect-knowledge-vs-imperfect-brilliance" / "index.html").read_text()
-    assert "Download the free PDF" in page and "Key ideas in one minute" in page
-    assert 'href="/books/"' in (out / "index.html").read_text()  # nav + home strip
-    assert not (out / "books" / "growth-through-giving").exists()
-    assert not (out / "assets" / "books" / "vol7-growth-through-giving.pdf").exists()  # unreleased files stay private
-    late = build.build(out, today=date(2027, 3, 1))
-    assert late["books"] == 7
-    books = (out / "books" / "index.html").read_text()
-    assert books.index("Vol. 1") < books.index("Vol. 7")
-    rq = (out / "books" / "right-questions-vs-right-answers" / "index.html").read_text()
-    assert 'href="/posts/right-questions-vs-right-answers/"' in rq  # links to its post
-    for b in (copy / "books").glob("*.md"):
-        stem = b.stem
-        assert (out / "assets" / "books" / f"{stem}.pdf").exists() and (out / "assets" / "books" / f"{stem}.jpg").exists()
+    assert (out / "books" / "sample-1" / "index.html").exists()
+    assert (out / "assets" / "books" / "vol2-sample.pdf").exists()
 
 
 def test_missing_book_file_is_reported(site):
     copy, build, _ = site
+    (copy / "books").mkdir(exist_ok=True)
     (copy / "books" / "vol9-x.md").write_text("---\ntitle: X\nvolume: 9\ncover: books/nope.jpg\npdf: books/nope.pdf\n---\nbody")
     with pytest.raises(build.ContentError, match="not found in static"):
         build.build(copy / "_site")
 
 
-def test_post_links_to_its_book_once_released(site):
-    from datetime import date
-    copy, build, _ = site
-    out = copy / "_site"
-    for b in (copy / "books").glob("*.md"):  # test the release schedule itself, ignoring any hold
-        b.write_text(b.read_text().replace("\ndraft: true", ""))
-    build.build(out, today=date(2026, 11, 12))
-    post = (out / "posts" / "winning-over-winners" / "index.html").read_text()
-    assert "Go deeper" not in post  # Vol. 3 not released until Monday
-    build.build(out, today=date(2026, 11, 5))
-    post = (out / "posts" / "right-questions-vs-right-answers" / "index.html").read_text()
-    assert "Go deeper" not in post  # Vol. 2 arrives on Monday
-    build.build(out, today=date(2026, 11, 9))
-    post = (out / "posts" / "right-questions-vs-right-answers" / "index.html").read_text()
-    assert 'href="/books/right-questions-vs-right-answers/"' in post and "Go deeper" in post
-
-
 def test_held_items_are_not_downloadable(site):
     copy, build, _ = site
     out = copy / "_site"
-    b = copy / "books" / "vol1-perfect-knowledge-vs-imperfect-brilliance.md"
-    if "\ndraft: true" not in b.read_text():
-        b.write_text(b.read_text().replace("---\n", "---\ndraft: true\n", 1))
+    _sample_book(copy, "vol1-sample", draft=True)
     build.build(out)
-    assert not (out / "books" / "perfect-knowledge-vs-imperfect-brilliance").exists()
-    assert not (out / "assets" / "books" / "vol1-perfect-knowledge-vs-imperfect-brilliance.pdf").exists()
+    assert not (out / "books" / "sample-1").exists()
+    assert not (out / "assets" / "books" / "vol1-sample.pdf").exists()

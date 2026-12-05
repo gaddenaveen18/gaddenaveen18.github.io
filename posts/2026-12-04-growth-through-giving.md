@@ -1,11 +1,10 @@
 ---
-draft: true
 title: Growth Through Giving
 series: thought-experiment
 tags: Leadership, Mentoring, GivingBack, Growth, Learning, FutureOfWork
 summary: Growth and giving: separate, the same, or two sides of one loop? The Infinity Loop: 7 steps to grow through giving.
-image: books/vol7-growth-through-giving.jpg
-image_alt: Cover of the micro-book Growth Through Giving, from the series Thought Experiments for the Superintelligence Era.
+image: posts/growth-through-giving.jpg
+image_alt: Illustration for Growth Through Giving, from the series Thought Experiments for the Superintelligence Era.
 ---
 
 Growth and giving: separate, the same, or two sides of one loop?

@@ -1,11 +1,10 @@
 ---
-draft: true
 title: Human Intelligence × Superintelligence
 series: thought-experiment
 tags: AI, Superintelligence, ProblemSolving, Leadership, DecisionMaking, FutureOfWork
 summary: Humans see what matters. AI sees what is hidden. Know the kind of problem, then look through both lenses.
-image: books/vol6-human-intelligence-x-superintelligence.jpg
-image_alt: Cover of the micro-book Human Intelligence × Superintelligence, from the series Thought Experiments for the Superintelligence Era.
+image: posts/human-intelligence-x-superintelligence.jpg
+image_alt: Illustration for Human Intelligence × Superintelligence, from the series Thought Experiments for the Superintelligence Era.
 ---
 
 Imagine two people facing the same problem. One has every AI tool. The other has only experience and curiosity.
