@@ -87,7 +87,7 @@
   <form class="subscribe-form" action="{{ site.substack_url }}/api/v1/free?nojs=true" method="post" target="_blank">
     <label class="visually-hidden" for="sub-email-{{ heading|length }}">Email address</label>
     <input id="sub-email-{{ heading|length }}" type="email" name="email" placeholder="Your email" required autocomplete="email">
-    <button class="button" type="submit">Subscribe free</button>
+    <button class="button" type="submit">Subscribe</button>
   </form>
   {% if 'YOUR-' not in site.linkedin_url %}<p class="subscribe-actions"><a class="button quiet" href="{{ site.linkedin_url }}" rel="me noopener">Follow on LinkedIn</a></p>{% endif %}
 </aside>
