@@ -113,13 +113,13 @@
   "ebook_note": "Ebook and paperback editions are on the way.",
   "audio_note": "Narrated by a digital version of the author’s voice.",
   "subscribe_url": "https://gaddenaveen.substack.com/subscribe",
-  "listen_title": "Get your personal listening link",
-  "listen_intro": "Series 1 is narrated by a digital version of my voice, and I can send you a personal link to add it to your Spotify library. Links are limited, one per person.",
+  "listen_title": "Launch offer: get your personal listening link",
+  "listen_intro": "To celebrate the launch, I'm giving away personal audiobook links for Series 1 to the first 100 subscribers in each language, while links last. The audiobook is narrated by a digital version of my voice, and each link adds it to your Spotify library.",
   "listen_steps": [
     "Subscribe on Substack with your email address. This also subscribes you to my newsletter, and you can unsubscribe at any time.",
     "Open the welcome email and reply with the word AUDIO and your language: English, Hindi or Telugu.",
     "I'll reply with your personal link. Replies are sent by hand, so allow a little time.",
     "Open the link, enter the email address you use for your Spotify account, and click Continue. The audiobook is added to your library."
   ],
-  "listen_note": "Each link works once and is for one person."
+  "listen_note": "Each link works once and is for one person. English, Hindi and Telugu links are available while they last."
 }
