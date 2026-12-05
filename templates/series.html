@@ -11,6 +11,7 @@
     <p class="series-actions">
       <a class="button" href="#summary">Read the ten-minute summary</a>
       {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Listen on Spotify</a>{% endif %}
+      {% if s.get('listen_steps') %}<a class="button quiet" href="#listen">Get a listening link</a>{% endif %}
     </p>
     <ul class="format-row">
       <li><span class="format-name">Summary</span><span class="format-state">Read below</span></li>
@@ -20,6 +21,21 @@
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
   </div>
 </section>
+
+
+{% if s.get('listen_steps') %}
+<section class="listen-steps" id="listen">
+  <div class="wrap narrow">
+    <h2>{{ s.listen_title }}</h2>
+    <p>{{ s.listen_intro }}</p>
+    <ol class="steps">
+      {% for st in s.listen_steps %}<li>{{ st }}</li>{% endfor %}
+    </ol>
+    <p><a class="button" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a></p>
+    <p class="series-note">{{ s.listen_note }}</p>
+  </div>
+</section>
+{% endif %}
 
 <section class="series-summary" id="summary">
   <div class="wrap narrow prose">

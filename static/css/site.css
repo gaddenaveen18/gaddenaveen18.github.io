@@ -464,3 +464,8 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .part-turn { font-style: italic; }
 .part-closing { color: var(--muted); font-style: italic; }
 .part-post { font-family: var(--sans); font-size: .95rem; font-weight: 500; }
+
+.listen-steps { padding: 1rem 0 2rem; }
+.listen-steps h2 { font-size: 1.5rem; margin-top: 0; }
+.steps { padding-left: 1.3em; margin: 1rem 0 1.5rem; font-size: 1.1rem; line-height: 1.6; }
+.steps li { margin-bottom: .6em; }
