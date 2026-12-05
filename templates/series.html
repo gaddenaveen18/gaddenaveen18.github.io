@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% set title = s.label ~ ": " ~ s.name %}
+{% set description = s.blurb %}
+{% block content %}
+<section class="page-head series-head">
+  <div class="wrap">
+    <p class="series-kicker">{{ s.kicker }}</p>
+    <h1>{{ s.name }}</h1>
+    <p class="series-question">{{ s.question }}</p>
+    <p class="page-sub books-sub">{{ s.blurb }}</p>
+    <p class="series-actions">
+      <a class="button" href="#summary">Read the ten-minute summary</a>
+      {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Listen on Spotify</a>{% endif %}
+    </p>
+    <ul class="format-row">
+      <li><span class="format-name">Summary</span><span class="format-state">Read below</span></li>
+      <li><span class="format-name">Audiobook</span><span class="format-state">{% if s.get('spotify_url') %}On Spotify{% else %}Coming soon{% endif %}</span></li>
+      <li><span class="format-name">Ebook and paperback</span><span class="format-state">Coming soon</span></li>
+    </ul>
+    {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="series-summary" id="summary">
+  <div class="wrap narrow prose">
+    <h2>The ten-minute summary</h2>
+    {% for p in s.intro %}<p>{{ p }}</p>{% endfor %}
+    <ol class="part-index">
+      {% for p in s.parts %}<li><a href="#part-{{ p.n }}"><span class="part-index-n">Part {{ p.n }}</span> {{ p.title }}</a></li>{% endfor %}
+    </ol>
+
+    {% for p in s.parts %}
+    <article class="part" id="part-{{ p.n }}">
+      <p class="part-kicker">Part {{ p.n }} of {{ s.parts|length }}</p>
+      <h3>{{ p.title }}</h3>
+      <p class="part-label">The thought experiment</p>
+      <p class="part-experiment">{{ p.experiment }}</p>
+      <p class="part-label">The idea</p>
+      <p>{{ p.idea }}</p>
+      <p class="part-flow">{{ p.flow }}</p>
+      <p class="part-label">{{ p.note_label }}</p>
+      <p>{{ p.note }}</p>
+      <p class="part-line">{{ p.line }}</p>
+      <p class="part-label">Your turn</p>
+      <p class="part-turn">{{ p.turn }}</p>
+      <p class="part-closing">{{ p.closing }}</p>
+      <p class="part-post"><a href="{{ base }}/posts/{{ p.post }}/">Read the post for this part <span aria-hidden="true">→</span></a></p>
+    </article>
+    {% endfor %}
+
+    <h2>{{ s.thread_title }}</h2>
+    {% for t in s.thread %}<p>{{ t }}</p>{% endfor %}
+    <p class="part-closing">{{ s.thread_close }}</p>
+
+    <h2>Continue the journey</h2>
+    <p>{% if s.get('spotify_url') %}Listen to the full audiobook on <a href="{{ s.spotify_url }}" rel="noopener">Spotify</a>. {% endif %}{{ s.get('ebook_note', '') }}</p>
+    <p class="series-note">{{ s.get('audio_note', '') }}</p>
+    <p class="more"><a href="{{ base }}/books-audio/">All books and audio</a></p>
+  </div>
+</section>
+{% endblock %}

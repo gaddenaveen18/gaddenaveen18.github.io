@@ -432,3 +432,35 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 /* Home link appears only on phone-width screens, where the menu wraps under the name */
 .masthead nav .nav-home { display: none; }
 @media (max-width: 720px) { .masthead nav .nav-home { display: inline-block; } }
+
+/* ---------- series (Books & Audio) ---------- */
+.series-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.series-card a { display: grid; gap: .4rem; padding: 1.6rem 1.7rem; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; color: inherit; text-decoration: none; }
+.series-card a:hover { border-color: var(--accent); }
+.series-card-label { font-family: var(--sans); font-size: .85rem; font-weight: 600; color: var(--accent); }
+.series-card-title { font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+.series-card-q { color: var(--muted); font-style: italic; }
+.series-card-formats { font-family: var(--sans); font-size: .9rem; color: var(--muted); }
+.series-more { color: var(--muted); font-family: var(--sans); font-size: .95rem; margin-top: 1.5rem; }
+.series-head h1 { max-width: 40rem; }
+.series-question { font-size: 1.35rem; font-style: italic; line-height: 1.5; color: var(--ink); max-width: 36rem; margin: .5rem 0 1rem; }
+.series-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 1.25rem; }
+.format-row { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-family: var(--sans); font-size: .9rem; }
+.format-row li { display: grid; gap: .1rem; }
+.format-name { font-weight: 600; }
+.format-state { color: var(--muted); }
+.series-note { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin: 0; }
+.series-summary { padding: 2rem 0 3rem; }
+.part-index { list-style: none; padding: 0; margin: 1.5rem 0 2.5rem; font-size: 1.05rem; }
+.part-index li { margin-bottom: .45em; }
+.part-index-n { font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--accent); margin-right: .5rem; }
+.part { padding: 2rem 0 1rem; border-top: 1px solid var(--rule); }
+.part h3 { margin-top: .2rem; font-size: 1.6rem; line-height: 1.25; }
+.part-kicker { font-family: var(--sans); font-size: .85rem; font-weight: 600; color: var(--accent); margin: 0; }
+.part-label { font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 1.4em 0 .3em; }
+.part-experiment { font-size: 1.3rem; font-style: italic; line-height: 1.5; }
+.part-flow { font-family: var(--sans); font-size: .95rem; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: .7rem .9rem; }
+.part-line { font-weight: 600; }
+.part-turn { font-style: italic; }
+.part-closing { color: var(--muted); font-style: italic; }
+.part-post { font-family: var(--sans); font-size: .95rem; font-weight: 500; }

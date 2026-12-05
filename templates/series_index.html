@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set title = "Books & Audio" %}
+{% set description = "Books and audio by " ~ site.author ~ ": short thought experiments to read and to listen to, one series at a time." %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Books &amp; Audio</h1>
+    <p class="page-sub books-sub">One series at a time. Each series gathers its short thought experiments into one book and one audiobook, with a ten-minute summary you can start with.</p>
+  </div>
+</section>
+<section class="books">
+  <div class="wrap">
+    <ul class="series-list">
+      {% for s in series_list %}
+      <li class="series-card">
+        <a href="{{ base }}/books-audio/{{ s.slug }}/">
+          <span class="series-card-label">{{ s.label }}</span>
+          <span class="series-card-title">{{ s.name }}</span>
+          <span class="series-card-q">{{ s.question }}</span>
+          <span class="series-card-formats">Summary · Audio{% if s.get('ebook_note') %} · Ebook and paperback coming soon{% endif %}</span>
+          <span class="offer-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="series-more">More series are on the way.</p>
+  </div>
+</section>
+{% endblock %}

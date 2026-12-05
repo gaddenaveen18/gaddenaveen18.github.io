@@ -193,6 +193,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     if audiobook_catalog.get("hidden"):
         audiobook_catalog = {}  # page held: set "hidden": false in audiobooks.json to show it again
     pages = load_folder(ROOT / "pages", "page")
+    series_list = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "series").glob("*.json"))] if (ROOT / "series").exists() else []
     series_label = cfg.get("series_label", "")
     series_posts = [p for p in posts if p.meta.get("series") == "thought-experiment"]
 
@@ -225,7 +226,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     env.filters["date"] = format_date
     env.globals.update(cos=math.cos, sin=math.sin, topic_colors=topic_colors)
     env.globals.update(site=cfg, base=base, site_url=site_url, series_label=series_label,
-                       nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), year=datetime.now().year)
+                       nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), nav_series=bool(series_list), year=datetime.now().year)
 
     if out.exists():
         shutil.rmtree(out)
@@ -249,11 +250,20 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         write("/frameworks/", "coming_soon.html", heading="Frameworks", note=cfg["frameworks_coming_soon"])
     for f in frameworks:
         write(f.url, "framework.html", item=f)
-    if books:
+    if series_list:
+        write("/books-audio/", "series_index.html", series_list=series_list)
+        for s in series_list:
+            write(f"/books-audio/{s['slug']}/", "series.html", s=s)
+        # the old Books and Audiobooks addresses now lead to the combined page
+        write("/books/", "redirect.html", to="/books-audio/", to_title="Books & Audio")
+        write("/audiobooks/", "redirect.html", to="/books-audio/", to_title="Books & Audio")
+    elif books:
         write("/books/", "books.html", books=books)
     elif cfg.get("books_coming_soon"):
         write("/books/", "coming_soon.html", heading="Books", note=cfg["books_coming_soon"])
-    if audiobook_catalog.get("series"):
+    if series_list:
+        pass  # handled above: /audiobooks/ redirects to /books-audio/
+    elif audiobook_catalog.get("series"):
         write("/audiobooks/", "audiobooks.html", audiobook_catalog=audiobook_catalog)
     elif cfg.get("audiobooks_coming_soon"):
         write("/audiobooks/", "coming_soon.html", heading="Audiobooks", note=cfg["audiobooks_coming_soon"])
@@ -264,11 +274,12 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     write("/search/", "search.html")
     index = [{"kind": kind, "title": i.title, "url": base + i.url, "topic": i.meta.get("topic", ""), "summary": i.excerpt}
              for kind, group in (("Framework", frameworks), ("Book", books), ("Post", posts)) for i in group]
+    index += [{"kind": "Series", "title": f"{s['label']}: {s['name']}", "url": f"{base}/books-audio/{s['slug']}/", "topic": "", "summary": s["blurb"]} for s in series_list]
     (out / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     write("404.html", "404.html")
     write("feed.xml", "feed.xml", posts=posts[:30],
           updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    write("sitemap.xml", "sitemap.xml", urls=["/", "/posts/"] + (["/frameworks/"] if frameworks or cfg.get("frameworks_coming_soon") else []) + (["/books/"] if books or cfg.get("books_coming_soon") else []) + (["/audiobooks/"] if audiobook_catalog.get("series") or cfg.get("audiobooks_coming_soon") else []) + [i.url for i in posts + frameworks + books + pages],
+    write("sitemap.xml", "sitemap.xml", urls=["/", "/posts/"] + (["/books-audio/"] + [f"/books-audio/{s['slug']}/" for s in series_list] if series_list else []) + (["/frameworks/"] if frameworks or cfg.get("frameworks_coming_soon") else []) + (["/books/"] if books or cfg.get("books_coming_soon") else []) + (["/audiobooks/"] if audiobook_catalog.get("series") or cfg.get("audiobooks_coming_soon") else []) + [i.url for i in posts + frameworks + books + pages],
           lastmod={i.url: i.date.isoformat() for i in posts + frameworks + books if i.date})
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")

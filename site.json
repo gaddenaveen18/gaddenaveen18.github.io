@@ -68,18 +68,10 @@
       "role": "The shape"
     },
     {
-      "title": "Books",
-      "text": "Short books that go deeper, with space to write your own answers and a closing poem.",
-      "url": "/books/",
-      "soon_key": "books_coming_soon",
+      "title": "Books & Audio",
+      "text": "Short books that go deeper, with space to write your own answers and a closing poem, and audio to listen to on a walk, a drive or a commute.",
+      "url": "/books-audio/",
       "role": "The conversation"
-    },
-    {
-      "title": "Audio editions",
-      "text": "The same ideas, narrated for a walk, a drive or a commute. English first, with more languages to follow.",
-      "url": "/audiobooks/",
-      "soon_key": "audiobooks_coming_soon",
-      "role": "To listen"
     }
   ],
   "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it."

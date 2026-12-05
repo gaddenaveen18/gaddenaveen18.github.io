@@ -1,0 +1,115 @@
+{
+  "slug": "series-1",
+  "label": "Series 1",
+  "name": "Thought Experiments for the Superintelligence Era",
+  "kicker": "A Thought Experiment Series · Series 1",
+  "question": "If intelligence becomes abundant, what becomes more valuable?",
+  "blurb": "Seven short thought experiments that follow the answer from better questions to originality, ownership, lasting fixes, collaboration with AI, and giving.",
+  "spotify_url": "https://open.spotify.com/show/6maPpm3fTxMIpRNmXzytMm",
+  "intro": [
+    "I started with a simple question: if intelligence becomes abundant, what becomes more valuable?",
+    "The answer kept moving. From knowledge to questions. From questions to originality. From originality to ownership. From ownership to learning. From learning to collaboration. And eventually, to giving.",
+    "This summary gives you the heart of each of the seven thought experiments in about a page each. Read it in ten minutes, in order or out of order. Each part opens with a question, and none of them pretends to close it.",
+    "Every part ends with a “Your turn” question. Keep a pen nearby."
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "title": "Perfect Knowledge vs. Imperfect Brilliance",
+      "post": "perfect-knowledge-vs-imperfect-brilliance",
+      "experiment": "If intelligence never made a wrong turn, what discoveries might it never make?",
+      "idea": "Mistakes do not create discovery. Attention does. An error interrupts us, curiosity turns the interruption into a question, and an experiment turns the question into a discovery, which begins the cycle again. Engineering shows it everywhere: buildings that sway survive earthquakes, and networks with redundant paths survive failure. Even a weekly alert is a small discovery waiting to happen: most people silence it, curiosity asks why it fires at that hour, and the answer turns out to be a hidden dependency nobody knew about.",
+      "flow": "Mistake → Curiosity → Experiment → Discovery → Better questions",
+      "note_label": "In my experience",
+      "note": "A failure handled well leaves behind a better runbook, a sharper alert, and a team that is a little wiser than before.",
+      "line": "Superintelligence expands knowledge. Human intelligence expands possibility.",
+      "turn": "What belief do I hold mainly because it is familiar?",
+      "closing": "Not perfect, but Present. Not certain, but Curious. Not always Right, but always Learning."
+    },
+    {
+      "n": 2,
+      "title": "Right Questions vs. Right Answers",
+      "post": "right-questions-vs-right-answers",
+      "experiment": "How fast would a perfect answer take you somewhere you never meant to go?",
+      "idea": "Answers are becoming abundant, so the value moves to the question. Questions are the mechanism; better decisions are the outcome. Good decisions come from a loop, not a line, and every turn should leave you asking something better. Great teams climb a ladder of questions: What broke? What changed? What would have caught this sooner? What would make this impossible?",
+      "flow": "Question → Understanding → Options → Ownership → Action → Outcome → Better Question",
+      "note_label": "In my experience",
+      "note": "Responding fast to what broke keeps things running. Asking what would make it impossible keeps them running for years. Lasting reliability comes from the second question.",
+      "line": "Answers close a discussion. Questions expand a future.",
+      "turn": "Is this the right question, or just the easiest one to answer?",
+      "closing": "Not the fastest Answer, but the Right Question."
+    },
+    {
+      "n": 3,
+      "title": "Winning Over Winners",
+      "post": "winning-over-winners",
+      "experiment": "When everyone has the same superintelligence, how do you stand out?",
+      "idea": "Intelligence is the baseline, not the edge. The edge moves to what intelligence alone cannot supply: knowing what matters, imagining what is original, and proving you can be trusted. People do not choose the smartest. They choose the one they trust.",
+      "flow": "Reality → Requirements → Ideas → Credibility → Winning Over Winners",
+      "note_label": "From the field",
+      "note": "Talent gets you noticed. Dependability gets you trusted.",
+      "line": "Originality makes you different. Credibility makes you trusted. Together they create preference.",
+      "turn": "What do the people we serve need that they have not said?",
+      "closing": "Not the smartest, but the most Original. Not the loudest, but the most Dependable."
+    },
+    {
+      "n": 4,
+      "title": "Employee by Title, Entrepreneur by Mindset",
+      "post": "employee-by-title-entrepreneur-by-mindset",
+      "experiment": "Two people share a title, a desk and a job description. One keeps things running, the other moves things forward. What makes the difference?",
+      "idea": "A title is given. A mindset is chosen. Being entrepreneurial is about how we think, not about starting a company. Ownership widens your radius of impact, and it shows up in small daily choices: notice a problem as an opening, ask what would make it better, act without waiting for permission to care, share what you learn, and treat every result as input for the next attempt.",
+      "flow": "Notice → Ask → Act → Share → Learn",
+      "note_label": "In my experience",
+      "note": "Ownership is contagious: one person who cares about the result raises the whole team.",
+      "line": "You don’t need to own the company to own the outcome.",
+      "turn": "What problem around me could I decide is mine?",
+      "closing": "Not a bigger title, but a bigger Radius."
+    },
+    {
+      "n": 5,
+      "title": "Problems Return When Lessons Don’t",
+      "post": "problems-return-when-lessons-dont",
+      "experiment": "Why do good solutions keep bringing back the same problems?",
+      "idea": "A fix removes the visible issue. A solution removes the conditions that created it. Lasting resolutions follow three steps: name the friction precisely, weigh a quick fix against a strategic pivot and a structural rebuild, then build the action into the system with an owner and a date, so it holds without heroics. Simplify, verify, write it down, and make it part of the standard. A clinic shows how it works. Waiting times kept growing because doctors spent appointments charting history. Adding five minutes between slots was only a quick fix. The lasting fix was adding history confirmation to the nurse’s intake checklist, a step already happening for vitals, so it created no new workflow and held without anyone remembering.",
+      "flow": "Name it → Weigh it → Build it in → Still holding",
+      "note_label": "In my experience",
+      "note": "Standards outlast the people who wrote them.",
+      "line": "Relief is not resolution.",
+      "turn": "Six months from now, what signal will show the fix still works?",
+      "closing": "Not the fastest fix, but the one that Holds."
+    },
+    {
+      "n": 6,
+      "title": "Human Intelligence × Superintelligence",
+      "post": "human-intelligence-x-superintelligence",
+      "experiment": "One person has every AI tool. The other has only experience and curiosity. Five years later, who has solved more important problems?",
+      "idea": "The one who learns to use both. Start by knowing the kind of problem: clear (follow what works), layered (study, then decide), living (try small, learn fast), or tangled (align first, then solve). The human view sees many dimensions at once: people, process, behavior, time, risk, system. The AI view sees depth no person can hold. Together they make a solution map: the root cause, the real options, and the impact of each.",
+      "flow": "Problem → Kind → Human view × AI view → Solution → Act, measure, learn, refine",
+      "note_label": "In my experience",
+      "note": "Data stopped me from trusting my gut too fast. Judgment stopped me from trusting the numbers too far.",
+      "line": "AI sees what is hidden. Humans decide what matters.",
+      "turn": "What kind of problem is this, and which human dimension am I missing?",
+      "closing": "Not human or machine, but Together."
+    },
+    {
+      "n": 7,
+      "title": "Growth Through Giving",
+      "post": "growth-through-giving",
+      "experiment": "Imagine you teach someone everything you know, and years later they are teaching you. Who gave, and who grew?",
+      "idea": "Growth and giving are two sides of one loop. Your ordinary is someone else’s breakthrough. Know what you have, step outside your routine, give a specific skill that can be used tomorrow, step into someone else’s world and listen more than you advise, build bonds that outlast the project, then reflect and reinvest what you learned as your next gift.",
+      "flow": "Give → Learn → Grow → Give again",
+      "note_label": "In my experience",
+      "note": "When I first arrived in Scotland, I struggled even to understand the accent. Then I found people who patiently guided me. They gave their time with nothing to gain. What they gave me, I try to pass on.",
+      "line": "Give something specific enough to be used tomorrow.",
+      "turn": "What specific, usable skill could I give this month, and to whom?",
+      "closing": "Not vague goodwill, but a usable Skill. Not a single act, but a Loop."
+    }
+  ],
+  "thread_title": "One journey, seven stops",
+  "thread": [
+    "Knowledge became questions. Questions became originality. Originality became ownership. Ownership became lasting fixes. Lasting fixes became collaboration with AI. And collaboration became giving. Run the loop enough times, and giving back stops being something you schedule. It becomes how you grow."
+  ],
+  "thread_close": "The next question is waiting.",
+  "ebook_note": "Ebook and paperback editions are on the way.",
+  "audio_note": "Narrated by a digital version of the author’s voice."
+}
