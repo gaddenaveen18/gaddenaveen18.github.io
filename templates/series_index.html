@@ -20,6 +20,12 @@
           <span class="series-card-formats">Summary · Audio{% if s.get('ebook_note') %} · Ebook and paperback coming soon{% endif %}</span>
           <span class="offer-go" aria-hidden="true">→</span>
         </a>
+        <div class="series-actions">
+          {% if s.get('spotify_url') %}<a class="button" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="full-audio-{{ s.slug }}" data-goatcounter-title="Full Audio: {{ s.label }}">Full Audio</a>{% endif %}
+          {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="summary-youtube-{{ s.slug }}" data-goatcounter-title="Summary YouTube: {{ s.label }}">Summary on YouTube</a>{% endif %}
+          {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener" data-goatcounter-click="summary-spotify-{{ s.slug }}" data-goatcounter-title="Summary Spotify: {{ s.label }}">Summary on Spotify</a>{% endif %}
+          {% if s.get('ebook_note') %}<span class="series-books-soon">Books: coming soon</span>{% endif %}
+        </div>
       </li>
       {% endfor %}
     </ul>
