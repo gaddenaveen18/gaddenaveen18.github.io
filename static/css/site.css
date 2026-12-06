@@ -482,3 +482,9 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .subscribe-note { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; flex-basis: 100%; }
 .get-full { background: var(--soft, #e8eef6); border-radius: 10px; padding: 1.4rem 1.6rem; margin: 2.5rem 0 1rem; }
 .get-full h2 { margin-top: 0; }
+
+/* ---------- home: world strip ---------- */
+.world-strip { padding: 0 0 2.5rem; }
+.world-strip figure { margin: 0; }
+.world-strip img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 18px 40px rgba(13,20,34,.2); }
+@media (max-width: 560px) { .world-strip { padding-bottom: 1.5rem; } .world-strip img { border-radius: 6px; } }
