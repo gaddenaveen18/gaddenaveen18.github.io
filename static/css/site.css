@@ -483,8 +483,15 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .get-full { background: var(--soft, #e8eef6); border-radius: 10px; padding: 1.4rem 1.6rem; margin: 2.5rem 0 1rem; }
 .get-full h2 { margin-top: 0; }
 
-/* ---------- home: world strip ---------- */
-.world-strip { padding: 0 0 2.5rem; }
+/* ---------- home: world map (top on desktop, below intro on phones) ---------- */
+.world-top { display: none; }
+.world-strip { padding: .5rem 0 2rem; }
 .world-strip figure { margin: 0; }
-.world-strip img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 18px 40px rgba(13,20,34,.2); }
-@media (max-width: 560px) { .world-strip { padding-bottom: 1.5rem; } .world-strip img { border-radius: 6px; } }
+.world-strip img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 12px 28px rgba(13,20,34,.18); }
+@media (min-width: 821px) {
+  .world-top { display: block; line-height: 0; background: #0b1226; }
+  .world-top img { display: block; width: 100%; height: auto; max-height: min(13.75rem, 24vh); object-fit: cover; object-position: center; }
+  .world-strip { display: none; }
+  .masthead { position: sticky; top: 0; z-index: 20; background: var(--paper); }
+  .intro-hero { padding-top: 2.75rem; }
+}

@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 {% from "_macros.html" import post_row, question_loop, card, subscribe_box %}
+{% block above_header %}
+<div class="world-top">
+  <img src="{{ base }}/assets/art/world-wide.jpg" srcset="{{ base }}/assets/art/world-wide-sm.jpg 1000w, {{ base }}/assets/art/world-wide.jpg 2000w" sizes="100vw" width="2000" height="305" alt="A map of the world at night with India, Scotland and the United States glowing gold, joined by a thread of light" fetchpriority="high">
+</div>
+{% endblock %}
 {% block content %}
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
@@ -75,7 +80,7 @@
 <section class="world-strip" aria-label="India, Scotland and the United States">
   <div class="wrap">
     <figure>
-      <img src="{{ base }}/assets/art/world-banner.jpg" srcset="{{ base }}/assets/art/world-banner-sm.jpg 900w, {{ base }}/assets/art/world-banner.jpg 1800w" sizes="(max-width: 900px) 100vw, 72rem" width="1800" height="343" alt="A map of the world at night with India, Scotland and the United States glowing gold, joined by a thread of light" loading="lazy">
+      <img src="{{ base }}/assets/art/world-banner.jpg" srcset="{{ base }}/assets/art/world-banner-sm.jpg 900w, {{ base }}/assets/art/world-banner.jpg 1800w" sizes="100vw" width="1800" height="343" alt="" loading="lazy">
     </figure>
   </div>
 </section>
