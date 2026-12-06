@@ -9,13 +9,13 @@
     <p class="series-question">{{ s.question }}</p>
     <p class="page-sub books-sub">{{ s.blurb }}</p>
     <p class="series-actions">
-      <a class="button" href="#summary">Read the ten-minute summary</a>
-      {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Listen on Spotify</a>{% endif %}
-      {% if s.get('listen_steps') %}<a class="button quiet" href="#listen">Get a listening link</a>{% endif %}
+      {% if s.get('spotify_url') %}<a class="button" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Full audiobook on Spotify</a>{% endif %}
+      <a class="button quiet" href="#summary">Read the ten-minute summary</a>
+      {% if s.get('listen_steps') %}<a class="button quiet" href="#listen">Launch offer: first 100 listeners</a>{% endif %}
     </p>
     <ul class="format-row">
-      <li><span class="format-name">Summary</span><span class="format-state">Read below</span></li>
-      <li><span class="format-name">Audiobook</span><span class="format-state">{% if s.get('spotify_url') %}On Spotify{% else %}Coming soon{% endif %}</span></li>
+      <li><span class="format-name">Ten-minute summary</span><span class="format-state"><a href="#summary">Read below</a>{% if s.get('summary_spotify_url') %} · <a href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download PDF</a>{% endif %}</span></li>
+      <li><span class="format-name">Full audiobook</span><span class="format-state">{% if s.get('spotify_url') %}On Spotify{% else %}Coming soon{% endif %}</span></li>
       <li><span class="format-name">Ebook and paperback</span><span class="format-state">Coming soon</span></li>
     </ul>
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
@@ -69,8 +69,12 @@
     {% for t in s.thread %}<p>{{ t }}</p>{% endfor %}
     <p class="part-closing">{{ s.thread_close }}</p>
 
-    <h2>Continue the journey</h2>
-    <p>{% if s.get('spotify_url') %}Listen to the full audiobook on <a href="{{ s.spotify_url }}" rel="noopener">Spotify</a>. {% endif %}{{ s.get('ebook_note', '') }}</p>
+    <div class="get-full">
+      <h2>Get the full book</h2>
+      <p>The summary gives you the question behind each part. The full edition gives you the journey: seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers.</p>
+      <p class="series-actions">{% if s.get('spotify_url') %}<a class="button" href="{{ s.spotify_url }}" rel="noopener">Full audiobook on Spotify</a>{% endif %}</p>
+      <p class="series-note">{{ s.get('ebook_note', '') }}</p>
+    </div>
     <p class="series-note">{{ s.get('audio_note', '') }}</p>
     <p class="more"><a href="{{ base }}/books-audio/">All books and audio</a></p>
   </div>

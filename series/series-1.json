@@ -124,5 +124,6 @@
     "Wait for my reply with your personal link. It will come soon.",
     "Open the link, enter the email address you use for your Spotify account, and click Continue. The audiobook is added to your library."
   ],
-  "listen_note": "Each link works once and is for one person. English, Hindi and Telugu links are available while they last."
+  "listen_note": "Each link works once and is for one person. English, Hindi and Telugu links are available while they last.",
+  "summary_pdf": "series/Series1_Ten-Minute_Summary.pdf"
 }
