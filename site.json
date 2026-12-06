@@ -44,8 +44,7 @@
   "audiobooks_coming_soon": "Audio editions of the books are on the way: the same conversations, narrated, so you can listen on a walk, a drive or a commute. English first, with more languages to follow.",
   "frameworks_coming_soon": "Frameworks from the books are on the way, each released alongside its book.",
   "about_bio": [
-    "Learning across India, Scotland and the United States taught me that the same problem looks different depending on where you stand. So I collect perspectives, and turn them into short books.",
-    "They aren’t lectures. Each one is a short conversation: I share what I’ve noticed, ask you a question, and leave space on the page for your answer. And every book ends with a poem, because some ideas only land when they’re felt."
+    "My books aren’t lectures. Each one is a short conversation: I share what I’ve noticed, ask you a question, and leave space on the page for your answer. And every book ends with a poem, because some ideas only land when they’re felt."
   ],
   "about_poem": [
     "The engineer in me builds the question.",
@@ -74,5 +73,41 @@
       "role": "The conversation"
     }
   ],
-  "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it."
+  "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it.",
+  "intro_verse": [
+    "Three languages taught me ways of saying.",
+    "Four fields of study taught me ways of thinking.",
+    "Three countries taught me ways of living.",
+    "Together, they taught me to see from more than one place.",
+    "Here, I share what I see, and ask what you see."
+  ],
+  "intro_line": "Two decades of keeping large systems running, now shared as short posts, practical frameworks and books that read like conversations.",
+  "about_story": [
+    [
+      "I speak three languages.",
+      "Telugu, Hindi, English:",
+      "three ways of saying one thing."
+    ],
+    [
+      "I studied four fields.",
+      "Machines, oil and gas, assets, information systems:",
+      "four ways of thinking about one problem."
+    ],
+    [
+      "I have lived in three countries.",
+      "India, where I began.",
+      "Scotland, where I learned.",
+      "The United States, where I built a career and a home:",
+      "three ways of living one life."
+    ],
+    [
+      "Ways of saying, ways of thinking, ways of living.",
+      "Together they don’t hand me answers.",
+      "They hand me perspectives,",
+      "and perspectives lead to better questions."
+    ],
+    [
+      "Part engineer. Part poet. Always curious."
+    ]
+  ]
 }

@@ -9,7 +9,10 @@
       {% set accent = site.get('tagline_accent', '') %}
       <p class="intro-lede">{% if site.get('photo') and accent and accent in site.tagline %}{{ site.tagline.split(accent)[0] }}<em class="lede-accent">{{ accent }}</em>{{ site.tagline.split(accent, 1)[1] }}{% else %}{{ site.tagline }}{% endif %}</p>
       {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
-      {% if site.get('photo') and site.get('short_bio') %}
+      {% if site.get('photo') and site.get('intro_verse') %}
+      <p class="intro-verse">{% for line in site.intro_verse %}<span class="vl">{{ line }}</span>{% endfor %}</p>
+      {% if site.get('intro_line') %}<p class="intro-body">{{ site.intro_line }}</p>{% endif %}
+      {% elif site.get('photo') and site.get('short_bio') %}
       <p class="intro-body">{{ site.short_bio }}</p>
       {% else %}
       <p class="intro-body">I write <em>{{ series_label }}</em>, a series I publish from time to time: one idea about leadership, engineering or work, examined from a different angle. This site keeps every post, framework and book in one place.</p>

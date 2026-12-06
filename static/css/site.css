@@ -473,3 +473,9 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .steps { padding-left: 1.3em; margin: 1rem 0 1.5rem; font-size: 1.1rem; line-height: 1.6; }
 .steps li { margin-bottom: .6em; }
 .listen-callout { font-family: var(--sans); font-size: .95rem; background: var(--accent-soft); border-radius: 6px; padding: .9rem 1.1rem; margin: 1.25rem 0 0; max-width: 40rem; }
+
+/* Poetic intro (homepage) and story (About) */
+.intro-verse { font: 1.07rem/1.65 var(--serif); color: var(--ink); max-width: 36rem; margin: 0 0 1rem; }
+.about-story { font: 1.3rem/1.6 var(--serif); color: var(--ink); margin: 0 0 1.1em; }
+.intro-verse .vl, .about-story .vl { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+@media (max-width: 560px) { .intro-verse { font-size: 1.06rem; } .about-story { font-size: 1.15rem; } }
