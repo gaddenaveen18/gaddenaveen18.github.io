@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% from "_macros.html" import post_row, question_loop, card, subscribe_box %}
-{% block above_header %}
-<div class="world-top">
-  <img src="{{ base }}/assets/art/world-wide.jpg" srcset="{{ base }}/assets/art/world-wide-sm.jpg 1000w, {{ base }}/assets/art/world-wide.jpg 2000w" sizes="100vw" width="2000" height="367" alt="A map of the world at night with India, Scotland and the United States glowing gold, joined by a thread of light" fetchpriority="high">
+{% block header_class %} masthead-map{% endblock %}
+{% block header_bg %}
+<div class="world-bg" aria-hidden="true">
+  <img src="{{ base }}/assets/art/world-wide.jpg" srcset="{{ base }}/assets/art/world-wide-sm.jpg 1000w, {{ base }}/assets/art/world-wide.jpg 2000w" sizes="100vw" width="2000" height="367" alt="" fetchpriority="high">
 </div>
 {% endblock %}
 {% block content %}
@@ -74,14 +75,6 @@
       <span class="figure-caption">{{ loop_fw[0].title }}, a framework from the series</span>
     </a>
     {% endif %}
-  </div>
-</section>
-
-<section class="world-strip" aria-label="India, Scotland and the United States">
-  <div class="wrap">
-    <figure>
-      <img src="{{ base }}/assets/art/world-banner.jpg" srcset="{{ base }}/assets/art/world-banner-sm.jpg 900w, {{ base }}/assets/art/world-banner.jpg 1800w" sizes="100vw" width="1800" height="343" alt="" loading="lazy">
-    </figure>
   </div>
 </section>
 

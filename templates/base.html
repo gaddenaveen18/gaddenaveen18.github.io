@@ -39,8 +39,8 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  {% block above_header %}{% endblock %}
-  <header class="masthead">
+  <header class="masthead{% block header_class %}{% endblock %}">
+    {% block header_bg %}{% endblock %}
     <div class="wrap masthead-inner">
       <a class="name brand" href="{{ base }}/" aria-label="{{ site.title }}, home">
         <img class="brand-mark" src="{{ base }}/assets/favicon-192.png" alt="" width="38" height="38">
