@@ -488,11 +488,14 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .masthead-map .masthead-inner { order: 1; }
 .masthead-map .world-bg { order: 2; display: block; line-height: 0; background: #0b1226; }
 .masthead-map .world-bg img { display: block; width: 100%; height: auto; max-height: 100px; object-fit: cover; }
+.world-mi { display: none; }
+.world-fig { position: relative; }
 @media (min-width: 821px) {
   .masthead-map { display: block; position: relative; background: #0b1226; border-bottom: 0; min-height: 14rem; overflow: hidden; }
   .masthead-map .world-bg { display: flex; justify-content: center; position: absolute; inset: 0; background: none; }
-  .masthead-map .world-bg img { height: 100%; width: auto; max-width: 100%; max-height: none; object-fit: fill; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
-  .masthead-map::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 7.5rem; background: linear-gradient(to bottom, rgba(8,13,28,.94), rgba(8,13,28,.55) 55%, rgba(8,13,28,0)); pointer-events: none; }
+  .world-fig { height: 100%; max-width: 100%; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+  .world-fig::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 7.5rem; z-index: 0; background: linear-gradient(to bottom, rgba(8,13,28,.94), rgba(8,13,28,.55) 55%, rgba(8,13,28,0)); pointer-events: none; }
+  .masthead-map .world-bg img { height: 100%; width: auto; max-width: 100%; max-height: none; object-fit: fill; }
   .masthead-map .masthead-inner { position: relative; z-index: 2; align-items: flex-start; padding-top: .9rem; }
   .masthead-map .brand, .masthead-map .brand-name { color: #fff; }
   .masthead-map .brand-motto { color: #f3d9a4; opacity: 1; }
@@ -507,3 +510,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .masthead nav a.nav-subscribe:hover { background: var(--accent); color: #fff; filter: brightness(1.12); }
 @media (min-width: 821px) { .masthead-map nav a.nav-subscribe { background: #f3d9a4; color: #0b1226; text-shadow: none; } .masthead-map nav a.nav-subscribe:hover { background: #f3d9a4; color: #0b1226; } }
 @media (max-width: 480px) { .masthead nav { gap: 0; font-size: .9rem; } .masthead nav a { padding: .35rem .42rem; } .masthead nav a.nav-subscribe { padding: .3rem .8rem; margin-left: .2rem; } }
+@media (min-width: 821px) {
+  .world-mi { display: block; position: absolute; transform: translateX(-50%); z-index: 1; font: 600 .78rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .04em; color: #ffeec8; text-shadow: 0 1px 4px rgba(5,8,20,.9), 0 0 10px rgba(5,8,20,.8); white-space: nowrap; }
+}
