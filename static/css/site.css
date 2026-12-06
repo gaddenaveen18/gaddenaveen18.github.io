@@ -501,3 +501,9 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
   .masthead-map nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 #f3d9a4; }
   .intro-hero { padding-top: 2.75rem; }
 }
+
+/* ---------- menu: Subscribe pill ---------- */
+.masthead nav a.nav-subscribe { background: var(--accent); color: #fff; font-weight: 600; border-radius: 999px; padding: .35rem .95rem; margin-left: .35rem; box-shadow: none; }
+.masthead nav a.nav-subscribe:hover { background: var(--accent); color: #fff; filter: brightness(1.12); }
+@media (min-width: 821px) { .masthead-map nav a.nav-subscribe { background: #f3d9a4; color: #0b1226; text-shadow: none; } .masthead-map nav a.nav-subscribe:hover { background: #f3d9a4; color: #0b1226; } }
+@media (max-width: 480px) { .masthead nav { gap: 0; font-size: .9rem; } .masthead nav a { padding: .35rem .42rem; } .masthead nav a.nav-subscribe { padding: .3rem .8rem; margin-left: .2rem; } }
