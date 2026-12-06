@@ -490,7 +490,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .world-strip img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 12px 28px rgba(13,20,34,.18); }
 @media (min-width: 821px) {
   .world-top { display: block; line-height: 0; background: #0b1226; }
-  .world-top img { display: block; width: 100%; height: auto; max-height: min(13.75rem, 24vh); object-fit: cover; object-position: center; }
+  .world-top img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(13.75rem, 24vh); margin: 0 auto; -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
   .world-strip { display: none; }
   .masthead { position: sticky; top: 0; z-index: 20; background: var(--paper); }
   .intro-hero { padding-top: 2.75rem; }
