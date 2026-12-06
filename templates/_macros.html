@@ -77,18 +77,17 @@
 </div>
 {% endmacro %}
 
-{% macro subscribe_box(heading="Get the next one in your inbox") %}
+{% macro subscribe_box(heading="Get updates by email") %}
 {% if site.get('substack_url') %}
 <aside class="subscribe">
   <div class="subscribe-text">
     <p class="subscribe-title">{{ heading }}</p>
     <p class="subscribe-sub">{{ site.get('subscribe_line', 'One email when something new is published. No spam, unsubscribe anytime.') }}</p>
   </div>
-  <form class="subscribe-form" action="{{ site.substack_url }}/api/v1/free?nojs=true" method="post" target="_blank">
-    <label class="visually-hidden" for="sub-email-{{ heading|length }}">Email address</label>
-    <input id="sub-email-{{ heading|length }}" type="email" name="email" placeholder="Your email" required autocomplete="email">
-    <button class="button" type="submit">Subscribe</button>
-  </form>
+  <div class="subscribe-form">
+    <a class="button" href="{{ site.substack_url }}/subscribe" rel="noopener" data-goatcounter-click="subscribe-substack">Subscribe on Substack</a>
+  </div>
+  <p class="subscribe-note">You'll subscribe on Substack, not on this site. Substack handles sign-ups under <a href="https://substack.com/privacy" rel="noopener">its privacy policy</a>.</p>
   {% if 'YOUR-' not in site.linkedin_url %}<p class="subscribe-actions"><a class="button quiet" href="{{ site.linkedin_url }}" rel="me noopener">Follow on LinkedIn</a></p>{% endif %}
 </aside>
 {% endif %}

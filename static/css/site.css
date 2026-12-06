@@ -479,3 +479,4 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .about-story { font: 1.3rem/1.6 var(--serif); color: var(--ink); margin: 0 0 1.1em; }
 .intro-verse .vl, .about-story .vl { display: block; padding-left: 1.2em; text-indent: -1.2em; }
 @media (max-width: 560px) { .intro-verse { font-size: 1.06rem; } .about-story { font-size: 1.15rem; } }
+.subscribe-note { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; flex-basis: 100%; }
