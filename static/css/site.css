@@ -443,6 +443,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .series-card-formats { font-family: var(--sans); font-size: .9rem; color: var(--muted); }
 .series-card { display: grid; gap: .75rem; }
 .series-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 0 .2rem; }
+.button-note { font-weight: 400; color: var(--muted); }
 .series-books-soon { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin-left: .3rem; }
 .series-more { color: var(--muted); font-family: var(--sans); font-size: .95rem; margin-top: 1.5rem; }
 .series-head h1 { max-width: 40rem; }

@@ -17,15 +17,14 @@
           <span class="series-card-label">{{ s.label }}</span>
           <span class="series-card-title">{{ s.name }}</span>
           <span class="series-card-q">{{ s.question }}</span>
-          <span class="series-card-formats">Summary · Audio{% if s.get('kindle_url') %} · Kindle ebook{% endif %} · Paperback coming soon</span>
+          <span class="series-card-formats">Summary · Audio{% if s.get('kindle_url') %} · Kindle ebook{% endif %} · Paperback{% if not s.get('paperback_live') %} coming soon{% endif %}</span>
           <span class="offer-go" aria-hidden="true">→</span>
         </a>
         <div class="series-card-actions">
           {% if s.get('spotify_url') %}<a class="button" href="{{ s.spotify_url }}" rel="noopener">Full Audio</a>{% endif %}
           {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener">Summary on YouTube</a>{% endif %}
           {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Summary on Spotify</a>{% endif %}
-          {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Kindle edition on Amazon</a>{% endif %}
-          <span class="series-books-soon">Paperback: coming soon</span>
+          {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">{% if s.get('paperback_live') %}Kindle &amp; paperback on Amazon{% else %}Kindle edition on Amazon <span class="button-note">· paperback coming soon</span>{% endif %}</a>{% endif %}
         </div>
       </li>
       {% endfor %}
