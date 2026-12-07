@@ -513,3 +513,5 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 @media (min-width: 821px) {
   .world-mi { display: block; position: absolute; transform: translateX(-50%); z-index: 1; font: 600 .78rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .04em; color: #ffeec8; text-shadow: 0 1px 4px rgba(5,8,20,.9), 0 0 10px rgba(5,8,20,.8); white-space: nowrap; }
 }
+
+.colophon-note { margin: .9rem auto 0; font-size: .82rem; line-height: 1.5; opacity: .75; }

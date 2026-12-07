@@ -78,6 +78,7 @@
         <a href="{{ base }}/feed.xml">RSS</a>
       </span>
     </div>
+    {% if not site.goatcounter %}<p class="wrap colophon-note">This site does not use analytics, advertising cookies or tracking scripts. If you subscribe or follow a link to Substack, LinkedIn, Spotify or another site, that site's own privacy practices apply.</p>{% endif %}
   </footer>
   {% block scripts %}{% endblock %}
   <script src="{{ base }}/assets/js/share.js" defer></script>
