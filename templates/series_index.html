@@ -12,14 +12,15 @@
 <section class="shelf" aria-label="The book series">
   <div class="shelf-wall">
     <ul class="shelf-books">
-      {% for s in series_list %}{% if s.get('cover') %}
-      <li><a class="book" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})">
+      {% for s in series_list %}{% if s.get('cover') or s.get('photo') %}
+      <li>{% if s.get('photo') %}<a class="book-photo" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})"><img src="{{ base }}{{ s.photo }}" alt="{{ s.get('photo_alt', s.get('cover_alt', s.name)) }}" loading="lazy"></a>
+      {% else %}<a class="book" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})">
         <span class="book-body">
           <img class="book-front" src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="506" height="759" loading="lazy">
           <span class="book-spine"></span><span class="book-pages"></span><span class="book-back"></span>
         </span>
         <span class="book-shadow"></span>
-      </a></li>
+      </a>{% endif %}</li>
       {% endif %}{% endfor %}
     </ul>
   </div>
