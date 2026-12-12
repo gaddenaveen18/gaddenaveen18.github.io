@@ -27,21 +27,20 @@
             <span class="series-step-text">Free ten-minute summary. No sign-up needed.</span>
             <span class="series-step-actions">
               {% if s.get('summary_youtube_url') %}<a class="button" href="{{ s.summary_youtube_url }}" rel="noopener">Watch on YouTube</a>{% endif %}
-              {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Summary on Spotify</a>{% endif %}
               <a class="button quiet" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read it here</a>
             </span>
           </li>
           {% if s.get('kindle_url') %}
           <li class="series-step">
-            <span class="series-step-label">Read the complete series</span>
-            <span class="series-step-text">{% if s.get('paperback_live') %}Kindle ebook or paperback on Amazon.{% else %}Kindle ebook on Amazon. Paperback coming soon.{% endif %}</span>
+            <span class="series-step-label">Read</span>
+            <span class="series-step-text">{% if s.get('paperback_live') %}The complete series as a Kindle ebook or paperback.{% else %}The complete series as a Kindle ebook. Paperback coming soon.{% endif %}</span>
             <span class="series-step-actions"><a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Get it on Amazon</a></span>
           </li>
           {% endif %}
           {% if s.get('spotify_url') %}
           <li class="series-step">
-            <span class="series-step-label">Listen to the complete series</span>
-            <span class="series-step-text">The full audiobook on Spotify.</span>
+            <span class="series-step-label">Listen</span>
+            <span class="series-step-text">The complete series as a full audiobook.</span>
             <span class="series-step-actions"><a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify</a></span>
           </li>
           {% endif %}
