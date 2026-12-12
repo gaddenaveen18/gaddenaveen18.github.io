@@ -544,3 +544,9 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 /* Homepage: the "New here?" invitation sits right under the opening lines, visible without scrolling */
 .start-here.start-here-top { margin: 1rem 0 1.4rem; padding: .7rem 0 .7rem 1rem; border-top: 0; border-left: 3px solid var(--accent); font-size: 1.05rem; }
 .start-here.start-here-top a { white-space: nowrap; }
+
+/* Series cover beside the card text */
+.series-card > a.has-cover { grid-template-columns: 11rem 1fr; gap: 1.6rem; align-items: center; }
+.series-card-body { display: grid; gap: .4rem; }
+.series-card-cover { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 10px 26px rgba(15,23,42,.28), 0 2px 6px rgba(15,23,42,.18); }
+@media (max-width: 560px) { .series-card > a.has-cover { grid-template-columns: 1fr; justify-items: center; text-align: left; } .series-card > a.has-cover .series-card-cover { width: 62%; max-width: 14rem; } .series-card-body { width: 100%; } }

@@ -14,12 +14,15 @@
     <ul class="series-list">
       {% for s in series_list %}
       <li class="series-card">
-        <a href="{{ base }}/books-audio/{{ s.slug }}/">
+        <a href="{{ base }}/books-audio/{{ s.slug }}/"{% if s.get('cover') %} class="has-cover"{% endif %}>
+          {% if s.get('cover') %}<img class="series-card-cover" src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="506" height="759" loading="lazy">{% endif %}
+          <span class="series-card-body">
           <span class="series-card-label">{{ s.label }}</span>
           <span class="series-card-title">{{ s.name }}</span>
           <span class="series-card-q">{{ s.question }}</span>
           <span class="series-card-formats">Summary · Audio{% if s.get('kindle_url') %} · Kindle ebook{% endif %} · Paperback{% if not s.get('paperback_live') %} coming soon{% endif %}</span>
           <span class="offer-go" aria-hidden="true">→</span>
+          </span>
         </a>
         <ol class="series-steps">
           <li class="series-step is-first">

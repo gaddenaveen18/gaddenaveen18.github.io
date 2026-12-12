@@ -127,5 +127,7 @@
     "Open the link, enter the email address you use for your Spotify account, and click Continue. The audiobook is added to your library."
   ],
   "listen_note": "Each link works once and is for one person. English, Hindi and Telugu copies are available while they last.",
-  "summary_pdf": "series/Series1_Ten-Minute_Summary.pdf"
+  "summary_pdf": "series/Series1_Ten-Minute_Summary.pdf",
+  "cover": "/assets/series/series-1-cover.jpg",
+  "cover_alt": "Book cover: Thought Experiments for the Superintelligence Era, Series 1, Parts 1 to 7 by Naveen Gadde"
 }
