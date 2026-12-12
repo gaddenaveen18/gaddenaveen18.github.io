@@ -27,6 +27,7 @@
   "photo": "people/naveen-gadde.jpg",
   "short_bio": "Part engineer, part poet. I’ve spent two decades keeping large systems running. My perspectives come from experience across three countries and four fields of study (mechanical engineering, oil and gas, asset management and information systems), and I turn them into short posts, practical frameworks and books that read like conversations, not lectures.",
   "motto": "Think Big. Act Wise. Bring Clarity.",
+  "show_motto_in_header": true,
   "roles": "Engineer · Poet · Collector of perspectives",
   "tagline_accent": "the questions",
   "subtagline": "Questions worth coming back to.",
