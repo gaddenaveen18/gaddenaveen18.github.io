@@ -44,7 +44,7 @@
     <div class="wrap masthead-inner">
       <a class="name brand" href="{{ base }}/" aria-label="{{ site.title }}, home">
         <img class="brand-mark" src="{{ base }}/assets/favicon-192.png" alt="" width="38" height="38">
-        <span class="brand-text"><span class="brand-name">{{ site.title }}</span>{% if site.get('motto') %}<span class="brand-motto">{{ site.motto }}</span>{% endif %}</span>
+        <span class="brand-text"><span class="brand-name">{{ site.title }}</span>{% if site.get('motto') and site.get('show_motto_in_header') %}<span class="brand-motto">{{ site.motto }}</span>{% endif %}</span>
       </a>
       <nav aria-label="Main">
         <a class="nav-home" href="{{ base }}/" {% if path in ('/', '/index.html', '') %}aria-current="page"{% endif %}>Home</a>
@@ -74,10 +74,10 @@
         {% if 'YOUR-' not in site.linkedin_url %}<a href="{{ site.linkedin_url }}" rel="me noopener">LinkedIn</a>{% endif %}
         {% if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
         {% if site.get('substack_url') and not site.get('hide_substack_link') %}<a href="{{ site.substack_url }}" rel="me noopener">Substack</a>{% endif %}
-        <a href="{{ base }}/search/">Search</a>
         <a href="{{ base }}/feed.xml">RSS</a>
       </span>
     </div>
+    {% if nav_topics|length > 1 %}<nav class="wrap colophon-topics" aria-label="Topics"><span class="colophon-topics-label">Browse by topic:</span>{% for t in nav_topics %}<a href="{{ base }}/frameworks/#{{ t|slug }}">{{ t }}</a>{% endfor %}</nav>{% endif %}
     {% if not site.goatcounter %}<p class="wrap colophon-note">This site does not use analytics, advertising cookies or tracking scripts. If you subscribe or follow a link to Substack, LinkedIn, Spotify or another site, that site's own privacy practices apply.</p>{% endif %}
   </footer>
   {% block scripts %}{% endblock %}

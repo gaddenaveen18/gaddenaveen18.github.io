@@ -20,16 +20,35 @@
           <span class="series-card-formats">Summary · Audio{% if s.get('kindle_url') %} · Kindle ebook{% endif %} · Paperback{% if not s.get('paperback_live') %} coming soon{% endif %}</span>
           <span class="offer-go" aria-hidden="true">→</span>
         </a>
-        <div class="series-card-actions">
-          {% if s.get('spotify_url') %}<a class="button" href="{{ s.spotify_url }}" rel="noopener">Full Audio</a>{% endif %}
-          {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener">Summary on YouTube</a>{% endif %}
-          {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Summary on Spotify</a>{% endif %}
-          {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">{% if s.get('paperback_live') %}Kindle &amp; paperback on Amazon{% else %}Kindle edition on Amazon <span class="button-note">· paperback coming soon</span>{% endif %}</a>{% endif %}
-        </div>
+        <ol class="series-steps">
+          <li class="series-step is-first">
+            <span class="series-step-label">Start here</span>
+            <span class="series-step-text">The ten-minute summary. No sign-up needed.</span>
+            <span class="series-step-actions">
+              {% if s.get('summary_youtube_url') %}<a class="button" href="{{ s.summary_youtube_url }}" rel="noopener">Watch on YouTube</a>{% endif %}
+              {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Summary on Spotify</a>{% endif %}
+              <a class="button quiet" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read it here</a>
+            </span>
+          </li>
+          {% if s.get('kindle_url') %}
+          <li class="series-step">
+            <span class="series-step-label">Read the complete book</span>
+            <span class="series-step-text">{% if s.get('paperback_live') %}Kindle ebook or paperback on Amazon.{% else %}Kindle ebook on Amazon. Paperback coming soon.{% endif %}</span>
+            <span class="series-step-actions"><a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Get it on Amazon</a></span>
+          </li>
+          {% endif %}
+          {% if s.get('spotify_url') %}
+          <li class="series-step">
+            <span class="series-step-label">Listen to the complete book</span>
+            <span class="series-step-text">The full audiobook on Spotify.</span>
+            <span class="series-step-actions"><a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify</a></span>
+          </li>
+          {% endif %}
+        </ol>
       </li>
       {% endfor %}
     </ul>
-    <p class="listen-callout"><strong>Launch offer:</strong> I'm giving away Series 1 audiobook links to the first 100 listeners, first come, first served, while links last. Subscribe on <a href="https://gaddenaveen.substack.com/subscribe" rel="noopener">Substack</a> and reply to the welcome email. <a href="{{ base }}/books-audio/series-1/#listen">See how it works</a>.</p>
+    <p class="listen-callout"><strong>Launch offer:</strong> The first 100 listeners get a complimentary copy of the complete Series 1 audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="https://gaddenaveen.substack.com/subscribe" rel="noopener">Substack</a> and reply to the welcome email. <a href="{{ base }}/books-audio/series-1/#listen">See how it works</a>.</p>
     <p class="series-more">More series are on the way.</p>
   </div>
 </section>

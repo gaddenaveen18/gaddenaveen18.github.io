@@ -30,6 +30,11 @@
   "roles": "Engineer · Poet · Collector of perspectives",
   "tagline_accent": "the questions",
   "subtagline": "Questions worth coming back to.",
+  "start_here": {
+    "text": "New here? Start with a ten-minute thought experiment:",
+    "title": "the Series 1 summary",
+    "url": "/books-audio/series-1/#summary"
+  },
   "perspectives": [
     "United States",
     "India",

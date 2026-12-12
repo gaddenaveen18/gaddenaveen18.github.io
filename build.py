@@ -224,9 +224,10 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "xml"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters["date"] = format_date
+    env.filters["slug"] = slugify
     env.globals.update(cos=math.cos, sin=math.sin, topic_colors=topic_colors)
     env.globals.update(site=cfg, base=base, site_url=site_url, series_label=series_label,
-                       nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), nav_series=bool(series_list), year=datetime.now().year)
+                       nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), nav_series=bool(series_list), nav_topics=fw_topics, year=datetime.now().year)
 
     if out.exists():
         shutil.rmtree(out)

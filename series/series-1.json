@@ -118,14 +118,14 @@
   "ebook_note": "The Kindle edition and the paperback are on Amazon.",
   "audio_note": "Narrated by a digital version of the author’s voice.",
   "subscribe_url": "https://gaddenaveen.substack.com/subscribe",
-  "listen_title": "Launch offer: get your personal listening link",
-  "listen_intro": "To celebrate the launch, I'm giving away personal audiobook links for Series 1 to the first 100 listeners, first come, first served, while links last. The audiobook is narrated by a digital version of my voice, and each link adds it to your Spotify library.",
+  "listen_title": "Launch offer: a complimentary copy of the complete audiobook",
+  "listen_intro": "To celebrate the launch, the first 100 listeners get a complimentary copy of the complete Series 1 audiobook on Spotify, first come, first served, while promotional copies last. The audiobook is narrated by a digital version of my voice. You receive a personal link that adds it to your Spotify library.",
   "listen_steps": [
     "Subscribe on Substack with your email address. This also subscribes you to my newsletter, and you can unsubscribe at any time.",
     "Open the welcome email and reply with the word AUDIO and your language: English, Hindi or Telugu.",
     "Wait for my reply with your personal link. It will come soon.",
     "Open the link, enter the email address you use for your Spotify account, and click Continue. The audiobook is added to your library."
   ],
-  "listen_note": "Each link works once and is for one person. English, Hindi and Telugu links are available while they last.",
+  "listen_note": "Each link works once and is for one person. English, Hindi and Telugu copies are available while they last.",
   "summary_pdf": "series/Series1_Ten-Minute_Summary.pdf"
 }
