@@ -541,3 +541,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 }
 .series-card .listen-callout { margin: 0; max-width: none; }
 .series-list { display: grid; gap: 2.5rem; }
+/* Homepage: the "New here?" invitation sits right under the opening lines, visible without scrolling */
+.start-here.start-here-top { margin: 1rem 0 1.4rem; padding: .7rem 0 .7rem 1rem; border-top: 0; border-left: 3px solid var(--accent); font-size: 1.05rem; }
+.start-here.start-here-top a { white-space: nowrap; }
