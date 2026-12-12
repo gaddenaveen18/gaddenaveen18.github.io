@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% set title = "Books & Audio" %}
-{% set description = "Books and audio by " ~ site.author ~ ": book series of short thought experiments to read and to listen to." %}
+{% set description = (site.book_series_name ~ ", a growing book series by " ~ site.author) if site.get('book_series_name') else ("Book series by " ~ site.author) %}{% set description = description ~ ": short thought experiments to read and to listen to." %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
+    {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books &amp; Audio</h1>
-    <p class="page-sub books-sub">Each book series gathers short thought experiments into one ebook, paperback and audiobook. Start any series with its free ten-minute summary, then read or listen to the complete series.</p>
+    <p class="page-sub books-sub">{% if site.get('book_series_name') %}<em>{{ site.book_series_name }}</em> is a growing book series. {% endif %}Each series in it gathers short thought experiments into one ebook, paperback and audiobook. Start any series with its free ten-minute summary, then read or listen to the complete series.</p>
   </div>
 </section>
 <section class="books">
