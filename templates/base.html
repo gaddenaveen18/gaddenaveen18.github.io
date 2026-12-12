@@ -39,8 +39,16 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead{% block header_class %}{% endblock %}">
-    {% block header_bg %}{% endblock %}
+  <header class="masthead{% block header_class %} masthead-map masthead-slim{% endblock %}">
+    {% block header_bg %}
+<div class="world-bg" aria-hidden="true">
+  <div class="world-fig">
+    <img src="{{ base }}/assets/art/world-wide.jpg" srcset="{{ base }}/assets/art/world-wide-sm.jpg 1000w, {{ base }}/assets/art/world-wide.jpg 2000w" sizes="100vw" width="2000" height="367" alt="" {% if path == '/' %}fetchpriority="high"{% endif %}>
+    <span class="world-mi" style="left:60.4%;top:26.4%">5,010 mi</span>
+    <span class="world-mi" style="left:35.8%;top:26.6%">4,670 mi</span>
+  </div>
+</div>
+{% endblock %}
     <div class="wrap masthead-inner">
       <a class="name brand" href="{{ base }}/" aria-label="{{ site.title }}, home">
         <img class="brand-mark" src="{{ base }}/assets/favicon-192.png" alt="" width="38" height="38">

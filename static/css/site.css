@@ -532,3 +532,13 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .colophon-topics { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-top: .9rem; font-size: .85rem; }
 .colophon-topics a { margin-left: 0; }
 .colophon-topics-label { font-weight: 600; }
+
+/* Inner pages: the same world map as a slim strip, so the site feels like one place without pushing content down */
+.masthead-slim .world-bg img { max-height: 52px; }
+@media (min-width: 821px) {
+  .masthead-slim { min-height: 5.5rem; }
+  .masthead-slim .world-fig { width: 100%; }
+  .masthead-slim .world-bg img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 42%; }
+  .masthead-slim .world-fig::after { height: 100%; background: linear-gradient(to bottom, rgba(8,13,28,.7), rgba(8,13,28,.35)); }
+  .masthead-slim .world-mi { display: none; }
+}
