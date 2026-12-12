@@ -3,28 +3,30 @@
 {% set description = (site.book_series_name ~ ", a growing book series by " ~ site.author) if site.get('book_series_name') else ("Book series by " ~ site.author) %}{% set description = description ~ ": short thought experiments to read and to listen to." %}
 {% block content %}
 <section class="page-head">
-  <div class="wrap">
+  <div class="wrap head-grid">
+    <div class="head-text">
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books &amp; Audio</h1>
     <p class="page-sub books-sub">{% if site.get('book_series_name') %}<em>{{ site.book_series_name }}</em> is a growing book series. {% endif %}Each series in it gathers short thought experiments into one ebook, paperback and audiobook. Start any series with its free ten-minute summary, then read or listen to the complete series.</p>
+    </div>
+    <section class="shelf" aria-label="The book series">
+      <div class="shelf-wall">
+        <ul class="shelf-books">
+          {% for s in series_list %}{% if s.get('cover') or s.get('photo') %}
+          <li>{% if s.get('photo') %}<a class="book-photo" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})"><img src="{{ base }}{{ s.photo }}" alt="{{ s.get('photo_alt', s.get('cover_alt', s.name)) }}" loading="lazy"></a>
+          {% else %}<a class="book" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})">
+            <span class="book-body">
+              <img class="book-front" src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="506" height="759" loading="lazy">
+              <span class="book-spine"></span><span class="book-pages"></span><span class="book-back"></span>
+            </span>
+            <span class="book-shadow"></span>
+          </a>{% endif %}</li>
+          {% endif %}{% endfor %}
+        </ul>
+      </div>
+      <div class="shelf-table" aria-hidden="true"></div>
+    </section>
   </div>
-</section>
-<section class="shelf" aria-label="The book series">
-  <div class="shelf-wall">
-    <ul class="shelf-books">
-      {% for s in series_list %}{% if s.get('cover') or s.get('photo') %}
-      <li>{% if s.get('photo') %}<a class="book-photo" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})"><img src="{{ base }}{{ s.photo }}" alt="{{ s.get('photo_alt', s.get('cover_alt', s.name)) }}" loading="lazy"></a>
-      {% else %}<a class="book" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})">
-        <span class="book-body">
-          <img class="book-front" src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="506" height="759" loading="lazy">
-          <span class="book-spine"></span><span class="book-pages"></span><span class="book-back"></span>
-        </span>
-        <span class="book-shadow"></span>
-      </a>{% endif %}</li>
-      {% endif %}{% endfor %}
-    </ul>
-  </div>
-  <div class="shelf-table" aria-hidden="true"></div>
 </section>
 <section class="books">
   <div class="wrap">
