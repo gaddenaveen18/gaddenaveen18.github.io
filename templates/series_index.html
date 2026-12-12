@@ -9,13 +9,25 @@
     <p class="page-sub books-sub">{% if site.get('book_series_name') %}<em>{{ site.book_series_name }}</em> is a growing book series. {% endif %}Each series in it gathers short thought experiments into one ebook, paperback and audiobook. Start any series with its free ten-minute summary, then read or listen to the complete series.</p>
   </div>
 </section>
+<section class="shelf" aria-label="The book series">
+  <div class="shelf-wall">
+    <ul class="shelf-books">
+      {% for s in series_list %}{% if s.get('cover') %}
+      <li><a class="book" href="{{ base }}/books-audio/{{ s.slug }}/">
+        <img src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="506" height="759" loading="lazy">
+        <span class="book-label">{{ s.label }}</span>
+      </a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </div>
+  <div class="shelf-table" aria-hidden="true"></div>
+</section>
 <section class="books">
   <div class="wrap">
     <ul class="series-list">
       {% for s in series_list %}
       <li class="series-card">
-        <a href="{{ base }}/books-audio/{{ s.slug }}/"{% if s.get('cover') %} class="has-cover"{% endif %}>
-          {% if s.get('cover') %}<img class="series-card-cover" src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="506" height="759" loading="lazy">{% endif %}
+        <a href="{{ base }}/books-audio/{{ s.slug }}/">
           <span class="series-card-body">
           <span class="series-card-label">{{ s.label }}</span>
           <span class="series-card-title">{{ s.name }}</span>
