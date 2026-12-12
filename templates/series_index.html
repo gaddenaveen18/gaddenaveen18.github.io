@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% set title = "Books & Audio" %}
-{% set description = "Books and audio by " ~ site.author ~ ": short thought experiments to read and to listen to, series by series." %}
+{% set description = "Books and audio by " ~ site.author ~ ": book series of short thought experiments to read and to listen to." %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     <h1>Books &amp; Audio</h1>
-    <p class="page-sub books-sub">Each series gathers short thought experiments into one book and one audiobook. Start any series with its free ten-minute summary, then read or listen to the complete book.</p>
+    <p class="page-sub books-sub">Each book series gathers short thought experiments into one ebook, paperback and audiobook. Start any series with its free ten-minute summary, then read or listen to the complete series.</p>
   </div>
 </section>
 <section class="books">
@@ -32,14 +32,14 @@
           </li>
           {% if s.get('kindle_url') %}
           <li class="series-step">
-            <span class="series-step-label">Read the complete book</span>
+            <span class="series-step-label">Read the complete series</span>
             <span class="series-step-text">{% if s.get('paperback_live') %}Kindle ebook or paperback on Amazon.{% else %}Kindle ebook on Amazon. Paperback coming soon.{% endif %}</span>
             <span class="series-step-actions"><a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Get it on Amazon</a></span>
           </li>
           {% endif %}
           {% if s.get('spotify_url') %}
           <li class="series-step">
-            <span class="series-step-label">Listen to the complete book</span>
+            <span class="series-step-label">Listen to the complete series</span>
             <span class="series-step-text">The full audiobook on Spotify.</span>
             <span class="series-step-actions"><a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify</a></span>
           </li>
