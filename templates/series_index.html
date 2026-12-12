@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% set title = "Books & Audio" %}
-{% set description = "Books and audio by " ~ site.author ~ ": short thought experiments to read and to listen to, one series at a time." %}
+{% set description = "Books and audio by " ~ site.author ~ ": short thought experiments to read and to listen to, series by series." %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     <h1>Books &amp; Audio</h1>
-    <p class="page-sub books-sub">One series at a time. Each series gathers its short thought experiments into one book and one audiobook, with a ten-minute summary you can start with.</p>
+    <p class="page-sub books-sub">Each series gathers short thought experiments into one book and one audiobook. Start any series with its free ten-minute summary, then read or listen to the complete book.</p>
   </div>
 </section>
 <section class="books">
@@ -45,10 +45,10 @@
           </li>
           {% endif %}
         </ol>
+        {% if s.get('listen_steps') %}<p class="listen-callout"><strong>{{ s.label }} launch offer:</strong> The first 100 listeners get a complimentary copy of the complete {{ s.label }} audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="{{ s.get('subscribe_url', site.substack_url ~ '/subscribe') }}" rel="noopener">Substack</a> and reply to the welcome email. <a href="{{ base }}/books-audio/{{ s.slug }}/#listen">See how it works</a>.</p>{% endif %}
       </li>
       {% endfor %}
     </ul>
-    <p class="listen-callout"><strong>Launch offer:</strong> The first 100 listeners get a complimentary copy of the complete Series 1 audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="https://gaddenaveen.substack.com/subscribe" rel="noopener">Substack</a> and reply to the welcome email. <a href="{{ base }}/books-audio/series-1/#listen">See how it works</a>.</p>
     <p class="series-more">More series are on the way.</p>
   </div>
 </section>

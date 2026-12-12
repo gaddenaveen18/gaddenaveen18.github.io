@@ -20,7 +20,7 @@
       <li><span class="format-name">Paperback</span><span class="format-state">{% if s.get('paperback_live') %}<a href="{{ s.kindle_url }}" rel="noopener">On Amazon</a>{% else %}Coming soon{% endif %}</span></li>
     </ul>
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
-    {% if s.get('listen_steps') %}<p class="listen-callout"><strong>Launch offer:</strong> The first 100 listeners get a complimentary copy of the complete Series 1 audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="{{ s.subscribe_url }}" rel="noopener">Substack</a> and reply to the welcome email. <a href="#listen">See how it works</a>.</p>{% endif %}
+    {% if s.get('listen_steps') %}<p class="listen-callout"><strong>Launch offer:</strong> The first 100 listeners get a complimentary copy of the complete {{ s.label }} audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="{{ s.subscribe_url }}" rel="noopener">Substack</a> and reply to the welcome email. <a href="#listen">See how it works</a>.</p>{% endif %}
   </div>
 </section>
 
