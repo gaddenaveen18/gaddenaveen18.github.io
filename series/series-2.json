@@ -74,6 +74,16 @@
   "summary_text": "Free summary. No sign-up needed.",
   "cover_width": 1012,
   "cover_height": 1518,
+  "subscribe_url": "https://gaddenaveen.substack.com/subscribe",
+  "listen_title": "Launch offer: a complimentary copy of the complete audiobook",
+  "listen_intro": "To celebrate the launch, the first 100 listeners get a complimentary copy of the complete Series 2 audiobook on Spotify, first come, first served, while promotional copies last. The audiobook is narrated by a digital version of my voice. You receive a personal link that adds it to your Spotify library.",
+  "listen_steps": [
+    "Subscribe on Substack with your email address. This also subscribes you to my newsletter, and you can unsubscribe at any time.",
+    "Open the welcome email and reply with the words AUDIO 2.",
+    "Wait for my reply with your personal link. It will come soon.",
+    "Open the link, enter the email address you use for your Spotify account, and click Continue. The audiobook is added to your library."
+  ],
+  "listen_note": "Each link works once and is for one person.",
   "spotify_url": "https://open.spotify.com/show/0eAjJEqc4Cf0h5tljhZndZ",
   "about": "Written for the moment before we react. Five short thought experiments on body, attention and machines, ending with the choice that costs something."
 }
