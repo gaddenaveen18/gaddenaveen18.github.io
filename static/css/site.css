@@ -546,7 +546,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .start-here.start-here-top a { white-space: nowrap; }
 
 /* Book series on a table (small scene beside the intro) */
-.head-grid { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2.5rem; align-items: center; }
+.head-grid { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; gap: 2.5rem; align-items: center; }
 .shelf { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 6px 22px rgba(15,23,42,.12); }
 .shelf-wall { background: radial-gradient(120% 90% at 50% 100%, #f4f6f9 0%, #e4e9f0 70%, #dde3ec 100%); padding: 1.8rem 1rem 0; }
 .series-card-body { display: grid; gap: .4rem; }
@@ -568,3 +568,16 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 /* Optional real photo of a book, used instead of the rendered book */
 .book-photo { display: block; margin: 0 1.2rem; }
 .book-photo img { display: block; height: 19.5rem; width: auto; max-width: 100%; border-radius: 3px; filter: drop-shadow(10px 14px 14px rgba(25,14,4,.5)); }
+
+/* Book by book blocks */
+.series-block-title { margin: 0 0 .9rem; font-family: var(--serif); font-size: 1.45rem; line-height: 1.25; font-weight: 600; scroll-margin-top: 1rem; }
+.series-block-label { display: block; margin-bottom: .2rem; font-family: var(--sans); font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: var(--accent, #1d4f7c); }
+.series-block-sub { display: block; margin-top: .25rem; font-family: var(--serif); font-style: italic; font-size: 1rem; font-weight: 400; color: var(--muted, #5b6575); }
+.series-soon { margin: 0; padding: 1rem 1.2rem; border: 1px dashed rgba(15,23,42,.25); border-radius: 8px; color: var(--muted, #5b6575); background: rgba(255,255,255,.55); }
+.series-card { scroll-margin-top: 1rem; }
+.book { --t: calc(var(--w) * .18); }
+.shelf-books:has(li:nth-child(2)) { gap: 0 .9rem; flex-wrap: nowrap; padding: 0 .5rem; }
+.shelf-books:has(li:nth-child(2)) .book { --w: 9.4rem; margin: 0 .25rem; }
+.shelf-books:has(li:nth-child(3)) .book { --w: 6.4rem; }
+@media (max-width: 860px) { .shelf-books:has(li:nth-child(2)) .book { --w: 9.6rem; } }
+.button.is-soon { cursor: default; opacity: .75; pointer-events: none; }
