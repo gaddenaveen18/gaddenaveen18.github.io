@@ -89,7 +89,7 @@
     "Together, they taught me to see from more than one place.",
     "Here, I share what I see, and ask what you see."
   ],
-  "intro_line": "Two decades of keeping large systems running, now shared as short posts, practical frameworks and books that read like conversations. The ideas draw on yoga, poetry, reflective writing and more than 25 years of travel.",
+  "intro_line": "Two decades of keeping large systems running, now shared as short posts, practical frameworks and books that read like conversations.",
   "about_story": [
     [
       "I speak three languages.",
@@ -119,5 +119,6 @@
     ]
   ],
   "books_interests": "The ideas come from what I care about: the eight limbs of yoga, poetry and reflective writing, more than 25 years of travel, experiencing cultures and taking other perspectives, and my technical background.",
-  "books_who": "Part engineer. Part poet. Always curious."
+  "books_who": "Part engineer. Part poet. Always curious.",
+  "books_who_line": "I lead engineering teams and write short books on thinking well in the age of AI."
 }
