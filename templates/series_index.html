@@ -34,6 +34,7 @@
       {% for s in series_list %}
       <li class="series-card" id="{{ s.slug }}">
         <h2 class="series-block-title"><span class="series-block-label">{{ s.label }}</span> {{ s.name }}{% if s.get('subtitle') %}<span class="series-block-sub">{{ s.subtitle }}</span>{% endif %}</h2>
+        {% if s.get('about') %}<p class="series-block-about">{{ s.about }}</p>{% endif %}
         {% if s.get('no_page') and not (s.get('summary_youtube_url') or s.get('kindle_url') or s.get('spotify_url') or s.get('spotify_soon')) %}
         <p class="series-soon">Coming soon. The summary, ebook, paperback and audiobook links will appear here when the book is out.</p>
         {% else %}

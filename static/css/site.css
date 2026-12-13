@@ -581,3 +581,4 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .shelf-books:has(li:nth-child(3)) .book { --w: 6.4rem; }
 @media (max-width: 860px) { .shelf-books:has(li:nth-child(2)) .book { --w: 9.6rem; } }
 .button.is-soon { cursor: default; opacity: .75; pointer-events: none; }
+.series-block-about { margin: 0 0 1.1rem; max-width: 46rem; font-size: 1.02rem; line-height: 1.55; color: var(--muted, #5b6575); }
