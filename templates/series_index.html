@@ -8,6 +8,7 @@
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books &amp; Audio</h1>
     <p class="page-sub books-sub">{% if site.get('book_series_name') %}<em>{{ site.book_series_name }}</em> is a growing book series. {% endif %}Each series in it gathers short thought experiments into one ebook, paperback and audiobook. Start any series with its free ten-minute summary, then read or listen to the complete series.</p>
+    {% if site.get('books_interests') %}<p class="page-sub books-sub books-interests">{{ site.books_interests }}</p>{% endif %}
     </div>
     <section class="shelf" aria-label="The book series">
       <div class="shelf-wall">
