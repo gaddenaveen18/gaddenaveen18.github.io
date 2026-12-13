@@ -34,7 +34,7 @@
       {% for s in series_list %}
       <li class="series-card" id="{{ s.slug }}">
         <h2 class="series-block-title"><span class="series-block-label">{{ s.label }}</span> {{ s.name }}{% if s.get('subtitle') %}<span class="series-block-sub">{{ s.subtitle }}</span>{% endif %}</h2>
-        {% if s.get('no_page') and not (s.get('summary_youtube_url') or s.get('kindle_url') or s.get('spotify_url') or s.get('summary_spotify_soon')) %}
+        {% if s.get('no_page') and not (s.get('summary_youtube_url') or s.get('kindle_url') or s.get('spotify_url') or s.get('spotify_soon')) %}
         <p class="series-soon">Coming soon. The summary, ebook, paperback and audiobook links will appear here when the book is out.</p>
         {% else %}
         <ol class="series-steps">
@@ -44,7 +44,6 @@
             <span class="series-step-text">{{ s.get('summary_text', 'Free ten-minute summary. No sign-up needed.') }}</span>
             <span class="series-step-actions">
               {% if s.get('summary_youtube_url') %}<a class="button" href="{{ s.summary_youtube_url }}" rel="noopener">Watch on YouTube</a>{% endif %}
-              {% if s.get('summary_spotify_soon') %}<span class="button quiet is-soon" aria-disabled="true">Spotify: coming soon</span>{% endif %}
               {% if not s.get('no_page') %}<a class="button quiet" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read it here</a>{% endif %}
             </span>
           </li>
@@ -58,7 +57,7 @@
           {% elif s.get('kindle_soon') %}
           <li class="series-step">
             <span class="series-step-label">Read</span>
-            <span class="series-step-text">The book is on its way to Amazon.</span>
+            <span class="series-step-text">The complete series as a Kindle ebook or paperback.</span>
             <span class="series-step-actions"><span class="button quiet is-soon" aria-disabled="true">Amazon: coming soon</span></span>
           </li>
           {% endif %}
@@ -67,6 +66,12 @@
             <span class="series-step-label">Listen</span>
             <span class="series-step-text">The complete series as a full audiobook.</span>
             <span class="series-step-actions"><a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify</a></span>
+          </li>
+          {% elif s.get('spotify_soon') %}
+          <li class="series-step">
+            <span class="series-step-label">Listen</span>
+            <span class="series-step-text">The complete series as a full audiobook.</span>
+            <span class="series-step-actions"><span class="button quiet is-soon" aria-disabled="true">Spotify: coming soon</span></span>
           </li>
           {% endif %}
         </ol>
