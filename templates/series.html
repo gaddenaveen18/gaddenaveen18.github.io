@@ -55,14 +55,14 @@
       <p class="part-experiment">{{ p.experiment }}</p>
       <p class="part-label">The idea</p>
       <p>{{ p.idea }}</p>
-      <p class="part-flow">{{ p.flow }}</p>
-      <p class="part-label">{{ p.note_label }}</p>
-      <p>{{ p.note }}</p>
+      {% if p.get('flow') %}<p class="part-flow">{{ p.flow }}</p>{% endif %}
+      {% if p.get('note') %}<p class="part-label">{{ p.note_label }}</p>
+      <p>{{ p.note }}</p>{% endif %}
       <p class="part-line">{{ p.line }}</p>
       <p class="part-label">Your turn</p>
       <p class="part-turn">{{ p.turn }}</p>
       <p class="part-closing">{{ p.closing }}</p>
-      <p class="part-post"><a href="{{ base }}/posts/{{ p.post }}/">Read the post for this part <span aria-hidden="true">→</span></a></p>
+      {% if p.get('post') %}<p class="part-post"><a href="{{ base }}/posts/{{ p.post }}/">Read the post for this part <span aria-hidden="true">→</span></a></p>{% endif %}
     </article>
     {% endfor %}
 
@@ -72,7 +72,7 @@
 
     <div class="get-full">
       <h2>Get the full book</h2>
-      <p>The summary gives you the question behind each part. The full edition gives you the journey: seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers.</p>
+      <p>The summary gives you the question behind each part. The full edition gives you the journey: {{ s.get('full_edition', 'seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers') }}.</p>
       <p class="series-note">{{ s.get('ebook_note', '') }}</p>
     </div>
     <p class="series-note">{{ s.get('audio_note', '') }}</p>

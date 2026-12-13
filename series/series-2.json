@@ -1,0 +1,72 @@
+{
+  "slug": "series-2",
+  "label": "Series 2",
+  "name": "Before the Thought Arrives",
+  "kicker": "Thought Experiments with Naveen Gadde · Series 2",
+  "question": "Which arrived first: the thought, or the feeling?",
+  "blurb": "Five short thought experiments on body, attention and machines: the breath before an answer, the quiet that keeps working, the skill we can’t explain, the rest that completes a day, and the choice that costs.",
+  "intro": [
+    "Something happens before the thought arrives. The body reacts. A quiet keeps working. A skill moves before we can explain it. A day asks to be finished. A choice quietly names its price.",
+    "These are five short thought experiments about that moment: everyday scenes from work and home, honest questions, and space for your own answer. Not a method, and not advice. A conversation.",
+    "This preview gives you the heart of each of the five parts in a short page each. Read it in order or out of order, and keep a pen nearby."
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "title": "The Breath Before the Answer",
+      "experiment": "Which arrived first: the thought, or the feeling?",
+      "idea": "A short message arrives and, within seconds, six words become a story. Emotion can build around a single object until it overtakes thought. Breath is one of the few things you can reach in that moment, and it may give you a choice over your mood and your reaction.",
+      "line": "An instinct earns trust when the questions have run out and curiosity is still awake.",
+      "turn": "Which sentence recently grew into a story in your mind before you checked whether it was true?",
+      "closing": "One steady breath leaves room for one wiser move."
+    },
+    {
+      "n": 2,
+      "title": "The Quiet That Is Working",
+      "experiment": "Has this answer passed through my own quiet?",
+      "idea": "Someone asks what you think, and the answer is ready before the question ends. A pause stops the task. Quiet stops the thought for a moment, and lets it return. In the quiet, memories settle, the ground returns, and the purpose can be set right.",
+      "line": "A quiet answer is your own answer, not a predefined one.",
+      "turn": "Think of the last question you answered quickly. Was it your answer, or a ready one?",
+      "closing": "One quiet moment makes the answer your own."
+    },
+    {
+      "n": 3,
+      "title": "The Skill You Can’t Explain",
+      "experiment": "What do I do well that I could not fully explain?",
+      "idea": "Someone who has watched the same dashboards through many long nights says, “Give it ten minutes. Something is coming.” They cannot say how they knew. Nobody arrives with every skill, but each of us may bring responses that seem to fit before practice begins, and a skill fits best where help, purpose and need meet.",
+      "line": "Outside help gives options. The learning stays our own.",
+      "turn": "What do you do well that you could not fully explain?",
+      "closing": "Some knowing arrives before the words."
+    },
+    {
+      "n": 4,
+      "title": "The Rest That Completes the Day",
+      "experiment": "Is it done, or is it handed on?",
+      "idea": "A day is a series of phases, and each phase can be complete. “Done” may be less a stop than a handover: the work goes on, in us or in someone else. Thanks at both ends of the day lets us set it down without its burden, and rest completes the day.",
+      "line": "Seeing our part of something bigger means we don’t have to carry the whole of it.",
+      "turn": "What are you carrying out of today that this phase doesn’t need?",
+      "closing": "What we set down, another day picks up."
+    },
+    {
+      "n": 5,
+      "title": "The Choice That Costs",
+      "experiment": "What does this choice really cost?",
+      "idea": "Someone who dislikes their commute calls the trade a sacrifice. “Sacrifice” can feel heavy, and naming the cost makes it something we can weigh. A cost may be time, money, stress or something harder to name, and there is usually more than one path.",
+      "line": "Seeing the goal and the price together is what makes a choice honest.",
+      "turn": "What is the cost of the choice you are weighing, in one word?",
+      "closing": "Name the cost, and the choice gets clearer."
+    }
+  ],
+  "thread_title": "One moment, five lenses",
+  "thread": [
+    "Pause. Awareness. Practice. Rest. Choice. Five lenses on the same moment: the one before the thought arrives."
+  ],
+  "thread_close": "But this is a conversation, not a conclusion.",
+  "ebook_note": "The Kindle edition and the paperback are coming to Amazon.",
+  "audio_note": "Narrated by a digital version of the author’s voice. The text and images were created with AI assistance and the author’s own input and direction.",
+  "subscribe_url": "https://gaddenaveen.substack.com/subscribe",
+  "summary_pdf": "series/Before_the_Thought_Arrives_Preview_Booklet.pdf",
+  "cover": "/assets/series/series-2-cover.jpg",
+  "cover_alt": "Book cover: Before the Thought Arrives, Five Short Thought Experiments on Body, Attention and Machines, by Naveen Gadde",
+  "full_edition": "seven short chapters for every part, questions to answer before you read on, a closing poem and “Your turn” pages for your own answers"
+}
