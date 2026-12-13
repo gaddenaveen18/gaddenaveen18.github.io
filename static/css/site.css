@@ -582,3 +582,8 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 @media (max-width: 860px) { .shelf-books:has(li:nth-child(2)) .book { --w: 9.6rem; } }
 .button.is-soon { cursor: default; opacity: .75; pointer-events: none; }
 .series-block-about { margin: 0 0 1.1rem; max-width: 62rem; font-size: 1.02rem; line-height: 1.55; color: var(--muted, #5b6575); }
+
+.author-note { margin: 1.4rem 0 0; padding: .9rem 1.1rem 1rem; border-left: 4px solid var(--accent, #1f5d99); background: rgba(31,93,153,.07); border-radius: 0 10px 10px 0; max-width: 40rem; }
+.author-note-label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--accent, #1f5d99); margin-bottom: .25rem; }
+.author-note-lead { margin: 0 0 .3rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 600; color: var(--ink, #1a2230); }
+.author-note-body { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted, #5b6575); }
