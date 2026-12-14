@@ -587,3 +587,29 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .author-note-label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--accent, #1f5d99); margin-bottom: .25rem; }
 .author-note-lead { margin: 0 0 .3rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 600; color: var(--ink, #1a2230); }
 .author-note-body { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted, #5b6575); }
+
+/* ---------- home: highlights strip along the bottom of the world map (same look as the LinkedIn banner) ---------- */
+.highlights-band { order: 3; background: #0b1226; line-height: 1; }
+.highlights { list-style: none; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem 0; padding-top: .9rem; padding-bottom: 1rem; }
+.highlight { flex: 0 0 33.333%; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; color: rgba(255,255,255,.86); }
+.highlight-n { font: 600 1.85rem/1 var(--serif); color: #f5c96a; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+.highlight.is-infinity .highlight-n { font-size: 2.3rem; line-height: .8; height: 1.85rem; display: flex; align-items: center; }
+.highlight-label { font: 400 .78rem/1.25 var(--sans); }
+.hl-line { display: block; white-space: nowrap; }
+@media (min-width: 821px) {
+  .masthead-map:has(.highlights-band) { --hl-h: 5.6rem; min-height: calc(14rem + var(--hl-h) - 1rem); }
+  .masthead-map:has(.highlights-band) .world-bg { bottom: calc(var(--hl-h) - 1rem); }
+  .highlights-band { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: var(--hl-h); display: flex; align-items: center; background: linear-gradient(to bottom, rgba(11,18,38,0), #0b1226 1rem); }
+  .highlights { flex-wrap: nowrap; justify-content: space-between; padding-top: .6rem; padding-bottom: 0; width: 100%; }
+  .highlight { flex: 1 1 0; }
+}
+/* wide screens: one row, number beside its label, thin gold dividers */
+@media (min-width: 1080px) {
+  .masthead-map:has(.highlights-band) { --hl-h: 4.6rem; }
+  .highlights { justify-content: flex-start; }
+  .highlight { flex: 0 0 auto; flex-direction: row; align-items: center; gap: .6rem; text-align: left; padding: 0 1.6rem; border-left: 1px solid rgba(243,217,164,.3); }
+  .highlight:first-child { padding-left: 0; border-left: 0; }
+  .highlight-n { font-size: 2.1rem; }
+  .highlight.is-infinity .highlight-n { font-size: 2.6rem; height: 2.1rem; }
+  .highlight-label { font-size: .84rem; }
+}

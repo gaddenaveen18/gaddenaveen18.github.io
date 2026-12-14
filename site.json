@@ -29,6 +29,13 @@
   "motto": "Think Big. Act Wise. Bring Clarity.",
   "show_motto_in_header": true,
   "roles": "Engineer · Poet · Collector of perspectives",
+  "highlights": [
+    { "value": "3", "label": ["Countries", "I’ve lived in"] },
+    { "value": "4", "label": ["Fields", "of study"] },
+    { "value": "20", "label": ["Years in", "technology"] },
+    { "value": "25+", "label": ["Years of", "travel"] },
+    { "value": "∞", "label": ["Curiosity &", "perspective"] }
+  ],
   "tagline_accent": "the questions",
   "subtagline": "Questions worth coming back to.",
   "book_series_name": "Thought Experiments with Naveen Gadde",

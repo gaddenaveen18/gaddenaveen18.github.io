@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 {% from "_macros.html" import post_row, question_loop, card, subscribe_box %}
 {% block header_class %} masthead-map{% endblock %}
+{% block header_extra %}{% if site.get('highlights') %}
+<div class="highlights-band">
+  <ul class="wrap highlights" aria-label="A few numbers about me">
+    {% for h in site.highlights %}<li class="highlight{% if h.value == '∞' %} is-infinity{% endif %}"><span class="highlight-n" aria-hidden="true">{{ h.value }}</span><span class="highlight-label"><span class="visually-hidden">{{ 'Endless' if h.value == '∞' else h.value }} </span>{% for line in h.label %}<span class="hl-line">{{ line }}</span>{% endfor %}</span></li>{% endfor %}
+  </ul>
+</div>
+{% endif %}{% endblock %}
 {% block content %}
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
