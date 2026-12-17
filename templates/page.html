@@ -15,6 +15,7 @@
   <div class="wrap narrow prose">
     {% if is_about and site.get('about_bio') %}
       {% for stanza in site.get('about_story', []) %}<p class="about-story">{% for line in stanza %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endfor %}
+      {% if site.get('intro_verse') %}<p class="intro-verse about-verse">{% for line in site.intro_verse %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endif %}
       {% for para in site.about_bio %}<p class="about-lede">{{ para }}</p>{% endfor %}
       {% if site.get('about_poem') %}<p class="about-poem">{% for line in site.about_poem %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
       <hr>

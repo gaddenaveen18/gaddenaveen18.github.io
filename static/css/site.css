@@ -634,6 +634,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 
 /* Books & Audio: one short card per series; the summary, ebook and audiobook links live on each series page */
 .books .series-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-.books .series-card { align-content: start; gap: 0; padding: 1.5rem 1.6rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 8px; }
+.books .series-card { display: flex; flex-direction: column; gap: 0; padding: 1.5rem 1.6rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 8px; }
 .books .series-block-about { margin-bottom: 1.2rem; }
 .series-open { margin: auto 0 0; }
+.about-verse { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 3px solid var(--accent); font-style: italic; color: var(--accent); }

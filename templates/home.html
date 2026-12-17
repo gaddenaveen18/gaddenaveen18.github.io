@@ -19,7 +19,7 @@
       {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
       {% set sh = site.get('start_here') %}
       {% if sh and site.get('photo') %}<p class="start-here start-here-top">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
-      {# Homepage kept short: the longer verse and poem live on the About page #}
+      {# Homepage kept short: the intro verse and the poem are shown on the About page #}
       {% if site.get('photo') and site.get('intro_line') %}
       <p class="intro-body">{{ site.intro_line }}</p>
       {% elif site.get('photo') and site.get('short_bio') %}
