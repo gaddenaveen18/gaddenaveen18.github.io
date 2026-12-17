@@ -17,6 +17,21 @@
     {% endif %}
   </div>
 </section>
+{% if latest_series %}
+<section class="feature feature-archive">
+  <div class="wrap narrow">
+    <a class="feature-card{% if latest_series.meta.get('image') %} has-image{% endif %}" href="{{ base }}{{ latest_series.url }}">
+      <span class="feature-text">
+        <span class="series-kicker"><span aria-hidden="true">🧠</span> {{ series_label }}, latest</span>
+        <span class="feature-title">{{ latest_series.title }}</span>
+        <span class="feature-excerpt">{{ latest_series.excerpt }}</span>
+        <span class="feature-meta"><time datetime="{{ latest_series.date.isoformat() }}">{{ latest_series.date|date }}</time></span>
+      </span>
+      {% if latest_series.meta.get('image') %}<img class="feature-thumb" src="{{ base }}/assets/{{ latest_series.meta.image }}" alt="" loading="lazy">{% endif %}
+    </a>
+  </div>
+</section>
+{% endif %}
 <section class="archive">
   <div class="wrap narrow">
     {% for year, items in years %}

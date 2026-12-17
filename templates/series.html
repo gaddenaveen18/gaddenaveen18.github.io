@@ -14,7 +14,7 @@
       {% if s.get('listen_steps') %}<a class="button quiet" href="#listen">Launch offer: first 100 listeners</a>{% endif %}
     </p>
     <ul class="format-row">
-      <li><span class="format-name">Ten-minute summary</span><span class="format-state"><a href="#summary">Read below</a>{% if s.get('summary_spotify_url') %} · <a href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download PDF</a>{% endif %}</span></li>
+      <li><span class="format-name">Ten-minute summary</span><span class="format-state"><a href="#summary">Read below</a>{% if s.get('summary_youtube_url') %} · <a href="{{ s.summary_youtube_url }}" rel="noopener">Watch on YouTube</a>{% endif %}{% if s.get('summary_spotify_url') %} · <a href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download PDF</a>{% endif %}</span></li>
       <li><span class="format-name">Full audiobook</span><span class="format-state">{% if s.get('spotify_url') %}On Spotify{% else %}Coming soon{% endif %}</span></li>
       <li><span class="format-name">Kindle ebook</span><span class="format-state">{% if s.get('kindle_url') %}<a href="{{ s.kindle_url }}" rel="noopener">On Amazon</a>{% else %}Coming soon{% endif %}</span></li>
       <li><span class="format-name">Paperback</span><span class="format-state">{% if s.get('paperback_live') %}<a href="{{ s.kindle_url }}" rel="noopener">On Amazon</a>{% else %}Coming soon{% endif %}</span></li>

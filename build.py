@@ -241,7 +241,8 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     write("/", "home.html", posts=posts[: cfg.get("home_post_count", 6)], all_count=len(posts),
           latest_series=series_posts[0] if series_posts else None, frameworks=frameworks, books=books,
           latest_frameworks=frameworks[: cfg.get("home_framework_count", 3)])
-    write("/posts/", "archive.html", posts=posts, years=_group_by_year(posts))
+    write("/posts/", "archive.html", posts=posts, years=_group_by_year(posts),
+          latest_series=series_posts[0] if series_posts else None)
     for p in posts:
         write(p.url, "post.html", item=p)
     if frameworks:

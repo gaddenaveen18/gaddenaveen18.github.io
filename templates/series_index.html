@@ -14,8 +14,8 @@
       <div class="shelf-wall">
         <ul class="shelf-books">
           {% for s in series_list %}{% if s.get('cover') or s.get('photo') %}
-          <li>{% if s.get('photo') %}<a class="book-photo" href="#{{ s.slug }}" aria-label="{{ s.name }} ({{ s.label }})"><img src="{{ base }}{{ s.photo }}" alt="{{ s.get('photo_alt', s.get('cover_alt', s.name)) }}" loading="lazy"></a>
-          {% else %}<a class="book" href="#{{ s.slug }}" aria-label="{{ s.name }} ({{ s.label }})">
+          <li>{% if s.get('photo') %}<a class="book-photo" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})"><img src="{{ base }}{{ s.photo }}" alt="{{ s.get('photo_alt', s.get('cover_alt', s.name)) }}" loading="lazy"></a>
+          {% else %}<a class="book" href="{{ base }}/books-audio/{{ s.slug }}/" aria-label="{{ s.name }} ({{ s.label }})">
             <span class="book-body">
               <img class="book-front" src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy">
               <span class="book-spine"></span><span class="book-pages"></span><span class="book-back"></span>
@@ -29,11 +29,6 @@
     </section>
   </div>
 </section>
-<div class="wrap">
-  <figure class="journey-figure">
-    <img src="{{ base }}/assets/art/journey-of-experiences.webp" srcset="{{ base }}/assets/art/journey-of-experiences-sm.webp 900w, {{ base }}/assets/art/journey-of-experiences.webp 1536w" sizes="(max-width: 860px) 100vw, 52rem" width="1536" height="1024" alt="A Journey of Experiences and Perspectives: the Eight Limbs of Yoga, engineering, poetry and travel lead to books and audio, which lead to your own perspective." loading="lazy" decoding="async">
-  </figure>
-</div>
 <section class="books">
   <div class="wrap">
     <ul class="series-list">
@@ -41,7 +36,9 @@
       <li class="series-card" id="{{ s.slug }}">
         <h2 class="series-block-title"><span class="series-block-label">{{ s.label }}</span> {{ s.name }}{% if s.get('subtitle') %}<span class="series-block-sub">{{ s.subtitle }}</span>{% endif %}</h2>
         {% if s.get('about') %}<p class="series-block-about">{{ s.about }}</p>{% endif %}
-        {% if s.get('no_page') and not (s.get('summary_youtube_url') or s.get('kindle_url') or s.get('spotify_url') or s.get('spotify_soon')) %}
+        {% if not s.get('no_page') %}
+        <p class="series-open"><a class="button" href="{{ base }}/books-audio/{{ s.slug }}/">Open {{ s.label }} <span aria-hidden="true">→</span></a></p>
+        {% elif not (s.get('summary_youtube_url') or s.get('kindle_url') or s.get('spotify_url') or s.get('spotify_soon')) %}
         <p class="series-soon">Coming soon. The summary, ebook, paperback and audiobook links will appear here when the book is out.</p>
         {% else %}
         <ol class="series-steps">
@@ -83,7 +80,6 @@
           {% endif %}
         </ol>
         {% endif %}
-        {% if s.get('listen_steps') %}<p class="listen-callout"><strong>{{ s.label }} launch offer:</strong> The first 100 listeners get a complimentary copy of the complete {{ s.label }} audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="{{ s.get('subscribe_url', site.substack_url ~ '/subscribe') }}" rel="noopener">Substack</a> and reply to the welcome email. <a href="{{ base }}/books-audio/{{ s.slug }}/#listen">See how it works</a>.</p>{% endif %}
       </li>
       {% endfor %}
     </ul>

@@ -617,3 +617,23 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
   .highlight.is-infinity .highlight-n { font-size: 2.6rem; height: 2.1rem; }
   .highlight-label { font-size: .84rem; }
 }
+
+/* Home: a short page. The journey picture as the centerpiece, then one button per section. */
+.home-journey { padding: 0 0 .5rem; }
+.journey-home { margin: 0 auto; max-width: 56rem; }
+.home-go { padding: .5rem 0 3.5rem; }
+.home-go-line { margin: 0 auto 1.1rem; max-width: 46rem; text-align: center; font: italic 1.08rem/1.5 var(--serif); color: var(--muted); }
+.go-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 56rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.go-grid a { display: grid; gap: .45rem; justify-items: center; text-align: center; height: 100%; padding: 1.1rem .9rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 8px; color: inherit; text-decoration: none; }
+.go-grid a:hover { border-color: var(--accent); }
+.go-grid a:hover .offer-go { transform: translateX(3px); }
+.go-role { font: 600 .68rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.go-title { font: 600 1.1rem/1.25 var(--sans); }
+.go-grid li.is-soon a { opacity: .78; }
+@media (max-width: 720px) { .go-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-go { padding-bottom: 2.5rem; } }
+
+/* Books & Audio: one short card per series; the summary, ebook and audiobook links live on each series page */
+.books .series-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.books .series-card { align-content: start; gap: 0; padding: 1.5rem 1.6rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 8px; }
+.books .series-block-about { margin-bottom: 1.2rem; }
+.series-open { margin: auto 0 0; }

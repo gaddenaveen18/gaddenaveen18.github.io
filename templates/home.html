@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import post_row, question_loop, card, subscribe_box %}
+{% from "_macros.html" import question_loop %}
 {% block header_class %} masthead-map{% endblock %}
 {% block header_extra %}{% if site.get('highlights') %}
 <div class="highlights-band">
@@ -19,16 +19,15 @@
       {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
       {% set sh = site.get('start_here') %}
       {% if sh and site.get('photo') %}<p class="start-here start-here-top">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
-      {% if site.get('photo') and site.get('intro_verse') %}
-      <p class="intro-verse">{% for line in site.intro_verse %}<span class="vl">{{ line }}</span>{% endfor %}</p>
-      {% if site.get('intro_line') %}<p class="intro-body">{{ site.intro_line }}</p>{% endif %}
+      {# Homepage kept short: the longer verse and poem live on the About page #}
+      {% if site.get('photo') and site.get('intro_line') %}
+      <p class="intro-body">{{ site.intro_line }}</p>
       {% elif site.get('photo') and site.get('short_bio') %}
       <p class="intro-body">{{ site.short_bio }}</p>
       {% else %}
       <p class="intro-body">I write <em>{{ series_label }}</em>, a series I publish from time to time: one idea about leadership, engineering or work, examined from a different angle. This site keeps every post, framework and book in one place.</p>
       {% endif %}
-      {% if site.get('photo') and site.get('about_poem') %}<p class="hero-verse">{% for line in site.about_poem %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
-      {% elif not sh %}<p class="intro-links">
+      {% if not sh and not site.get('photo') %}<p class="intro-links">
         {% if frameworks %}<a class="button" href="{{ base }}/frameworks/">Explore the frameworks</a>{% else %}<a class="button" href="{{ base }}/posts/">Read the Thought Experiments</a>{% endif %}
       </p>{% endif %}
       {% if sh and not site.get('photo') %}<p class="start-here">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
@@ -81,65 +80,29 @@
   </div>
 </section>
 
-{% if site.get('offerings') %}
-<section class="offerings">
+{% set journey = site.get('journey_image') %}
+{% if journey %}
+<section class="home-journey" aria-label="{{ journey.title }}">
   <div class="wrap">
-    <h2 class="section-title">What you’ll find here</h2>
-    {% if site.get('offerings_line') %}<p class="section-sub">{{ site.offerings_line }}</p>{% endif %}
-    <ul class="offer-grid">
+    <figure class="journey-figure journey-home">
+      <img src="{{ base }}/assets/{{ journey.src }}"{% if journey.get('src_small') %} srcset="{{ base }}/assets/{{ journey.src_small }} 900w, {{ base }}/assets/{{ journey.src }} 1536w" sizes="(max-width: 860px) 100vw, 56rem"{% endif %} width="1536" height="1024" alt="{{ journey.alt }}" decoding="async">
+    </figure>
+  </div>
+</section>
+{% endif %}
+
+{% if site.get('offerings') %}
+<nav class="home-go" aria-label="Explore the site">
+  <div class="wrap">
+    {% if site.get('offerings_line') %}<p class="home-go-line">{{ site.offerings_line }}</p>{% endif %}
+    <ul class="go-grid">
       {% for o in site.offerings %}
       {% set soon = o.get('soon_key') and site.get(o.soon_key) and not (o.url == '/books/' and books) and not (o.url == '/frameworks/' and frameworks) %}
-      <li{% if soon %} class="is-soon"{% endif %}><a href="{{ base }}{{ o.url }}">{% if o.get('role') %}<span class="offer-role">{{ o.role }}</span>{% endif %}<span class="offer-title">{{ o.title }}{% if soon %} <span class="offer-soon">Coming soon</span>{% else %} <span class="offer-go" aria-hidden="true">→</span>{% endif %}</span><span class="offer-text">{{ o.text }}</span></a></li>
+      <li{% if soon %} class="is-soon"{% endif %}><a href="{{ base }}{{ o.url }}">{% if o.get('role') %}<span class="go-role">{{ o.role }}</span>{% endif %}<span class="go-title">{{ o.title }}{% if soon %} <span class="offer-soon">Coming soon</span>{% else %} <span class="offer-go" aria-hidden="true">→</span>{% endif %}</span></a></li>
       {% endfor %}
     </ul>
   </div>
-</section>
+</nav>
 {% endif %}
-
-{% if latest_series %}
-<section class="feature">
-  <div class="wrap">
-    <a class="feature-card{% if latest_series.meta.get('image') %} has-image{% endif %}" href="{{ base }}{{ latest_series.url }}">
-      <span class="feature-text">
-        <span class="series-kicker"><span aria-hidden="true">🧠</span> {{ series_label }}, latest</span>
-        <span class="feature-title">{{ latest_series.title }}</span>
-        <span class="feature-excerpt">{{ latest_series.excerpt }}</span>
-        <span class="feature-meta"><time datetime="{{ latest_series.date.isoformat() }}">{{ latest_series.date|date }}</time></span>
-      </span>
-      {% if latest_series.meta.get('image') %}<img class="feature-thumb" src="{{ base }}/assets/{{ latest_series.meta.image }}" alt="" loading="lazy">{% endif %}
-    </a>
-    {% if all_count > 1 %}<p class="more"><a href="{{ base }}/posts/">All posts <span aria-hidden="true">→</span></a></p>{% endif %}
-  </div>
-</section>
-{% endif %}
-
-{% if books %}
-<section class="books-strip">
-  <div class="wrap"><div class="col">
-    <h2 class="section-title">Books · <em>Thought Experiments for the Superintelligence Era</em></h2>
-    <ul class="book-row">
-      {% for b in books %}
-      <li><a href="{{ base }}{{ b.url }}"><img src="{{ base }}/assets/{{ b.meta.cover }}" alt="" loading="lazy" width="300" height="375"><span class="book-row-vol">Vol. {{ b.meta.volume }}</span><span class="book-row-title">{{ b.title }}</span></a></li>
-      {% endfor %}
-    </ul>
-    <p class="more"><a href="{{ base }}/books/">All books</a></p>
-  </div></div>
-</section>
-{% endif %}
-
-{% if latest_frameworks %}
-<section class="frameworks">
-  <div class="wrap">
-    <h2 class="section-title">Latest frameworks</h2>
-    <ul class="cards cards-strip">
-      {% for f in latest_frameworks %}{{ card(f) }}{% endfor %}
-    </ul>
-    {% if frameworks|length > latest_frameworks|length %}<p class="more"><a href="{{ base }}/frameworks/">All frameworks <span aria-hidden="true">→</span></a></p>{% endif %}
-  </div>
-</section>
-{% endif %}
-
-
-
 
 {% endblock %}

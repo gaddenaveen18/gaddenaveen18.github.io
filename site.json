@@ -86,8 +86,20 @@
       "text": "Short books that go deeper, with space to write your own answers and a closing poem, and audio to listen to on a walk, a drive or a commute.",
       "url": "/books-audio/",
       "role": "The conversation"
+    },
+    {
+      "title": "About",
+      "text": "Who I am: three languages, four fields of study and three countries, and where these ideas come from.",
+      "url": "/about/",
+      "role": "The person"
     }
   ],
+  "journey_image": {
+    "title": "A Journey of Experiences and Perspectives",
+    "src": "art/journey-of-experiences.webp",
+    "src_small": "art/journey-of-experiences-sm.webp",
+    "alt": "A Journey of Experiences and Perspectives: the Eight Limbs of Yoga, engineering, poetry and travel lead to books and audio, which lead to your own perspective."
+  },
   "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it.",
   "intro_verse": [
     "Three languages taught me ways of saying.",
