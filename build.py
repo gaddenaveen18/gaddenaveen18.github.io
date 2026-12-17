@@ -212,7 +212,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         for part in s_.get("parts", []):
             if part.get("post") in by_slug:
                 by_slug[part["post"]].meta["in_series"] = {"slug": s_["slug"], "label": s_["label"], "name": s_["name"], "part": part["n"]}
-    start_here = [{"post": by_slug[sh["slug"]], "note": sh.get("note", "")} for sh in cfg.get("start_here", []) if sh.get("slug") in by_slug]
+    writing_start = [{"post": by_slug[sh["slug"]], "note": sh.get("note", "")} for sh in cfg.get("writing_start_here", []) if sh.get("slug") in by_slug]
     by_book_source = {b.meta.get("source_post", "").lower(): b for b in books if b.meta.get("source_post")}
     for p in posts:
         p.meta["book"] = by_book_source.get(p.title.lower())
@@ -251,7 +251,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
           latest_series=series_posts[0] if series_posts else None, frameworks=frameworks, books=books,
           latest_frameworks=frameworks[: cfg.get("home_framework_count", 3)])
     write("/posts/", "archive.html", posts=posts, years=_group_by_year(posts),
-          latest_series=series_posts[0] if series_posts else None, start_here=start_here)
+          latest_series=series_posts[0] if series_posts else None, writing_start=writing_start)
     for p in posts:
         write(p.url, "post.html", item=p)
     if frameworks:
