@@ -640,3 +640,25 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .about-verse { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 3px solid var(--accent); font-style: italic; color: var(--accent); }
 .go-grid a { align-content: start; }
 .go-text { color: var(--muted); font-size: .95rem; line-height: 1.45; }
+
+/* Reader invitation (Books & Audio and series pages) */
+.reader-invite { margin: 2.25rem 0 1.5rem; padding: 1.25rem 1.4rem 1.1rem; border: 1px solid var(--rule); border-left: 4px solid var(--accent, #1f5d99); border-radius: 0 10px 10px 0; background: var(--accent-soft, rgba(31,93,153,.07)); font-family: var(--sans); max-width: 44rem; }
+.reader-invite-title { font-weight: 700; font-size: 1.1rem; margin: 0 0 .4rem; }
+.reader-invite-text, .reader-invite-how { margin: 0 0 .5rem; line-height: 1.55; }
+.reader-invite-how { font-size: .92rem; opacity: .85; }
+.reader-invite-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 0; }
+.series-summary .reader-invite { margin-top: 2.5rem; }
+
+/* Start here (Writing page) */
+.start-here { margin: 0 0 1.5rem; }
+.start-here-title { font-family: var(--sans); font-size: 1.05rem; margin: 0 0 .6rem; }
+.start-here-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; counter-reset: sh; }
+.start-here-list li { counter-increment: sh; }
+.start-here-list a { display: grid; grid-template-columns: 1.8rem 1fr; column-gap: .5rem; padding: .7rem .9rem; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; color: inherit; }
+.start-here-list a::before { content: counter(sh); grid-row: span 2; font-family: var(--sans); font-weight: 700; color: var(--accent, #1f5d99); }
+.start-here-list a:hover, .start-here-list a:focus-visible { border-color: var(--accent, #1f5d99); }
+.start-here-name { font-weight: 600; font-family: var(--sans); }
+.start-here-note { font-size: .92rem; opacity: .85; }
+
+/* Post footer links to its series and frameworks */
+.post-links { list-style: none; margin: 0 0 1.25rem; padding: 0; font-family: var(--sans); font-size: .95rem; display: grid; gap: .35rem; }

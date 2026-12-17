@@ -143,5 +143,15 @@
   ],
   "books_interests": "The ideas come from what I care about: the Eight Limbs of Yoga, poetry and reflective writing, more than 25 years of travel, experiencing different cultures, seeing the world through others' perspectives, and my technical background.",
   "books_who": "Part engineer. Part poet. Always curious.",
-  "books_who_line": "I lead engineering teams and write short books on thinking well in the age of superintelligence."
+  "books_who_line": "I’m an engineer, poet, and collector of perspectives. My books explore the questions that emerge where technology, experience, and everyday life meet.",
+  "reader_invite": {
+    "title": "Your turn: add your perspective",
+    "text": "Pick one thought experiment, write your own answer, and send it to me. The same question looks different from every life, and your answer keeps the conversation going.",
+    "how": "Reply to any of my Substack emails, or leave a comment on my posts on LinkedIn."
+  },
+  "start_here": [
+    {"slug": "perfect-knowledge-vs-imperfect-brilliance", "note": "Where the series begins: what might perfect knowledge never discover?"},
+    {"slug": "right-questions-vs-right-answers", "note": "Why a better question beats a perfect answer, with The Question Loop."},
+    {"slug": "problems-return-when-lessons-dont", "note": "From years of keeping systems running: why some problems keep coming back."}
+  ]
 }

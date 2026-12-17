@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros.html" import reader_invite %}
 {% set title = "Books & Audio" %}
 {% set description = (site.book_series_name ~ ", a growing book series by " ~ site.author) if site.get('book_series_name') else ("Book series by " ~ site.author) %}{% set description = description ~ ": short thought experiments to read and to listen to." %}
 {% block content %}
@@ -84,6 +85,7 @@
       {% endfor %}
     </ul>
     <p class="series-more">More series are on the way.</p>
+    {{ reader_invite() }}
   </div>
 </section>
 {% endblock %}

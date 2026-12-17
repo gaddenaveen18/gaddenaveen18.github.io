@@ -17,6 +17,18 @@
     {% endif %}
   </div>
 </section>
+{% if start_here %}
+<section class="start-here" aria-labelledby="start-here-title">
+  <div class="wrap narrow">
+    <h2 class="start-here-title" id="start-here-title">New here? Start with these three</h2>
+    <ol class="start-here-list">
+      {% for sh in start_here %}
+      <li><a href="{{ base }}{{ sh.post.url }}"><span class="start-here-name">{{ sh.post.title }}</span><span class="start-here-note">{{ sh.note }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
 {% if latest_series %}
 <section class="feature feature-archive">
   <div class="wrap narrow">

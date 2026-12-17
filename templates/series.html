@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros.html" import reader_invite %}
 {% set title = s.label ~ ": " ~ s.name %}
 {% set description = s.blurb %}
 {% block content %}
@@ -8,16 +9,20 @@
     <h1>{{ s.name }}</h1>
     <p class="series-question">{{ s.question }}</p>
     <p class="page-sub books-sub">{{ s.blurb }}</p>
+    {# One order on every series page: summary, ebook, audiobook, video, then Substack last #}
     <p class="series-actions">
-      {% if s.get('spotify_url') %}<a class="button" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Full audiobook on Spotify</a>{% endif %}
-      <a class="button quiet" href="#summary">Read the ten-minute summary</a>
-      {% if s.get('listen_steps') %}<a class="button quiet" href="#listen">Launch offer: first 100 listeners</a>{% endif %}
+      <a class="button" href="#summary">Read the ten-minute summary</a>
+      {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">Ebook on Amazon</a>{% endif %}
+      {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Audiobook on Spotify</a>{% endif %}
+      {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">Video on YouTube</a>{% endif %}
+      {% if s.get('listen_steps') %}<a class="button quiet" href="#listen">Substack launch offer</a>{% elif s.get('subscribe_url') %}<a class="button quiet" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a>{% endif %}
     </p>
     <ul class="format-row">
-      <li><span class="format-name">Ten-minute summary</span><span class="format-state"><a href="#summary">Read below</a>{% if s.get('summary_youtube_url') %} · <a href="{{ s.summary_youtube_url }}" rel="noopener">Watch on YouTube</a>{% endif %}{% if s.get('summary_spotify_url') %} · <a href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download PDF</a>{% endif %}</span></li>
-      <li><span class="format-name">Full audiobook</span><span class="format-state">{% if s.get('spotify_url') %}On Spotify{% else %}Coming soon{% endif %}</span></li>
+      <li><span class="format-name">Ten-minute summary</span><span class="format-state"><a href="#summary">Read below</a>{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download PDF</a>{% endif %}{% if s.get('summary_spotify_url') %} · <a href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}</span></li>
       <li><span class="format-name">Kindle ebook</span><span class="format-state">{% if s.get('kindle_url') %}<a href="{{ s.kindle_url }}" rel="noopener">On Amazon</a>{% else %}Coming soon{% endif %}</span></li>
       <li><span class="format-name">Paperback</span><span class="format-state">{% if s.get('paperback_live') %}<a href="{{ s.kindle_url }}" rel="noopener">On Amazon</a>{% else %}Coming soon{% endif %}</span></li>
+      <li><span class="format-name">Full audiobook</span><span class="format-state">{% if s.get('spotify_url') %}<a href="{{ s.spotify_url }}" rel="noopener">On Spotify</a>{% else %}Coming soon{% endif %}</span></li>
+      <li><span class="format-name">Video summary</span><span class="format-state">{% if s.get('summary_youtube_url') %}<a href="{{ s.summary_youtube_url }}" rel="noopener">On YouTube</a>{% else %}Coming soon{% endif %}</span></li>
     </ul>
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
     {% if s.get('listen_steps') %}<p class="listen-callout"><strong>Launch offer:</strong> The first 100 listeners get a complimentary copy of the complete {{ s.label }} audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="{{ s.subscribe_url }}" rel="noopener">Substack</a> and reply to the welcome email. <a href="#listen">See how it works</a>.</p>{% endif %}
@@ -76,6 +81,7 @@
       <p class="series-note">{{ s.get('ebook_note', '') }}</p>
     </div>
     <p class="series-note">{{ s.get('audio_note', '') }}</p>
+    {{ reader_invite() }}
     <p class="more"><a href="{{ base }}/books-audio/">All books and audio</a></p>
   </div>
 </section>
