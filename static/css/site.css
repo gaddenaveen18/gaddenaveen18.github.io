@@ -662,3 +662,14 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 
 /* Post footer links to its series and frameworks */
 .post-links { list-style: none; margin: 0 0 1.25rem; padding: 0; font-family: var(--sans); font-size: .95rem; display: grid; gap: .35rem; }
+
+/* Homepage: pick a series to start with */
+.start-pick { font-style: normal; max-width: 36rem; }
+.start-pick-lead { margin: 0 0 .5rem; font: italic 1.05rem/1.5 var(--serif); color: var(--muted); }
+.start-pick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.start-pick-list li { display: grid; gap: .1rem; }
+.start-here.start-pick .start-pick-list a { white-space: normal; font-family: var(--sans); font-size: 1rem; }
+.start-here.start-pick span.start-pick-label { color: var(--accent); font-weight: 700; margin-right: .25rem; }
+.start-here.start-pick span.start-pick-line { color: var(--muted); font: .93rem/1.45 var(--sans); }
+.start-pick-more { margin: .7rem 0 0; font: .95rem/1.4 var(--sans); }
+.start-here.start-pick .start-pick-more a { white-space: nowrap; }
