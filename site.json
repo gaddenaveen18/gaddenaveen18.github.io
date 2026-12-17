@@ -72,26 +72,30 @@
       "title": "Writing",
       "text": "Short Thought Experiment posts. Each asks one question to get you thinking. A three-minute read.",
       "url": "/posts/",
-      "role": "The question"
+      "role": "The question",
+      "short": "Short posts that each ask one question. A three-minute read."
     },
     {
       "title": "Frameworks",
       "text": "One picture and a few clear steps you can use at work, with questions to try with your team.",
       "url": "/frameworks/",
       "soon_key": "frameworks_coming_soon",
-      "role": "The shape"
+      "role": "The shape",
+      "short": "One picture and a few clear steps you can use at work."
     },
     {
       "title": "Books & Audio",
       "text": "Short books that go deeper, with space to write your own answers and a closing poem, and audio to listen to on a walk, a drive or a commute.",
       "url": "/books-audio/",
-      "role": "The conversation"
+      "role": "The conversation",
+      "short": "Short books and audiobooks that take each idea deeper."
     },
     {
       "title": "About",
       "text": "Who I am: three languages, four fields of study and three countries, and where these ideas come from.",
       "url": "/about/",
-      "role": "The person"
+      "role": "The person",
+      "short": "Who I am and where these ideas come from."
     }
   ],
   "journey_image": {
