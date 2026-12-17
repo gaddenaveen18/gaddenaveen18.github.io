@@ -21,13 +21,7 @@
       {% if sh and site.get('photo') %}
       {% set pickable = series_list|rejectattr('no_page')|list if series_list else [] %}
       {% if pickable|length > 1 %}
-      <div class="start-here start-here-top start-pick">
-        <p class="start-pick-lead">{{ sh.text }}</p>
-        <ul class="start-pick-list">
-          {% for s in pickable %}<li><a href="{{ base }}/books-audio/{{ s.slug }}/#summary"><span class="start-pick-label">{{ s.label }}</span> {{ s.name }}</a>{% if s.get('home_line') %}<span class="start-pick-line">{{ s.home_line }}</span>{% endif %}</li>{% endfor %}
-        </ul>
-        <p class="start-pick-more"><a href="{{ base }}/books-audio/">All books and audio</a> <span aria-hidden="true">→</span></p>
-      </div>
+      <p class="start-here start-here-top start-pick">{{ sh.text }} {% for s in pickable %}<a href="{{ base }}/books-audio/#{{ s.slug }}">{{ s.label }}</a>{{ ' · ' if not loop.last }}{% endfor %} · <a href="{{ base }}/books-audio/">All series</a> <span aria-hidden="true">→</span></p>
       {% else %}<p class="start-here start-here-top">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
       {% endif %}
       {# Homepage kept short: the intro verse and the poem are shown on the About page #}
