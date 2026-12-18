@@ -664,17 +664,15 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .post-links { list-style: none; margin: 0 0 1.25rem; padding: 0; font-family: var(--sans); font-size: .95rem; display: grid; gap: .35rem; }
 .books .series-card { scroll-margin-top: 5rem; }
 
-/* Homepage: free summaries line */
-.start-here.start-free { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-style: normal; max-width: 40rem; }
-.start-here.start-free .start-free-text { color: var(--ink); font: 500 1.02rem/1.45 var(--sans); }
-.start-here.start-free a.button { border-bottom: 0; font-family: var(--sans); white-space: nowrap; }
-.start-here.start-free a.button span { color: inherit; }
-
-/* Homepage: watercolor portrait (wide on desktop, tall on phones) */
-.home-portrait { padding: 1rem 0 .5rem; }
-.portrait-figure { display: block; margin: 0 auto; max-width: 60rem; }
-.portrait-figure img { display: block; width: 100%; height: auto; }
-@media (max-width: 700px) { .portrait-figure { max-width: 30rem; } }
+/* Homepage: start with a free thought experiment */
+.start-free { margin: 1.4rem 0 .5rem; padding: 1.1rem 1.25rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; max-width: 40rem; }
+.start-free-heading { margin: 0 0 .35rem; font: 600 1.3rem/1.3 var(--serif); color: var(--ink); }
+.start-free-text { margin: 0 0 .9rem; font: 400 1.02rem/1.5 var(--sans); color: var(--ink); }
+.start-free-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+.start-free-actions .button { font-family: var(--sans); }
+.start-free-note { margin: .8rem 0 0; font: italic .95rem/1.45 var(--serif); color: var(--muted); }
+.home-poem { padding: 1rem 0 2.5rem; }
+.home-poem-lines { margin: 0 auto; max-width: 30rem; text-align: center; font: italic 1.15rem/1.6 var(--serif); color: var(--muted); }
 
 /* Countries banner labels (desktop) */
 .world-place, .world-roles { display: none; }
@@ -698,20 +696,46 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 
 .series-subscribe { margin: 1rem 0 .5rem; font-family: var(--sans); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
 .series-subscribe-note { font-size: .92rem; opacity: .85; }
-.start-here.start-free .start-free-heading { flex-basis: 100%; margin: 0; font: 600 .78rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent, inherit); }
-.start-here.start-free p.start-free-text { margin: 0; flex: 1 1 18rem; }
 
-/* Home: the journey artwork (wide picture with its own text; phones scroll it sideways rather than crop it) */
+/* Home: the journey artwork (desktop picture, coordinated phone picture below 700px; no frame) */
+.home-journey { padding: .5rem 0 1rem; }
 .home-journey .wrap { max-width: 72rem; }
-.journey-scroll { margin: 0 auto; }
-.journey-art { display: block; width: 100%; height: auto; }
-.journey-hint { display: none; margin: .4rem 0 0; font: .85rem/1.4 var(--sans); color: var(--muted); text-align: center; }
-@media (max-width: 700px) {
-  .journey-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .journey-art { width: 800px; max-width: none; }
-  .journey-hint { display: block; }
-}
+.journey-art, .journey-art img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .home-journey .wrap { padding-left: .5rem; padding-right: .5rem; } }
+/* The phone picture's text sits on a see-through background, so keep a light page tone behind it in dark mode */
+@media (prefers-color-scheme: dark) and (max-width: 700px) { .home-journey { background: #fbfaf6; } }
 .world-place.is-home .world-place-name { font-size: .82rem; color: #fff; }
 .world-place.is-home .world-place-name::before { content: "★ "; color: #f3d9a4; }
 .world-place.is-home .world-place-note { color: #f3d9a4; font-weight: 600; }
 .intro-hero .intro-grid.solo { grid-template-columns: minmax(0, 1fr); }
+
+/* Free versus complete edition tags */
+.edition-tag { display: inline-block; margin-left: .4rem; padding: .1rem .5rem; border: 1px solid var(--rule); border-radius: 999px; font: 600 .7rem/1.5 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); vertical-align: middle; }
+.edition-tag.is-free { border-color: var(--accent); color: var(--accent); }
+h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
+
+/* Books & Audio: the free chooser, then all series */
+.books-free { padding: .5rem 0 1.5rem; }
+.books-free h2 { margin: 0 0 .3rem; font-size: 1.45rem; }
+.books-free-lead { margin: 0 0 1rem; color: var(--muted); font-family: var(--sans); font-size: 1rem; }
+.books-free-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.books-free-col { padding: 1rem 1.15rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); scroll-margin-top: 5rem; }
+.books-free-col h3 { margin: 0 0 .5rem; font: 700 1rem/1.3 var(--sans); }
+.books-free-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; font-family: var(--sans); font-size: .95rem; line-height: 1.45; }
+.books-free-name { display: block; font-weight: 600; }
+.books-all-title { margin: 0 0 1rem; font-size: 1.45rem; }
+.series-card { padding: 1.25rem 1.35rem; border: 1px solid var(--rule); border-radius: 10px; }
+.series-card-top { display: flex; gap: 1.1rem; align-items: flex-start; }
+.series-card-cover { flex: 0 0 auto; width: 5.5rem; }
+.series-card-cover img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.series-card-text { min-width: 0; }
+.series-card .series-block-title { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.series-ways { display: grid; gap: .7rem; margin: .4rem 0 0; }
+.series-way { display: grid; gap: .35rem; }
+.series-way dt { font: 700 .92rem/1.3 var(--sans); }
+.series-way dd { margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.series-way.is-free { padding: .7rem .85rem; border-radius: 8px; background: var(--accent-soft); }
+.series-open { margin: .2rem 0 0; font-family: var(--sans); font-size: .95rem; }
+.series-explore { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.series-explore h2 { margin-top: 0; }
+@media (max-width: 520px) { .series-card-cover { width: 4.25rem; } .series-way dd .button { flex: 1 1 100%; text-align: center; } }

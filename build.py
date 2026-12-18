@@ -266,7 +266,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     if series_list:
         write("/books-audio/", "series_index.html", series_list=series_list)
         for s in series_list:
-            write(f"/books-audio/{s['slug']}/", "series.html", s=s)
+            write(f"/books-audio/{s['slug']}/", "series.html", s=s, series_list=series_list)
         # the old Books and Audiobooks addresses now lead to the combined page
         write("/books/", "redirect.html", to="/books-audio/", to_title="Books & Audio")
         write("/audiobooks/", "redirect.html", to="/books-audio/", to_title="Books & Audio")

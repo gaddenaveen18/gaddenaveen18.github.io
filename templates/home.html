@@ -18,10 +18,6 @@
       {% set accent = site.get('tagline_accent', '') %}
       <p class="intro-lede">{% if site.get('photo') and accent and accent in site.tagline %}{{ site.tagline.split(accent)[0] }}<em class="lede-accent">{{ accent }}</em>{{ site.tagline.split(accent, 1)[1] }}{% else %}{{ site.tagline }}{% endif %}</p>
       {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
-      {% set sh = site.get('start_here') %}
-      {% if sh and site.get('photo') %}
-      <div class="start-here start-here-top start-free">{% if sh.get('heading') %}<h2 class="start-free-heading">{{ sh.heading }}</h2>{% endif %}<p class="start-free-text">{{ sh.text }}</p><a class="button" href="{{ base }}/books-audio/">{{ sh.get('button', 'All series') }} <span aria-hidden="true">→</span></a></div>
-      {% endif %}
       {# Homepage kept short: the intro verse and the poem are shown on the About page #}
       {% if site.get('photo') and site.get('intro_line') %}
       <p class="intro-body">{{ site.intro_line }}</p>
@@ -29,6 +25,19 @@
       <p class="intro-body">{{ site.short_bio }}</p>
       {% else %}
       <p class="intro-body">I write <em>{{ series_label }}</em>, a series I publish from time to time: one idea about leadership, engineering or work, examined from a different angle. This site keeps every post, framework and book in one place.</p>
+      {% endif %}
+      {% set sh = site.get('start_here') %}
+      {% if sh and site.get('photo') %}
+      <section class="start-free" aria-labelledby="start-free-heading">
+        <h2 class="start-free-heading" id="start-free-heading">{{ sh.heading }}</h2>
+        <p class="start-free-text">{{ sh.text }}</p>
+        <p class="start-free-actions">
+          <a class="button" href="{{ base }}/books-audio/#read-free">Read Free</a>
+          <a class="button" href="{{ base }}/books-audio/#listen-free">Listen Free</a>
+          <a class="button quiet" href="{{ base }}/books-audio/">{{ sh.get('button', 'Explore All Series') }} <span aria-hidden="true">→</span></a>
+        </p>
+        {% if sh.get('collection_line') %}<p class="start-free-note">{{ sh.collection_line }}</p>{% endif %}
+      </section>
       {% endif %}
       {% if not sh and not site.get('photo') %}<p class="intro-links">
         {% if frameworks %}<a class="button" href="{{ base }}/frameworks/">Explore the frameworks</a>{% else %}<a class="button" href="{{ base }}/posts/">Read the Thought Experiments</a>{% endif %}
@@ -89,10 +98,10 @@
 {% if journey %}
 <section class="home-journey">
   <div class="wrap">
-    <div class="journey-scroll" role="region" tabindex="0" aria-label="{{ journey.title }}">
-      <img class="journey-art" src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 700px) 800px, (max-width: 1200px) 94vw, 68rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" fetchpriority="high" decoding="async">
-    </div>
-    <p class="journey-hint"><span>Swipe to see the whole picture</span> · <a href="{{ base }}/assets/{{ journey.src }}">Open it full size</a></p>
+    <picture class="journey-art">
+      {% if journey.get('mobile') %}<source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ journey.mobile_small }} 900w, {{ base }}/assets/{{ journey.mobile }} {{ journey.mobile_w }}w" sizes="100vw" width="{{ journey.mobile_w }}" height="{{ journey.mobile_h }}">{% endif %}
+      <img src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 1200px) 94vw, 68rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" decoding="async">
+    </picture>
   </div>
 </section>
 {% endif %}
@@ -111,4 +120,11 @@
 </nav>
 {% endif %}
 
+{% if site.get('about_poem') %}
+<section class="home-poem" aria-label="The idea behind this site">
+  <div class="wrap">
+    <p class="home-poem-lines">{% for l in site.about_poem %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

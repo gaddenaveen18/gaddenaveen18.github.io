@@ -40,9 +40,10 @@
   "subtagline": "Questions worth coming back to.",
   "book_series_name": "Thought Experiments with Naveen Gadde",
   "start_here": {
-    "heading": "Start with a free thought experiment",
-    "text": "Every series in Thought Experiments with Naveen Gadde starts with a free ten-minute summary you can read here or watch on YouTube.",
-    "button": "Explore all series",
+    "heading": "Start with a Free Thought Experiment",
+    "text": "Curious about an idea? Start with a free ten-minute introduction. Read or listen, explore a question, and see where the conversation takes you.",
+    "collection_line": "Every series in Thought Experiments with Naveen Gadde begins this way.",
+    "button": "Explore All Series",
     "title": "the ten-minute Series 1 summary",
     "url": "/books-audio/series-1/#summary"
   },
@@ -108,10 +109,12 @@
   "series_order": ["Before the Thought Arrives", "Thought Experiments for the Superintelligence Era"],
   "journey_image": {
     "title": "A Journey of Experiences and Perspectives",
-    "src": "art/journey-of-experiences.webp", "w": 2400, "h": 1351,
+    "src": "art/journey-of-experiences.webp", "w": 2400, "h": 1354,
     "src_md": "art/journey-of-experiences-md.webp",
     "src_small": "art/journey-of-experiences-sm.webp",
-    "alt": "Watercolor illustration titled A Journey of Experiences and Perspectives. Naveen Gadde stands on the left beside engineering drawings. A path runs from India, captioned Where I Grew Up, through Scotland, captioned Where I Learned, to the United States, captioned Where I Built My Career and Home. Along the bottom are a globe and compass, handwritten pages and a pen, a meditating figure, books, an open book with a sound wave and a question mark, and an open hand offering a seed to a young plant. The text reads: Different experiences. Different questions. New perspectives. Explore an idea. Share a thought. Discover another perspective. And what do you see?"
+    "mobile": "art/journey-mobile.webp", "mobile_w": 1344, "mobile_h": 1680,
+    "mobile_small": "art/journey-mobile-sm.webp",
+    "alt": "Watercolor illustration titled A Journey of Experiences and Perspectives. Naveen Gadde smiles beside engineering drawings, a globe and compass, handwritten pages and a pen, and a meditating figure. A winding path runs through three places: India, where my journey began, with village homes, rice fields, palm trees and a hilltop temple; Scotland, where I learned, with a harbour town and a lighthouse; and the United States, where I built my career and home, with a city skyline, a river bridge and a capitol building. An open book with a sound wave and a question mark, and an open hand offering a seed to a young plant, close the scene. The text reads: Different experiences. Different questions. New perspectives. Explore an idea. Share a thought. Discover another perspective. And what do you see?"
   },
   "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it.",
   "intro_verse": [
@@ -121,7 +124,7 @@
     "Together, they taught me to see from more than one place.",
     "Here, I share what I see, and ask what you see."
   ],
-  "intro_line": "Two decades of keeping large systems running, now shared as short posts, practical frameworks and books that read like conversations.",
+  "intro_line": "Twenty years of engineering and keeping large systems running raise good questions. I share them here as short posts, practical frameworks and books that read like conversations.",
   "about_story": [
     [
       "I speak three languages.",

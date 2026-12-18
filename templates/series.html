@@ -9,24 +9,27 @@
     <h1>{{ s.name }}</h1>
     <p class="series-question">{{ s.question }}</p>
     <p class="page-sub books-sub">{{ s.blurb }}</p>
-    {# Free options first, then the books; Substack last #}
+    {# A: start free, B: continue with the complete edition; C (explore more) is at the end of the page #}
     <div class="series-paths">
-      <div class="series-path is-free">
-        <p class="series-path-label">Start free: the ten-minute summary</p>
+      <section class="series-path is-free" aria-labelledby="start-free-{{ s.slug }}">
+        <h2 class="series-path-label" id="start-free-{{ s.slug }}">Start free <span class="edition-tag is-free">Free ten-minute summary</span></h2>
         <p class="series-actions">
-          <a class="button" href="#summary">Read it here</a>
-          {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">Watch on YouTube</a>{% endif %}
-          {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}
-          {% if s.get('summary_pdf') %}<a class="button quiet" href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download the PDF</a>{% endif %}
+          <a class="button" href="#summary">Read Free Summary</a>
+          {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">Watch or listen free on YouTube</a>{% endif %}
+          {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify</a>{% endif %}
+          {% if s.get('summary_pdf') %}<a class="button quiet" href="{{ base }}/assets/{{ s.summary_pdf }}" download>Free PDF</a>{% endif %}
         </p>
-      </div>
-      <div class="series-path">
-        <p class="series-path-label">Then go deeper: the complete series</p>
+      </section>
+      {% if s.get('kindle_url') or s.get('spotify_url') %}
+      <section class="series-path" aria-labelledby="continue-{{ s.slug }}">
+        <h2 class="series-path-label" id="continue-{{ s.slug }}">Continue the conversation <span class="edition-tag">Complete edition</span></h2>
         <p class="series-actions">
-          {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">{% if s.get('paperback_live') %}Ebook or paperback on Amazon{% else %}Ebook on Amazon{% endif %}</a>{% else %}<span class="button quiet is-soon" aria-disabled="true">Ebook: coming soon</span>{% endif %}
-          {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Full audiobook on Spotify</a>{% else %}<span class="button quiet is-soon" aria-disabled="true">Audiobook: coming soon</span>{% endif %}
+          {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">Read Complete Book (Kindle)</a>{% endif %}
+          {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Listen to Complete Audiobook</a>{% endif %}
+          {% if s.get('paperback_live') and s.get('kindle_url') %}<a class="button quiet" href="{{ s.get('paperback_url', s.kindle_url) }}" rel="noopener">Paperback on Amazon</a>{% endif %}
         </p>
-      </div>
+      </section>
+      {% endif %}
     </div>
     {% if s.get('subscribe_url') %}<p class="series-subscribe"><a class="button quiet" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a> <span class="series-subscribe-note">for each new thought experiment by email.</span></p>{% endif %}
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
@@ -75,7 +78,11 @@
     </div>
     <p class="series-note">{{ s.get('audio_note', '') }}</p>
     {{ reader_invite() }}
-    <p class="more"><a href="{{ base }}/books-audio/">All books and audio</a></p>
+    <section class="series-explore" aria-labelledby="explore-{{ s.slug }}">
+      <h2 id="explore-{{ s.slug }}">Explore more</h2>
+      <p class="series-actions"><a class="button quiet" href="{{ base }}/books-audio/">Back to All Series</a>
+      {% for o in (series_list or []) if o.slug != s.slug and not o.get('no_page') %}<a class="button quiet" href="{{ base }}/books-audio/{{ o.slug }}/">Explore {{ o.name }}</a>{% endfor %}</p>
+    </section>
   </div>
 </section>
 {% endblock %}
