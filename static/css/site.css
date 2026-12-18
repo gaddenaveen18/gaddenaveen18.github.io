@@ -752,12 +752,7 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .why-books { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .98rem; line-height: 1.45; }
 .why-books thead th { text-align: left; font: 700 .78rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: .6rem .75rem; border-bottom: 2px solid var(--rule); }
 .why-books td, .why-books tbody th { padding: .85rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: middle; text-align: left; font-weight: 400; }
-.why-books tbody th a { display: flex; align-items: center; gap: .75rem; color: var(--ink); text-decoration: none; font-weight: 600; }
-.why-books tbody th a span { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .2em; }
-.why-books tbody th a:hover span, .why-books tbody th a:focus-visible span { color: var(--accent); text-decoration-color: currentColor; }
-.why-books tbody th img { width: 3.2rem; height: auto; flex: 0 0 auto; border-radius: 2px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
 .why-books td:first-of-type { font-family: var(--serif); font-style: italic; }
-.why-books-more { margin: 1rem 0 0; font-family: var(--sans); font-weight: 600; }
 @media (max-width: 700px) {
   .why-books thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .why-books, .why-books tbody, .why-books tr, .why-books td, .why-books tbody th { display: block; width: 100%; }
@@ -772,3 +767,5 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .why-book img { width: 3.2rem; height: auto; flex: 0 0 auto; border-radius: 2px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
 .why-explore { font-weight: 600; white-space: nowrap; }
 .books-end { padding: 0 0 2rem; }
+@media (max-width: 700px) { .why-books td[data-label="Next"]::before { display: none; } }
+.books-end .author-note { margin-bottom: 1.5rem; }
