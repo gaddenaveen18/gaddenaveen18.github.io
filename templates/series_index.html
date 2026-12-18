@@ -13,6 +13,33 @@
   </div>
 </section>
 
+{# Bookshelf and "Why I Wrote These Books": built from the real cover files; grows as series are added #}
+<section class="bookshelf" aria-labelledby="why-books-title">
+  <div class="wrap">
+    <ul class="bookshelf-row">
+      {% for s in live %}{% if s.get('cover') %}
+      <li><a href="{{ base }}/books-audio/{{ s.slug }}/"><img src="{{ base }}{{ s.cover }}" alt="{{ s.get('cover_alt', s.name) }}" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"></a></li>
+      {% endif %}{% endfor %}
+    </ul>
+    <div class="bookshelf-ledge" aria-hidden="true"></div>
+    <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
+    <table class="why-books">
+      <thead><tr><th scope="col">Book</th><th scope="col">About</th><th scope="col">Audience</th><th scope="col">Examples</th></tr></thead>
+      <tbody>
+        {% for s in live %}
+        <tr>
+          <th scope="row" data-label="Book"><a href="{{ base }}/books-audio/{{ s.slug }}/">{% if s.get('cover') %}<img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy">{% endif %}<span>{{ s.name }}</span></a></th>
+          <td data-label="About">{{ s.question }}</td>
+          {% set aud = s.get('audience', '')|replace('For ', '', 1)|trim %}{% if aud.endswith('.') %}{% set aud = aud[:-1] %}{% endif %}<td data-label="Audience">{{ (aud[:1]|upper ~ aud[1:]) if aud else '' }}</td>
+          <td data-label="Examples">{{ s.get('why_examples', '') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="why-books-more"><a href="#all-series-title">Explore All Series <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
 {# START FREE: pick any series; every link here is a free summary, never a complete edition #}
 <section class="books-free" id="start-free" aria-labelledby="start-free-title">
   <div class="wrap">

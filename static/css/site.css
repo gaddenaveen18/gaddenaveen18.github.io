@@ -739,3 +739,28 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .series-actions .button, .series-way dd .button, .start-free-actions .button { line-height: 1.25; text-align: center; }
 @media (max-width: 400px) { .series-card-top { flex-direction: column; } }
 @media (max-width: 520px) { .series-paths .series-actions .button { flex: 1 1 100%; } }
+
+/* Books & Audio: front-facing bookshelf and "Why I Wrote These Books" */
+.bookshelf { padding: .5rem 0 2rem; }
+.bookshelf-row { list-style: none; margin: 0; padding: 1.25rem 1rem 0; display: flex; justify-content: center; align-items: flex-end; gap: clamp(.8rem, 3vw, 2rem); flex-wrap: nowrap; }
+.bookshelf-row li { flex: 0 1 10.5rem; min-width: 0; }
+.bookshelf-row a { display: block; }
+.bookshelf-row img { display: block; width: 100%; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 18px rgba(25,14,4,.28); }
+.bookshelf-ledge { height: .9rem; margin: 0 auto; max-width: 40rem; border-radius: 3px; background: linear-gradient(180deg, #a86d3f 0%, #8a5530 55%, #5e3920 100%); box-shadow: 0 6px 12px rgba(25,14,4,.25); }
+.why-books-title { margin: 2rem 0 .9rem; text-align: center; font-size: 1.6rem; }
+.why-books-title::after { content: ""; display: block; width: 4rem; height: 3px; margin: .5rem auto 0; background: var(--accent); }
+.why-books { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .98rem; line-height: 1.45; }
+.why-books thead th { text-align: left; font: 700 .78rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: .6rem .75rem; border-bottom: 2px solid var(--rule); }
+.why-books td, .why-books tbody th { padding: .85rem .75rem; border-bottom: 1px solid var(--rule); vertical-align: middle; text-align: left; font-weight: 400; }
+.why-books tbody th a { display: flex; align-items: center; gap: .75rem; color: var(--ink); text-decoration: none; font-weight: 600; }
+.why-books tbody th a:hover span { color: var(--accent); }
+.why-books tbody th img { width: 3.2rem; height: auto; flex: 0 0 auto; border-radius: 2px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.why-books td:first-of-type { font-family: var(--serif); font-style: italic; }
+.why-books-more { margin: 1rem 0 0; font-family: var(--sans); font-weight: 600; }
+@media (max-width: 700px) {
+  .why-books thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .why-books, .why-books tbody, .why-books tr, .why-books td, .why-books tbody th { display: block; width: 100%; }
+  .why-books tr { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+  .why-books td, .why-books tbody th { border: 0; padding: .3rem 0; }
+  .why-books td::before { content: attr(data-label); display: block; font: 700 .72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+}
