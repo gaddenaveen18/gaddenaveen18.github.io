@@ -11,6 +11,7 @@
 {% block content %}
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
+  <h1 class="visually-hidden">{{ site.author }}</h1>
   <div class="wrap intro-grid{% if site.get('journey_image') or (not loop_fw and not site.get('photo')) %} solo{% endif %}">
     <div>
       {% if site.get('photo') and site.get('roles') %}<p class="intro-kicker">{{ site.roles }}</p>{% endif %}
@@ -86,10 +87,10 @@
 
 {% set journey = site.get('journey_image') %}
 {% if journey %}
-<section class="home-journey" aria-label="{{ journey.title }}">
+<section class="home-journey">
   <div class="wrap">
-    <div class="journey-scroll" role="region" tabindex="0" aria-label="{{ journey.title }}. On a phone, swipe sideways to see the whole picture.">
-      <img class="journey-art" src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 700px) 820px, (max-width: 1200px) 94vw, 68rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" fetchpriority="high" decoding="async">
+    <div class="journey-scroll" role="region" tabindex="0" aria-label="{{ journey.title }}">
+      <img class="journey-art" src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 700px) 800px, (max-width: 1200px) 94vw, 68rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" fetchpriority="high" decoding="async">
     </div>
     <p class="journey-hint"><span>Swipe to see the whole picture</span> · <a href="{{ base }}/assets/{{ journey.src }}">Open it full size</a></p>
   </div>

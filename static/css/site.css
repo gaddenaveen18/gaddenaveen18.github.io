@@ -707,10 +707,11 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .journey-art { display: block; width: 100%; height: auto; }
 .journey-hint { display: none; margin: .4rem 0 0; font: .85rem/1.4 var(--sans); color: var(--muted); text-align: center; }
 @media (max-width: 700px) {
-  .journey-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
-  .journey-art { width: 820px; max-width: none; }
+  .journey-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .journey-art { width: 800px; max-width: none; }
   .journey-hint { display: block; }
 }
 .world-place.is-home .world-place-name { font-size: .82rem; color: #fff; }
 .world-place.is-home .world-place-name::before { content: "★ "; color: #f3d9a4; }
 .world-place.is-home .world-place-note { color: #f3d9a4; font-weight: 600; }
+.intro-hero .intro-grid.solo { grid-template-columns: minmax(0, 1fr); }
