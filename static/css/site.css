@@ -588,9 +588,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .author-note-lead { margin: 0 0 .3rem; font-family: var(--serif, Georgia, serif); font-size: 1.15rem; font-weight: 600; color: var(--ink, #1a2230); }
 .author-note-body { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted, #5b6575); }
 
-/* Books & Audio: the journey picture between the intro and the series list */
-.journey-figure { margin: .5rem auto 1.5rem; max-width: 52rem; }
-.journey-figure img { width: 100%; height: auto; }
 
 /* ---------- home: highlights strip along the bottom of the world map (same look as the LinkedIn banner) ---------- */
 .highlights-band { order: 3; background: #0b1226; line-height: 1; }
@@ -619,8 +616,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 }
 
 /* Home: a short page. The journey picture as the centerpiece, then one button per section. */
-.home-journey { padding: 0 0 .5rem; }
-.journey-home { margin: 0 auto; max-width: 56rem; }
 .home-go { padding: .5rem 0 3.5rem; }
 .home-go-line { margin: 0 auto 1.1rem; max-width: 46rem; text-align: center; font: italic 1.08rem/1.5 var(--serif); color: var(--muted); }
 .go-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 56rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
@@ -685,7 +680,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 
 /* Books & Audio cards: who it's for, and the free start */
 .series-block-audience { margin: .35rem 0 0; font-family: var(--sans); font-size: .95rem; font-weight: 600; }
-.series-block-free { margin: .35rem 0 0; font-family: var(--sans); font-size: .9rem; color: var(--muted); }
 
 /* Series page: free path first, then the complete series */
 .series-paths { display: grid; gap: 1rem; margin: 1.5rem 0 1.25rem; }
@@ -702,8 +696,8 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .home-journey .wrap { max-width: 72rem; }
 .journey-art, .journey-art img { display: block; width: 100%; height: auto; }
 @media (max-width: 700px) { .home-journey .wrap { padding-left: .5rem; padding-right: .5rem; } }
-/* The phone picture's text sits on a see-through background, so keep a light page tone behind it in dark mode */
-@media (prefers-color-scheme: dark) and (max-width: 700px) { .home-journey { background: #fbfaf6; } }
+/* The phone picture sits on the light page tone, so keep that tone behind it in dark mode too */
+@media (prefers-color-scheme: dark) and (max-width: 700px) { .home-journey { background: #f6f7f9; } }
 .world-place.is-home .world-place-name { font-size: .82rem; color: #fff; }
 .world-place.is-home .world-place-name::before { content: "★ "; color: #f3d9a4; }
 .world-place.is-home .world-place-note { color: #f3d9a4; font-weight: 600; }
@@ -739,3 +733,6 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .series-explore { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .series-explore h2 { margin-top: 0; }
 @media (max-width: 520px) { .series-card-cover { width: 4.25rem; } .series-way dd .button { flex: 1 1 100%; text-align: center; } }
+.books .series-card { gap: .9rem; }
+.books .series-card .series-block-about { margin: .35rem 0 0; }
+.books .series-card .series-open { margin-top: auto; }
