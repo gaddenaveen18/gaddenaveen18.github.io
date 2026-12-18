@@ -700,3 +700,17 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .series-subscribe-note { font-size: .92rem; opacity: .85; }
 .start-here.start-free .start-free-heading { flex-basis: 100%; margin: 0; font: 600 .78rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent, inherit); }
 .start-here.start-free p.start-free-text { margin: 0; flex: 1 1 18rem; }
+
+/* Home: the journey artwork (wide picture with its own text; phones scroll it sideways rather than crop it) */
+.home-journey .wrap { max-width: 72rem; }
+.journey-scroll { margin: 0 auto; }
+.journey-art { display: block; width: 100%; height: auto; }
+.journey-hint { display: none; margin: .4rem 0 0; font: .85rem/1.4 var(--sans); color: var(--muted); text-align: center; }
+@media (max-width: 700px) {
+  .journey-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .journey-art { width: 820px; max-width: none; }
+  .journey-hint { display: block; }
+}
+.world-place.is-home .world-place-name { font-size: .82rem; color: #fff; }
+.world-place.is-home .world-place-name::before { content: "★ "; color: #f3d9a4; }
+.world-place.is-home .world-place-note { color: #f3d9a4; font-weight: 600; }

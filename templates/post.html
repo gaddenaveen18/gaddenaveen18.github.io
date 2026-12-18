@@ -32,7 +32,7 @@
     {% endif %}
     {% if item.meta.get('in_series') or item.meta.get('frameworks') %}
     <ul class="post-links">
-      {% if item.meta.get('in_series') %}{% set ins = item.meta.in_series %}<li>Part {{ ins.part }} of <a href="{{ base }}/books-audio/{{ ins.slug }}/">{{ ins.label }}: {{ ins.name }}</a>, also as a book and audiobook</li>{% endif %}
+      {% if item.meta.get('in_series') %}{% set ins = item.meta.in_series %}<li>Part {{ ins.part }} of <a href="{{ base }}/books-audio/{{ ins.slug }}/">{{ ins.name }}</a>, also as a book and audiobook</li>{% endif %}
       {% for f in item.meta.get('frameworks', []) %}<li>Framework from this post: <a href="{{ base }}{{ f.url }}">{{ f.title }}</a></li>{% endfor %}
     </ul>
     {% endif %}

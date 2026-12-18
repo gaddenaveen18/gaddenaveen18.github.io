@@ -287,7 +287,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     write("/search/", "search.html")
     index = [{"kind": kind, "title": i.title, "url": base + i.url, "topic": i.meta.get("topic", ""), "summary": i.excerpt}
              for kind, group in (("Framework", frameworks), ("Book", books), ("Post", posts)) for i in group]
-    index += [{"kind": "Series", "title": f"{s['label']}: {s['name']}", "url": f"{base}/books-audio/{s['slug']}/", "topic": "", "summary": s["blurb"]} for s in series_list]
+    index += [{"kind": "Series", "title": s['name'], "url": f"{base}/books-audio/{s['slug']}/", "topic": "", "summary": s["blurb"]} for s in series_list]
     (out / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     write("404.html", "404.html")
     write("feed.xml", "feed.xml", posts=posts[:30],

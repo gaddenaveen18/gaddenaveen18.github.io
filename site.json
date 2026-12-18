@@ -28,7 +28,7 @@
   "short_bio": "Part engineer, part poet. I’ve spent two decades keeping large systems running. My perspectives come from experience across three countries and four fields of study (mechanical engineering, oil and gas, asset management and information systems), and I turn them into short posts, practical frameworks and books that read like conversations, not lectures.",
   "motto": "Think Big. Act Wise. Bring Clarity.",
   "show_motto_in_header": true,
-  "roles": "Engineer · Poet · Collector of perspectives",
+  "roles": "Engineer · Poet · Collector of Perspectives",
   "highlights": [
     { "value": "3", "label": ["Countries", "I’ve lived in"] },
     { "value": "4", "label": ["Fields", "of study"] },
@@ -100,23 +100,18 @@
       "short": "Who I am and where these ideas come from."
     }
   ],
-  "portrait_image": {
-    "wide": "art/portrait-wide.webp", "wide_small": "art/portrait-wide-sm.webp", "wide_w": 1376, "wide_h": 768,
-    "tall": "art/portrait-tall.webp", "tall_small": "art/portrait-tall-sm.webp", "tall_w": 928, "tall_h": 1152,
-    "alt": "Watercolor portrait of Naveen Gadde, with engineering drawings on one side and an open book above a winding river valley on the other."
-  },
   "banner_places": [
-    {"name": "United States", "note": "built my career · home", "left": 22.5, "top": 58},
+    {"name": "United States", "note": "built my career · home", "left": 22.5, "top": 58, "home": true},
     {"name": "Scotland", "note": "learned", "left": 48.7, "top": 33},
     {"name": "India", "note": "grew up", "left": 77, "top": 66}
   ],
-  "banner_roles": "Engineer · Problem solver · Author",
   "series_order": ["Before the Thought Arrives", "Thought Experiments for the Superintelligence Era"],
   "journey_image": {
     "title": "A Journey of Experiences and Perspectives",
-    "src": "art/journey-of-experiences.webp",
+    "src": "art/journey-of-experiences.webp", "w": 2400, "h": 1351,
+    "src_md": "art/journey-of-experiences-md.webp",
     "src_small": "art/journey-of-experiences-sm.webp",
-    "alt": "A Journey of Experiences and Perspectives: the Eight Limbs of Yoga, engineering, poetry and travel lead to books and audio, which lead to your own perspective."
+    "alt": "Watercolor illustration titled A Journey of Experiences and Perspectives. Naveen Gadde stands on the left beside engineering drawings. A path runs from India, where I grew up, through Scotland, where I learned, to the United States, where I built my career and home. Along the bottom are a globe and compass, handwritten pages and a pen, a meditating figure, books, an open book with a sound wave and a question mark, and an open hand offering a seed to a young plant. The text reads: Different experiences. Different questions. New perspectives. Explore an idea. Share a thought. Discover another perspective. And what do you see?"
   },
   "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it.",
   "intro_verse": [

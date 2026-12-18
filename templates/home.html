@@ -11,7 +11,7 @@
 {% block content %}
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
-  <div class="wrap intro-grid{% if not loop_fw and not site.get('photo') %} solo{% endif %}">
+  <div class="wrap intro-grid{% if site.get('journey_image') or (not loop_fw and not site.get('photo')) %} solo{% endif %}">
     <div>
       {% if site.get('photo') and site.get('roles') %}<p class="intro-kicker">{{ site.roles }}</p>{% endif %}
       {% set accent = site.get('tagline_accent', '') %}
@@ -34,7 +34,9 @@
       </p>{% endif %}
       {% if sh and not site.get('photo') %}<p class="start-here">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
     </div>
-    {% if site.get('photo') %}
+    {% if site.get('journey_image') %}
+    {# The journey artwork below the intro is the homepage illustration #}
+    {% elif site.get('photo') %}
     {% set pv = site.get('perspectives', []) %}
     {% set notes = site.get('hero_notes', {}) %}
     <a class="perspectives" href="{{ base }}/about/" aria-label="About {{ site.author }}">
@@ -82,27 +84,16 @@
   </div>
 </section>
 
-{% set pt = site.get('portrait_image') %}
-{% if pt %}
-<section class="home-portrait">
-  <div class="wrap">
-    <picture class="portrait-figure">
-      <source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ pt.tall_small }} 640w, {{ base }}/assets/{{ pt.tall }} {{ pt.tall_w }}w" sizes="min(100vw, 30rem)" width="{{ pt.tall_w }}" height="{{ pt.tall_h }}">
-      <img src="{{ base }}/assets/{{ pt.wide }}" srcset="{{ base }}/assets/{{ pt.wide_small }} 900w, {{ base }}/assets/{{ pt.wide }} {{ pt.wide_w }}w" sizes="(max-width: 1000px) 100vw, 60rem" width="{{ pt.wide_w }}" height="{{ pt.wide_h }}" alt="{{ pt.alt }}" loading="lazy" decoding="async">
-    </picture>
-  </div>
-</section>
-{% else %}
 {% set journey = site.get('journey_image') %}
 {% if journey %}
 <section class="home-journey" aria-label="{{ journey.title }}">
   <div class="wrap">
-    <figure class="journey-figure journey-home">
-      <img src="{{ base }}/assets/{{ journey.src }}"{% if journey.get('src_small') %} srcset="{{ base }}/assets/{{ journey.src_small }} 900w, {{ base }}/assets/{{ journey.src }} 1536w" sizes="(max-width: 860px) 100vw, 56rem"{% endif %} width="1536" height="1024" alt="{{ journey.alt }}" decoding="async">
-    </figure>
+    <div class="journey-scroll" role="region" tabindex="0" aria-label="{{ journey.title }}. On a phone, swipe sideways to see the whole picture.">
+      <img class="journey-art" src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 700px) 820px, (max-width: 1200px) 94vw, 68rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" fetchpriority="high" decoding="async">
+    </div>
+    <p class="journey-hint"><span>Swipe to see the whole picture</span> · <a href="{{ base }}/assets/{{ journey.src }}">Open it full size</a></p>
   </div>
 </section>
-{% endif %}
 {% endif %}
 
 {% if site.get('offerings') %}
