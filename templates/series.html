@@ -9,40 +9,33 @@
     <h1>{{ s.name }}</h1>
     <p class="series-question">{{ s.question }}</p>
     <p class="page-sub books-sub">{{ s.blurb }}</p>
-    {# One order on every series page: summary, ebook, audiobook, video, then Substack last #}
-    <p class="series-actions">
-      <a class="button" href="#summary">Read the ten-minute summary</a>
-      {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">Ebook on Amazon</a>{% endif %}
-      {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Audiobook on Spotify</a>{% endif %}
-      {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">Video on YouTube</a>{% endif %}
-      {% if s.get('listen_steps') %}<a class="button quiet" href="#listen">Substack launch offer</a>{% elif s.get('subscribe_url') %}<a class="button quiet" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a>{% endif %}
-    </p>
-    <ul class="format-row">
-      <li><span class="format-name">Ten-minute summary</span><span class="format-state"><a href="#summary">Read below</a>{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download PDF</a>{% endif %}{% if s.get('summary_spotify_url') %} · <a href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}</span></li>
-      <li><span class="format-name">Kindle ebook</span><span class="format-state">{% if s.get('kindle_url') %}<a href="{{ s.kindle_url }}" rel="noopener">On Amazon</a>{% else %}Coming soon{% endif %}</span></li>
-      <li><span class="format-name">Paperback</span><span class="format-state">{% if s.get('paperback_live') %}<a href="{{ s.kindle_url }}" rel="noopener">On Amazon</a>{% else %}Coming soon{% endif %}</span></li>
-      <li><span class="format-name">Full audiobook</span><span class="format-state">{% if s.get('spotify_url') %}<a href="{{ s.spotify_url }}" rel="noopener">On Spotify</a>{% else %}Coming soon{% endif %}</span></li>
-      <li><span class="format-name">Video summary</span><span class="format-state">{% if s.get('summary_youtube_url') %}<a href="{{ s.summary_youtube_url }}" rel="noopener">On YouTube</a>{% else %}Coming soon{% endif %}</span></li>
-    </ul>
+    {# Free options first, then the books; Substack last #}
+    <div class="series-paths">
+      <div class="series-path is-free">
+        <p class="series-path-label">Start free: the ten-minute summary</p>
+        <p class="series-actions">
+          <a class="button" href="#summary">Read it here</a>
+          {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">Watch on YouTube</a>{% endif %}
+          {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}
+          {% if s.get('summary_pdf') %}<a class="button quiet" href="{{ base }}/assets/{{ s.summary_pdf }}" download>Download the PDF</a>{% endif %}
+        </p>
+      </div>
+      <div class="series-path">
+        <p class="series-path-label">Then go deeper: the complete series</p>
+        <p class="series-actions">
+          {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">{% if s.get('paperback_live') %}Ebook or paperback on Amazon{% else %}Ebook on Amazon{% endif %}</a>{% else %}<span class="button quiet is-soon" aria-disabled="true">Ebook: coming soon</span>{% endif %}
+          {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Full audiobook on Spotify</a>{% else %}<span class="button quiet is-soon" aria-disabled="true">Audiobook: coming soon</span>{% endif %}
+          {% if s.get('subscribe_url') %}<a class="button quiet" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a>{% endif %}
+        </p>
+      </div>
+    </div>
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
-    {% if s.get('listen_steps') %}<p class="listen-callout"><strong>Launch offer:</strong> The first 100 listeners get a complimentary copy of the complete {{ s.label }} audiobook on Spotify, first come, first served, while promotional copies last. Subscribe on <a href="{{ s.subscribe_url }}" rel="noopener">Substack</a> and reply to the welcome email. <a href="#listen">See how it works</a>.</p>{% endif %}
+    {# Launch offers removed (Dec 2026); the listen_* fields stay in the series files #}
   </div>
 </section>
 
 
-{% if s.get('listen_steps') %}
-<section class="listen-steps" id="listen">
-  <div class="wrap narrow">
-    <h2>{{ s.listen_title }}</h2>
-    <p>{{ s.listen_intro }}</p>
-    <ol class="steps">
-      {% for st in s.listen_steps %}<li>{{ st }}</li>{% endfor %}
-    </ol>
-    <p><a class="button" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a></p>
-    <p class="series-note">{{ s.listen_note }}</p>
-  </div>
-</section>
-{% endif %}
+
 
 <section class="series-summary" id="summary">
   <div class="wrap narrow prose">

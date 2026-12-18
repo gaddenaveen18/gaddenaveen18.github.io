@@ -40,7 +40,7 @@
   "subtagline": "Questions worth coming back to.",
   "book_series_name": "Thought Experiments with Naveen Gadde",
   "start_here": {
-    "text": "New here? Pick a series to start:",
+    "text": "New here? Every series starts with a free ten-minute summary you can read, watch or listen to.",
     "title": "the ten-minute Series 1 summary",
     "url": "/books-audio/series-1/#summary"
   },
@@ -98,6 +98,17 @@
       "short": "Who I am and where these ideas come from."
     }
   ],
+  "portrait_image": {
+    "wide": "art/portrait-wide.webp", "wide_small": "art/portrait-wide-sm.webp", "wide_w": 1376, "wide_h": 768,
+    "tall": "art/portrait-tall.webp", "tall_small": "art/portrait-tall-sm.webp", "tall_w": 928, "tall_h": 1152,
+    "alt": "Watercolor portrait of Naveen Gadde, with engineering drawings on one side and an open book above a winding river valley on the other."
+  },
+  "banner_places": [
+    {"name": "United States", "note": "built my career · home", "left": 22.5, "top": 58},
+    {"name": "Scotland", "note": "learned", "left": 48.7, "top": 33},
+    {"name": "India", "note": "grew up", "left": 77, "top": 66}
+  ],
+  "series_order": ["Before the Thought Arrives", "The Purpose That Finds Its Way", "Thought Experiments for the Superintelligence Era", "Abundant Intelligence, Scarce Entrepreneurship", "The Difference in a Vacuum", "Same Play, Different Purpose", "The Art of Finding Another Way"],
   "journey_image": {
     "title": "A Journey of Experiences and Perspectives",
     "src": "art/journey-of-experiences.webp",

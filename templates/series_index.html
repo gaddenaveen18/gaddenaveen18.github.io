@@ -37,6 +37,8 @@
       <li class="series-card" id="{{ s.slug }}">
         <h2 class="series-block-title"><span class="series-block-label">{{ s.label }}</span> {{ s.name }}{% if s.get('subtitle') %}<span class="series-block-sub">{{ s.subtitle }}</span>{% endif %}</h2>
         {% if s.get('home_line') or s.get('about') %}<p class="series-block-about">{{ s.get('home_line') or s.about }}</p>{% endif %}
+        {% if s.get('audience') %}<p class="series-block-audience">{{ s.audience }}</p>{% endif %}
+        {% if not s.get('no_page') %}<p class="series-block-free">Start with the free ten-minute summary: read, watch or listen.</p>{% endif %}
         {% if not s.get('no_page') %}
         <p class="series-open"><a class="button" href="{{ base }}/books-audio/{{ s.slug }}/">Open {{ s.label }} <span aria-hidden="true">→</span></a></p>
         {% elif not (s.get('summary_youtube_url') or s.get('kindle_url') or s.get('spotify_url') or s.get('spotify_soon')) %}

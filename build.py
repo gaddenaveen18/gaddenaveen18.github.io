@@ -194,6 +194,8 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         audiobook_catalog = {}  # page held: set "hidden": false in audiobooks.json to show it again
     pages = load_folder(ROOT / "pages", "page")
     series_list = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "series").glob("*.json"))] if (ROOT / "series").exists() else []
+    order = [n.lower() for n in cfg.get("series_order", [])]  # the owner's chosen order; unlisted series go last
+    series_list.sort(key=lambda x: (order.index(x["name"].lower()) if x["name"].lower() in order else len(order), x.get("slug", "")))
     series_label = cfg.get("series_label", "")
     series_posts = [p for p in posts if p.meta.get("series") == "thought-experiment"]
 

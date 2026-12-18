@@ -19,10 +19,7 @@
       {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
       {% set sh = site.get('start_here') %}
       {% if sh and site.get('photo') %}
-      {% set pickable = series_list|rejectattr('no_page')|list if series_list else [] %}
-      {% if pickable|length > 1 %}
-      <p class="start-here start-here-top start-pick">{{ sh.text }} {% for s in pickable %}<a href="{{ base }}/books-audio/#{{ s.slug }}">{{ s.label }}</a>{{ ' · ' if not loop.last }}{% endfor %} · <a href="{{ base }}/books-audio/">All series</a> <span aria-hidden="true">→</span></p>
-      {% else %}<p class="start-here start-here-top">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
+      <p class="start-here start-here-top start-free"><span class="start-free-text">{{ sh.text }}</span> <a class="button" href="{{ base }}/books-audio/">All series <span aria-hidden="true">→</span></a></p>
       {% endif %}
       {# Homepage kept short: the intro verse and the poem are shown on the About page #}
       {% if site.get('photo') and site.get('intro_line') %}
@@ -85,6 +82,17 @@
   </div>
 </section>
 
+{% set pt = site.get('portrait_image') %}
+{% if pt %}
+<section class="home-portrait">
+  <div class="wrap">
+    <picture class="portrait-figure">
+      <source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ pt.tall_small }} 640w, {{ base }}/assets/{{ pt.tall }} {{ pt.tall_w }}w" sizes="100vw" width="{{ pt.tall_w }}" height="{{ pt.tall_h }}">
+      <img src="{{ base }}/assets/{{ pt.wide }}" srcset="{{ base }}/assets/{{ pt.wide_small }} 900w, {{ base }}/assets/{{ pt.wide }} {{ pt.wide_w }}w" sizes="(max-width: 1000px) 100vw, 60rem" width="{{ pt.wide_w }}" height="{{ pt.wide_h }}" alt="{{ pt.alt }}" decoding="async">
+    </picture>
+  </div>
+</section>
+{% else %}
 {% set journey = site.get('journey_image') %}
 {% if journey %}
 <section class="home-journey" aria-label="{{ journey.title }}">
@@ -94,6 +102,7 @@
     </figure>
   </div>
 </section>
+{% endif %}
 {% endif %}
 
 {% if site.get('offerings') %}

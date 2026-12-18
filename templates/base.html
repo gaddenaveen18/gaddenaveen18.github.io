@@ -46,7 +46,9 @@
     <img src="{{ base }}/assets/art/world-wide.jpg" srcset="{{ base }}/assets/art/world-wide-sm.jpg 1000w, {{ base }}/assets/art/world-wide.jpg 2000w" sizes="100vw" width="2000" height="367" alt="" {% if path == '/' %}fetchpriority="high"{% endif %}>
     <span class="world-mi" style="left:60.4%;top:26.4%">5,010 mi</span>
     <span class="world-mi" style="left:35.8%;top:26.6%">4,670 mi</span>
+    {% for pl in site.get('banner_places', []) %}<span class="world-place" style="left:{{ pl.left }}%;top:{{ pl.top }}%"><span class="world-place-name">{{ pl.name }}</span><span class="world-place-note">{{ pl.note }}</span></span>{% endfor %}
   </div>
+  {% if site.get('roles') and path != '/' %}<p class="world-roles">{{ site.roles }}</p>{% endif %}
 </div>
 {% endblock %}
     {% block header_extra %}{% endblock %}
