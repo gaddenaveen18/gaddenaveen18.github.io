@@ -12,12 +12,12 @@
     {# A: start free, B: continue with the complete edition; C (explore more) is at the end of the page #}
     <div class="series-paths">
       <section class="series-path is-free" aria-labelledby="start-free-{{ s.slug }}">
-        <h2 class="series-path-label" id="start-free-{{ s.slug }}">Start free <span class="edition-tag is-free">Free ten-minute summary</span></h2>
+        <h2 class="series-path-label" id="start-free-{{ s.slug }}">Start free <span class="edition-tag is-free">Ten-minute summary</span></h2>
         <p class="series-actions">
           <a class="button" href="#summary">Read Free Summary</a>
           {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">Watch or listen free on YouTube</a>{% endif %}
           {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify</a>{% endif %}
-          {% if s.get('summary_pdf') %}<a class="button quiet" href="{{ base }}/assets/{{ s.summary_pdf }}" download>Free PDF</a>{% endif %}
+          {% if s.get('summary_pdf') %}<a class="button quiet" href="{{ base }}/assets/{{ s.summary_pdf }}" download>{{ s.get('summary_pdf_label', 'Free PDF') }}</a>{% endif %}
         </p>
       </section>
       {% if s.get('kindle_url') or s.get('spotify_url') %}
@@ -75,6 +75,7 @@
       <h2>Get the full book</h2>
       <p>The summary gives you the question behind each part. The full edition gives you the journey: {{ s.get('full_edition', 'seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers') }}.</p>
       <p class="series-note">{{ s.get('ebook_note', '') }}</p>
+      {% if s.get('kindle_url') or s.get('spotify_url') %}<p class="series-actions">{% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Read Complete Book (Kindle)</a>{% endif %}{% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Listen to Complete Audiobook</a>{% endif %}</p>{% endif %}
     </div>
     <p class="series-note">{{ s.get('audio_note', '') }}</p>
     {{ reader_invite() }}

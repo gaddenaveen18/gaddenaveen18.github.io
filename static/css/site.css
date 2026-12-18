@@ -630,7 +630,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 /* Books & Audio: one short card per series; the summary, ebook and audiobook links live on each series page */
 .books .series-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .books .series-card { display: flex; flex-direction: column; gap: 0; padding: 1.5rem 1.6rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 8px; }
-.books .series-block-about { margin-bottom: 1.2rem; }
 .series-open { margin: auto 0 0; }
 .about-verse { margin: 1.5rem 0; padding-left: 1.1rem; border-left: 3px solid var(--accent); font-style: italic; color: var(--accent); }
 .go-grid a { align-content: start; }
@@ -685,7 +684,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .series-paths { display: grid; gap: 1rem; margin: 1.5rem 0 1.25rem; }
 .series-path { padding: .9rem 1.1rem; border: 1px solid var(--rule); border-radius: 10px; }
 .series-path.is-free { border-color: var(--accent); background: var(--accent-soft); }
-.series-path-label { margin: 0; font: 700 .95rem/1.3 var(--sans); }
+.series-path-label { margin: 0; }
 .series-path .series-actions { margin: .6rem 0 0; }
 
 .series-subscribe { margin: 1rem 0 .5rem; font-family: var(--sans); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
@@ -718,7 +717,6 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .books-free-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; font-family: var(--sans); font-size: .95rem; line-height: 1.45; }
 .books-free-name { display: block; font-weight: 600; }
 .books-all-title { margin: 0 0 1rem; font-size: 1.45rem; }
-.series-card { padding: 1.25rem 1.35rem; border: 1px solid var(--rule); border-radius: 10px; }
 .series-card-top { display: flex; gap: 1.1rem; align-items: flex-start; }
 .series-card-cover { flex: 0 0 auto; width: 5.5rem; }
 .series-card-cover img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
@@ -736,3 +734,8 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .books .series-card { gap: .9rem; }
 .books .series-card .series-block-about { margin: .35rem 0 0; }
 .books .series-card .series-open { margin-top: auto; }
+
+.series-card .series-block-title, .series-head h1 { overflow-wrap: anywhere; hyphens: auto; }
+.series-actions .button, .series-way dd .button, .start-free-actions .button { line-height: 1.25; text-align: center; }
+@media (max-width: 400px) { .series-card-top { flex-direction: column; } }
+@media (max-width: 520px) { .series-paths .series-actions .button { flex: 1 1 100%; } }

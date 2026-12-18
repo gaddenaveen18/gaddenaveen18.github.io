@@ -99,7 +99,7 @@
 <section class="home-journey">
   <div class="wrap">
     <picture class="journey-art">
-      {% if journey.get('mobile') %}<source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ journey.mobile_small }} 900w, {{ base }}/assets/{{ journey.mobile }} {{ journey.mobile_w }}w" sizes="100vw" width="{{ journey.mobile_w }}" height="{{ journey.mobile_h }}">{% endif %}
+      {% if journey.get('mobile') %}<source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ journey.mobile_small }} 800w, {{ base }}/assets/{{ journey.mobile }} {{ journey.mobile_w }}w" sizes="100vw" width="{{ journey.mobile_w }}" height="{{ journey.mobile_h }}">{% endif %}
       <img src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 1200px) 94vw, 68rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" decoding="async">
     </picture>
   </div>

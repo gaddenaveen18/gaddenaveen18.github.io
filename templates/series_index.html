@@ -16,7 +16,7 @@
 {# START FREE: pick any series; every link here is a free summary, never a complete edition #}
 <section class="books-free" id="start-free" aria-labelledby="start-free-title">
   <div class="wrap">
-    <h2 id="start-free-title">Start free <span class="edition-tag is-free">Free</span></h2>
+    <h2 id="start-free-title">Start free</h2>
     <p class="books-free-lead">Every series begins with a free ten-minute summary. Pick a series, then read or listen.</p>
     <div class="books-free-grid">
       <div class="books-free-col" id="read-free">
@@ -24,7 +24,7 @@
         <ul class="books-free-list">
           {% for s in live %}
           <li><span class="books-free-name">{{ s.name }}</span>
-            <span class="books-free-links"><a href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary</a>{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>Free PDF</a>{% endif %}</span></li>
+            <span class="books-free-links"><a href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary<span class="visually-hidden">: {{ s.name }}</span></a>{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>{{ s.get('summary_pdf_label', 'Free PDF') }}<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
           {% endfor %}
         </ul>
       </div>
@@ -33,7 +33,7 @@
         <ul class="books-free-list">
           {% for s in live %}{% if s.get('summary_spotify_url') or s.get('summary_youtube_url') %}
           <li><span class="books-free-name">{{ s.name }}</span>
-            <span class="books-free-links">{% if s.get('summary_spotify_url') %}<a href="{{ s.summary_spotify_url }}" rel="noopener">Free summary on Spotify</a>{% endif %}{% if s.get('summary_spotify_url') and s.get('summary_youtube_url') %} · {% endif %}{% if s.get('summary_youtube_url') %}<a href="{{ s.summary_youtube_url }}" rel="noopener">Free summary on YouTube</a>{% endif %}</span></li>
+            <span class="books-free-links">{% if s.get('summary_spotify_url') %}<a href="{{ s.summary_spotify_url }}" rel="noopener">Free summary on Spotify<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}{% if s.get('summary_spotify_url') and s.get('summary_youtube_url') %} · {% endif %}{% if s.get('summary_youtube_url') %}<a href="{{ s.summary_youtube_url }}" rel="noopener">Free summary on YouTube<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
           {% endif %}{% endfor %}
         </ul>
       </div>
@@ -60,26 +60,26 @@
         {% else %}
         <dl class="series-ways">
           <div class="series-way is-free">
-            <dt>Start free <span class="edition-tag is-free">Free summary</span></dt>
+            <dt>Start free <span class="edition-tag is-free">Ten-minute summary</span></dt>
             <dd>
-              <a class="button" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary</a>
-              {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify</a>{% endif %}
-              {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener">Watch or listen free on YouTube</a>{% endif %}
+              <a class="button" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary<span class="visually-hidden">: {{ s.name }}</span></a>
+              {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+              {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener">Watch or listen free on YouTube<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
             </dd>
           </div>
           {% if s.get('kindle_url') %}
           <div class="series-way">
             <dt>Read <span class="edition-tag">Complete book</span></dt>
             <dd>
-              <a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Kindle ebook on Amazon</a>
-              {% if s.get('paperback_live') %}<a class="button quiet" href="{{ s.get('paperback_url', s.kindle_url) }}" rel="noopener">Paperback on Amazon</a>{% endif %}
+              <a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Kindle ebook on Amazon<span class="visually-hidden">: {{ s.name }}</span></a>
+              {% if s.get('paperback_live') %}<a class="button quiet" href="{{ s.get('paperback_url', s.kindle_url) }}" rel="noopener">Paperback on Amazon<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
             </dd>
           </div>
           {% endif %}
           {% if s.get('spotify_url') %}
           <div class="series-way">
             <dt>Listen <span class="edition-tag">Complete audiobook</span></dt>
-            <dd><a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify</a></dd>
+            <dd><a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify<span class="visually-hidden">: {{ s.name }}</span></a></dd>
           </div>
           {% endif %}
         </dl>
