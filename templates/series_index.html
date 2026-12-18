@@ -16,12 +16,21 @@
 {# Bookshelf and "Why I Wrote These Books": built from the real cover files; grows as series are added #}
 <section class="bookshelf" aria-labelledby="why-books-title">
   <div class="wrap">
+    {% set shelf = site.get('books_shelf_image') %}
+    {% if shelf and shelf.get('books') == live|length %}
+    {# his own shelf picture, used while it shows exactly the published books; otherwise the cover shelf below #}
+    <picture class="bookshelf-photo">
+      <img src="{{ base }}/assets/{{ shelf.src_md }}" srcset="{{ base }}/assets/{{ shelf.src_small }} 900w, {{ base }}/assets/{{ shelf.src_md }} 1400w, {{ base }}/assets/{{ shelf.src }} 2000w" sizes="(max-width: 1200px) 94vw, 68rem" width="{{ shelf.w }}" height="{{ shelf.h }}" alt="{{ shelf.alt }}">
+    </picture>
+    {% else %}
     <ul class="bookshelf-row">
       {% for s in live %}{% if s.get('cover') %}
       <li><a href="{{ base }}/books-audio/{{ s.slug }}/"><img src="{{ base }}{{ s.cover }}" alt="{{ s.name }}: open the series page" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"></a></li>
       {% endif %}{% endfor %}
     </ul>
-        <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
+    
+    {% endif %}
+    <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
     <table class="why-books" role="table">
       <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">About</th><th scope="col" role="columnheader">Audience</th><th scope="col" role="columnheader">Examples</th></tr></thead>
       <tbody role="rowgroup">
