@@ -40,7 +40,9 @@
   "subtagline": "Questions worth coming back to.",
   "book_series_name": "Thought Experiments with Naveen Gadde",
   "start_here": {
-    "text": "New here? Every series starts with a free ten-minute summary.",
+    "heading": "Start with a free thought experiment",
+    "text": "Every series in Thought Experiments with Naveen Gadde starts with a free ten-minute summary you can read here.",
+    "button": "Explore all series",
     "title": "the ten-minute Series 1 summary",
     "url": "/books-audio/series-1/#summary"
   },

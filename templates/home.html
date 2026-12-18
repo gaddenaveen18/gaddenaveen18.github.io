@@ -19,7 +19,7 @@
       {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
       {% set sh = site.get('start_here') %}
       {% if sh and site.get('photo') %}
-      <p class="start-here start-here-top start-free"><span class="start-free-text">{{ sh.text }}</span> <a class="button" href="{{ base }}/books-audio/">All series <span aria-hidden="true">→</span></a></p>
+      <div class="start-here start-here-top start-free">{% if sh.get('heading') %}<h2 class="start-free-heading">{{ sh.heading }}</h2>{% endif %}<p class="start-free-text">{{ sh.text }}</p><a class="button" href="{{ base }}/books-audio/">{{ sh.get('button', 'All series') }} <span aria-hidden="true">→</span></a></div>
       {% endif %}
       {# Homepage kept short: the intro verse and the poem are shown on the About page #}
       {% if site.get('photo') and site.get('intro_line') %}
