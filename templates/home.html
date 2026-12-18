@@ -87,8 +87,8 @@
 <section class="home-portrait">
   <div class="wrap">
     <picture class="portrait-figure">
-      <source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ pt.tall_small }} 640w, {{ base }}/assets/{{ pt.tall }} {{ pt.tall_w }}w" sizes="100vw" width="{{ pt.tall_w }}" height="{{ pt.tall_h }}">
-      <img src="{{ base }}/assets/{{ pt.wide }}" srcset="{{ base }}/assets/{{ pt.wide_small }} 900w, {{ base }}/assets/{{ pt.wide }} {{ pt.wide_w }}w" sizes="(max-width: 1000px) 100vw, 60rem" width="{{ pt.wide_w }}" height="{{ pt.wide_h }}" alt="{{ pt.alt }}" decoding="async">
+      <source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ pt.tall_small }} 640w, {{ base }}/assets/{{ pt.tall }} {{ pt.tall_w }}w" sizes="min(100vw, 30rem)" width="{{ pt.tall_w }}" height="{{ pt.tall_h }}">
+      <img src="{{ base }}/assets/{{ pt.wide }}" srcset="{{ base }}/assets/{{ pt.wide_small }} 900w, {{ base }}/assets/{{ pt.wide }} {{ pt.wide_w }}w" sizes="(max-width: 1000px) 100vw, 60rem" width="{{ pt.wide_w }}" height="{{ pt.wide_h }}" alt="{{ pt.alt }}" loading="lazy" decoding="async">
     </picture>
   </div>
 </section>

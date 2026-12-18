@@ -667,7 +667,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 /* Homepage: free summaries line */
 .start-here.start-free { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-style: normal; max-width: 40rem; }
 .start-here.start-free .start-free-text { color: var(--ink); font: 500 1.02rem/1.45 var(--sans); }
-.start-here.start-free a.button { color: #fff; border-bottom: 0; font-family: var(--sans); white-space: nowrap; }
+.start-here.start-free a.button { border-bottom: 0; font-family: var(--sans); white-space: nowrap; }
 .start-here.start-free a.button span { color: inherit; }
 
 /* Homepage: watercolor portrait (wide on desktop, tall on phones) */
@@ -678,7 +678,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 
 /* Countries banner labels (desktop) */
 .world-place, .world-roles { display: none; }
-@media (min-width: 821px) {
+@media (min-width: 1000px) {
   .world-place { display: grid; position: absolute; transform: translateX(-50%); z-index: 1; text-align: center; line-height: 1.2; text-shadow: 0 1px 4px rgba(5,8,20,.95), 0 0 10px rgba(5,8,20,.85); white-space: nowrap; pointer-events: none; }
   .world-place-name { font: 600 .72rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #f3d9a4; }
   .world-place-note { font: italic .8rem/1.3 var(--serif); color: #fff; }
@@ -695,3 +695,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .series-path.is-free { border-color: var(--accent); background: var(--accent-soft); }
 .series-path-label { margin: 0; font: 700 .95rem/1.3 var(--sans); }
 .series-path .series-actions { margin: .6rem 0 0; }
+
+.series-subscribe { margin: 1rem 0 .5rem; font-family: var(--sans); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.series-subscribe-note { font-size: .92rem; opacity: .85; }

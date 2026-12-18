@@ -25,10 +25,10 @@
         <p class="series-actions">
           {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">{% if s.get('paperback_live') %}Ebook or paperback on Amazon{% else %}Ebook on Amazon{% endif %}</a>{% else %}<span class="button quiet is-soon" aria-disabled="true">Ebook: coming soon</span>{% endif %}
           {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Full audiobook on Spotify</a>{% else %}<span class="button quiet is-soon" aria-disabled="true">Audiobook: coming soon</span>{% endif %}
-          {% if s.get('subscribe_url') %}<a class="button quiet" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a>{% endif %}
         </p>
       </div>
     </div>
+    {% if s.get('subscribe_url') %}<p class="series-subscribe"><a class="button quiet" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a> <span class="series-subscribe-note">for each new thought experiment by email.</span></p>{% endif %}
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
     {# Launch offers removed (Dec 2026); the listen_* fields stay in the series files #}
   </div>

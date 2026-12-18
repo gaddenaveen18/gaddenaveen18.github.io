@@ -40,7 +40,7 @@
   "subtagline": "Questions worth coming back to.",
   "book_series_name": "Thought Experiments with Naveen Gadde",
   "start_here": {
-    "text": "New here? Every series starts with a free ten-minute summary you can read, watch or listen to.",
+    "text": "New here? Every series starts with a free ten-minute summary.",
     "title": "the ten-minute Series 1 summary",
     "url": "/books-audio/series-1/#summary"
   },
@@ -108,7 +108,8 @@
     {"name": "Scotland", "note": "learned", "left": 48.7, "top": 33},
     {"name": "India", "note": "grew up", "left": 77, "top": 66}
   ],
-  "series_order": ["Before the Thought Arrives", "The Purpose That Finds Its Way", "Thought Experiments for the Superintelligence Era", "Abundant Intelligence, Scarce Entrepreneurship", "The Difference in a Vacuum", "Same Play, Different Purpose", "The Art of Finding Another Way"],
+  "banner_roles": "Engineer · Problem solver · Author",
+  "series_order": ["Before the Thought Arrives", "Thought Experiments for the Superintelligence Era"],
   "journey_image": {
     "title": "A Journey of Experiences and Perspectives",
     "src": "art/journey-of-experiences.webp",
