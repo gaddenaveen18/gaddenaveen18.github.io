@@ -31,20 +31,21 @@
     
     {% endif %}
     <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
+    {% set counts = {'1': 'One book', '2': 'Two books', '3': 'Three books', '4': 'Four books', '5': 'Five books', '6': 'Six books', '7': 'Seven books', '8': 'Eight books', '9': 'Nine books', '10': 'Ten books'} %}<p class="why-books-sub">{{ counts.get(live|length|string, live|length ~ ' books') }}. Different questions. Explore the conversation that interests you.</p>
     <table class="why-books" role="table">
-      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">About</th><th scope="col" role="columnheader">Audience</th><th scope="col" role="columnheader">Examples</th></tr></thead>
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">About</th><th scope="col" role="columnheader">Audience</th><th scope="col" role="columnheader">Examples</th><th scope="col" role="columnheader">Next</th></tr></thead>
       <tbody role="rowgroup">
         {% for s in live %}
         <tr role="row">
-          <th scope="row" role="rowheader" data-label="Book"><a href="{{ base }}/books-audio/{{ s.slug }}/">{% if s.get('cover') %}<img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy">{% endif %}<span>{{ s.name }}</span></a></th>
+          <th scope="row" role="rowheader" data-label="Book"><span class="why-book">{% if s.get('cover') %}<img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy">{% endif %}<span>{{ s.name }}</span></span></th>
           <td role="cell" data-label="About">{{ s.question }}</td>
           {% set aud = s.get('audience', '')|replace('For ', '', 1)|trim %}{% if aud.endswith('.') %}{% set aud = aud[:-1] %}{% endif %}<td role="cell" data-label="Audience">{{ (aud[:1]|upper ~ aud[1:]) if aud else '' }}</td>
           <td role="cell" data-label="Examples">{{ s.get('why_examples', '') }}</td>
+          <td role="cell" data-label="Next"><a class="why-explore" href="{{ base }}/books-audio/{{ s.slug }}/">Explore<span class="visually-hidden"> {{ s.name }}</span> <span aria-hidden="true">→</span></a></td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
-    <p class="why-books-more"><a href="#all-series-title">Explore All Series <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -76,54 +77,8 @@
   </div>
 </section>
 
-<section class="books" aria-labelledby="all-series-title">
+<section class="books-end">
   <div class="wrap">
-    <h2 class="books-all-title" id="all-series-title">All series</h2>
-    <ul class="series-list">
-      {% for s in series_list %}
-      <li class="series-card" id="{{ s.slug }}">
-        <div class="series-card-top">
-          {% if s.get('cover') %}<a class="series-card-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy"></a>{% endif %}
-          <div class="series-card-text">
-            <h3 class="series-block-title">{{ s.name }}{% if s.get('subtitle') %}<span class="series-block-sub">{{ s.subtitle }}</span>{% endif %}</h3>
-            {% if s.get('home_line') or s.get('about') %}<p class="series-block-about">{{ s.get('home_line') or s.about }}</p>{% endif %}
-            {% if s.get('audience') %}<p class="series-block-audience">{{ s.audience }}</p>{% endif %}
-          </div>
-        </div>
-        {% if s.get('no_page') %}
-        <p class="series-soon">Coming soon. The links will appear here when the book is out.</p>
-        {% else %}
-        <dl class="series-ways">
-          <div class="series-way is-free">
-            <dt>Start free <span class="edition-tag is-free">Ten-minute summary</span></dt>
-            <dd>
-              <a class="button" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary<span class="visually-hidden">: {{ s.name }}</span></a>
-              {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
-              {% if s.get('summary_youtube_url') %}<a class="button quiet" href="{{ s.summary_youtube_url }}" rel="noopener">Watch or listen free on YouTube<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
-            </dd>
-          </div>
-          {% if s.get('kindle_url') %}
-          <div class="series-way">
-            <dt>Read <span class="edition-tag">Complete book</span></dt>
-            <dd>
-              <a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Kindle ebook on Amazon<span class="visually-hidden">: {{ s.name }}</span></a>
-              {% if s.get('paperback_live') %}<a class="button quiet" href="{{ s.get('paperback_url', s.kindle_url) }}" rel="noopener">Paperback on Amazon<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
-            </dd>
-          </div>
-          {% endif %}
-          {% if s.get('spotify_url') %}
-          <div class="series-way">
-            <dt>Listen <span class="edition-tag">Complete audiobook</span></dt>
-            <dd><a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify<span class="visually-hidden">: {{ s.name }}</span></a></dd>
-          </div>
-          {% endif %}
-        </dl>
-        <p class="series-open"><a href="{{ base }}/books-audio/{{ s.slug }}/">Open the series page<span class="visually-hidden">: {{ s.name }}</span> <span aria-hidden="true">→</span></a></p>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-    <p class="series-more">More series are on the way.</p>
     {{ reader_invite() }}
   </div>
 </section>

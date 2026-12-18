@@ -767,3 +767,8 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 }
 .bookshelf-photo, .bookshelf-photo img { display: block; width: 100%; height: auto; }
 .bookshelf-photo img { border-radius: 10px; }
+.why-books-sub { margin: -.3rem 0 1.2rem; text-align: center; color: var(--muted); font-style: italic; }
+.why-book { display: flex; align-items: center; gap: .75rem; font-weight: 600; color: var(--ink); }
+.why-book img { width: 3.2rem; height: auto; flex: 0 0 auto; border-radius: 2px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.why-explore { font-weight: 600; white-space: nowrap; }
+.books-end { padding: 0 0 2rem; }
