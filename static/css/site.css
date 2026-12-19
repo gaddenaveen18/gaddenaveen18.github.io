@@ -767,3 +767,7 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .books-end { padding: 0 0 2rem; }
 @media (max-width: 700px) { .why-books td[data-label="Next"]::before { display: none; } }
 .books-end .author-note { margin-bottom: 1.5rem; }
+/* Phones in dark mode: a soft light halo around the phone picture's shapes and lettering keeps the dark text readable, with no box behind it */
+@media (prefers-color-scheme: dark) and (max-width: 700px) {
+  .journey-art img { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px rgba(255,255,255,.85)); }
+}
