@@ -53,14 +53,14 @@
 <section class="books-free" id="start-free" aria-labelledby="start-free-title">
   <div class="wrap">
     <h2 id="start-free-title">Start free</h2>
-    <p class="books-free-lead">Every book begins with a free ten-minute summary. Pick a book, then read or listen.</p>
+    <p class="books-free-lead">Every book has a free place to start. Pick a book, then read, watch or listen.</p>
     <div class="books-free-grid">
       <div class="books-free-col" id="read-free">
         <h3>Read free</h3>
         <ul class="books-free-list">
-          {% for s in live %}
+          {% for s in live if s.get('parts') or s.get('summary_pdf') %}
           <li><span class="books-free-name">{{ s.name }}</span>
-            <span class="books-free-links"><a href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary<span class="visually-hidden">: {{ s.name }}</span></a>{% if s.get('summary_pdf') %} · <a href="{{ base }}/assets/{{ s.summary_pdf }}" download>{{ s.get('summary_pdf_label', 'Free PDF') }}<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
+            <span class="books-free-links">{% if s.get('parts') %}<a href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}{% if s.get('parts') and s.get('summary_pdf') %} · {% endif %}{% if s.get('summary_pdf') %}<a href="{{ base }}/assets/{{ s.summary_pdf }}" download>{{ s.get('summary_pdf_label', 'Free PDF') }}<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
           {% endfor %}
         </ul>
       </div>
@@ -69,7 +69,7 @@
         <ul class="books-free-list">
           {% for s in live %}{% if s.get('summary_spotify_url') or s.get('summary_youtube_url') %}
           <li><span class="books-free-name">{{ s.name }}</span>
-            <span class="books-free-links">{% if s.get('summary_spotify_url') %}<a href="{{ s.summary_spotify_url }}" rel="noopener">Free summary on Spotify<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}{% if s.get('summary_spotify_url') and s.get('summary_youtube_url') %} · {% endif %}{% if s.get('summary_youtube_url') %}<a href="{{ s.summary_youtube_url }}" rel="noopener">Free summary on YouTube<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
+            <span class="books-free-links">{% if s.get('summary_spotify_url') %}<a href="{{ s.summary_spotify_url }}" rel="noopener">Free summary on Spotify<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}{% if s.get('summary_spotify_url') and s.get('summary_youtube_url') %} · {% endif %}{% if s.get('summary_youtube_url') %}<a href="{{ s.summary_youtube_url }}" rel="noopener">{{ s.get('summary_youtube_short', 'Free summary on YouTube') }}<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
           {% endif %}{% endfor %}
         </ul>
       </div>
