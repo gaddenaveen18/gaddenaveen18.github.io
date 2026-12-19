@@ -14,7 +14,7 @@
       <section class="series-path is-free" aria-labelledby="start-free-{{ s.slug }}">
         <h2 class="series-path-label" id="start-free-{{ s.slug }}">Start free <span class="edition-tag is-free">{{ s.get('free_tag', 'Ten-minute summary') }}</span></h2>
         <p class="series-actions">
-          {% if s.get('parts') %}<a class="button" href="#summary">Read Free Summary</a>{% endif %}
+          {% if s.get('parts') %}<a class="button rd" href="#summary">Read Free Summary</a>{% endif %}
           {% if s.get('summary_youtube_url') %}<a class="button yt" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">{{ s.get('summary_youtube_label', 'Watch or listen free on YouTube') }}</a>{% endif %}
           {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify</a>{% endif %}
           {% if s.get('summary_pdf') %}<a class="button quiet" href="{{ base }}/assets/{{ s.summary_pdf }}" download>{{ s.get('summary_pdf_label', 'Free PDF') }}</a>{% endif %}
