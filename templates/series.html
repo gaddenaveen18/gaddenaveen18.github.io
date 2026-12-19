@@ -45,6 +45,7 @@
     {% if s.get('parts') %}
     <h2>{{ s.get('summary_heading', 'The ten-minute summary') }}</h2>
     {% for p in s.intro %}<p>{{ p }}</p>{% endfor %}
+    {% if s.get('intro_ways') %}<p class="part-label">{{ s.intro_ways_label }}</p><ul class="key-ideas">{% for w in s.intro_ways %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
     <ol class="part-index">
       {% for p in s.parts %}<li><a href="#part-{{ p.n }}"><span class="part-index-n">Part {{ p.n }}</span> {{ p.title }}</a></li>{% endfor %}
     </ol>
@@ -78,6 +79,7 @@
     {% for t in s.thread %}<p>{{ t }}</p>{% endfor %}
     {% if s.get('key_ideas') %}<ol class="key-ideas">{% for k in s.key_ideas %}<li>{{ k }}</li>{% endfor %}</ol>{% endif %}
     <p class="part-closing">{{ s.thread_close }}</p>
+    {% for c in s.get('closing_lines', []) %}<p>{{ c }}</p>{% endfor %}
 
     {% endif %}
     {% if s.get('parts') %}

@@ -13,11 +13,10 @@
   "cover_height": 1280,
   "cover_alt": "Book cover: The Purpose That Finds Its Way, Five Short Thought Experiments on Experience, Identity, Usefulness and Purpose, by Naveen Gadde",
   "subscribe_url": "https://gaddenaveen.substack.com/subscribe",
-  "audio_note": "Written by Naveen Gadde, with AI assistance.",
+  "audio_note": "Written by Naveen Gadde, with AI assistance. The text and images were created with AI assistance and the author’s own input and direction.",
   "intro": [
     "Most of us were asked about our purpose long before we had lived enough to answer. This short companion gives you the shape of the book in a few pages: one moment from each part, and the question that part leaves with you.",
-    "The full book gives every question room to breathe, with space to write and a closing poem for each part. Here, keep one ordinary thing you do without being asked in mind as you read. Where does it show up?",
-    "Five ways of looking, not five steps. Natural being: purpose can already be present in living. Adaptation: changing realities invite changing responses. Experience: moments belong to one continuous journey. Interdependence: we live within one natural system. Continuity: cycles repeat while life carries forward."
+    "The full book gives every question room to breathe, with space to write and a closing poem for each part. Here, keep one ordinary thing you do without being asked in mind as you read. Where does it show up?"
   ],
   "parts": [
     {
@@ -78,5 +77,18 @@
   "full_edition": "every part, the questions with room to write, five closing poems and one last poem",
   "free_tag": "Short summary",
   "summary_heading": "The short summary",
-  "ebook_note": "The Kindle edition, paperback and audiobook are on the way."
+  "ebook_note": "The Kindle edition, paperback and audiobook are on the way.",
+  "intro_ways_label": "Five ways of looking, not five steps",
+  "intro_ways": [
+    "Natural being: purpose can already be present in living.",
+    "Adaptation: changing realities invite changing responses.",
+    "Experience: moments belong to one continuous journey.",
+    "Interdependence: we live within one natural system.",
+    "Continuity: cycles repeat while life carries forward."
+  ],
+  "closing_lines": [
+    "Put today's answer about purpose into one line, then come back in a few months and see what changed.",
+    "The views here are my own, drawn from personal experience, and offered for reflection.",
+    "Keep walking. The way has been finding you all along."
+  ]
 }
