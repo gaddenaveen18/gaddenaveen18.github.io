@@ -16,7 +16,7 @@
         <p class="series-actions">
           {% if s.get('parts') %}<a class="button rd" href="#summary">Read Free Summary</a>{% endif %}
           {% if s.get('summary_youtube_url') %}<a class="button yt" href="{{ s.summary_youtube_url }}" rel="noopener" data-goatcounter-click="youtube-{{ s.slug }}">{{ s.get('summary_youtube_label', 'Watch or listen free on YouTube') }}</a>{% endif %}
-          {% if s.get('summary_spotify_url') %}<a class="button quiet" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify</a>{% endif %}
+          {% if s.get('summary_spotify_url') %}<a class="button ls" href="{{ s.summary_spotify_url }}" rel="noopener">Listen free on Spotify</a>{% endif %}
           {% if s.get('summary_pdf') %}<a class="button quiet" href="{{ base }}/assets/{{ s.summary_pdf }}" download>{{ s.get('summary_pdf_label', 'Free PDF') }}</a>{% endif %}
         </p>
       </section>
@@ -24,8 +24,8 @@
       <section class="series-path" aria-labelledby="continue-{{ s.slug }}">
         <h2 class="series-path-label" id="continue-{{ s.slug }}">Continue the conversation <span class="edition-tag">Complete edition</span></h2>
         <p class="series-actions">
-          {% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">Read Complete Book (Kindle)</a>{% endif %}
-          {% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Listen to Complete Audiobook</a>{% endif %}
+          {% if s.get('kindle_url') %}<a class="button rd-o" href="{{ s.kindle_url }}" rel="noopener" data-goatcounter-click="kindle-{{ s.slug }}">Read Complete Book (Kindle)</a>{% endif %}
+          {% if s.get('spotify_url') %}<a class="button ls-o" href="{{ s.spotify_url }}" rel="noopener" data-goatcounter-click="spotify-{{ s.slug }}" data-goatcounter-title="Listen on Spotify: {{ s.label }}">Listen to Complete Audiobook</a>{% endif %}
           {% if s.get('paperback_live') and s.get('kindle_url') %}<a class="button quiet" href="{{ s.get('paperback_url', s.kindle_url) }}" rel="noopener">Paperback on Amazon</a>{% endif %}
         </p>
       </section>
@@ -87,7 +87,7 @@
       <h2>Get the full book</h2>
       {% if s.get('parts') %}<p>The summary gives you the question behind each part. The full edition gives you the journey: {{ s.get('full_edition', 'seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers') }}.</p>{% endif %}
       {% if s.get('ebook_note') %}<p class="series-note">{{ s.ebook_note }}</p>{% endif %}
-      {% if s.get('kindle_url') or s.get('spotify_url') %}<p class="series-actions">{% if s.get('kindle_url') %}<a class="button quiet" href="{{ s.kindle_url }}" rel="noopener">Read Complete Book (Kindle)</a>{% endif %}{% if s.get('spotify_url') %}<a class="button quiet" href="{{ s.spotify_url }}" rel="noopener">Listen to Complete Audiobook</a>{% endif %}</p>{% endif %}
+      {% if s.get('kindle_url') or s.get('spotify_url') %}<p class="series-actions">{% if s.get('kindle_url') %}<a class="button rd-o" href="{{ s.kindle_url }}" rel="noopener">Read Complete Book (Kindle)</a>{% endif %}{% if s.get('spotify_url') %}<a class="button ls-o" href="{{ s.spotify_url }}" rel="noopener">Listen to Complete Audiobook</a>{% endif %}</p>{% endif %}
     </div>
     {% endif %}
     {% if s.get('parts') %}<p class="series-note">{{ s.get('audio_note', '') }}</p>{% endif %}

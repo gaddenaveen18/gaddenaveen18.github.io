@@ -772,11 +772,19 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .key-ideas { margin: 0 0 1rem; padding-left: 1.3rem; }
 .key-ideas li { margin: .4rem 0; }
 
-/* YouTube watch button: red so it is noticed */
-.button.yt { background: #cc0000; border-color: #cc0000; color: #fff; font-weight: 600; }
+/* YouTube watch button: orange so it is noticed */
+.button.yt { background: #c2570c; border-color: #c2570c; color: #fff; font-weight: 600; }
 .button.yt::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: .55rem; border-left: .55em solid currentColor; border-top: .35em solid transparent; border-bottom: .35em solid transparent; }
-.button.yt:hover, .button.yt:focus-visible { background: #a30000; border-color: #a30000; color: #fff; }
+.button.yt:hover, .button.yt:focus-visible { background: #9a4309; border-color: #9a4309; color: #fff; }
 
 /* Read Free button: green */
 .button.rd { background: #1e7a46; border-color: #1e7a46; color: #fff; font-weight: 600; }
 .button.rd:hover, .button.rd:focus-visible { background: #155a33; border-color: #155a33; color: #fff; }
+
+/* Button colours: read = green, watch = orange, listen = blue */
+.button.ls { background: #1f5d99; border-color: #1f5d99; color: #fff; font-weight: 600; }
+.button.ls:hover, .button.ls:focus-visible { background: #164a7c; border-color: #164a7c; color: #fff; }
+.button.rd-o { background: transparent; border-color: #1e7a46; color: #1e7a46; font-weight: 600; }
+.button.rd-o:hover, .button.rd-o:focus-visible { background: #1e7a46; color: #fff; }
+.button.ls-o { background: transparent; border-color: #1f5d99; color: #1f5d99; font-weight: 600; }
+.button.ls-o:hover, .button.ls-o:focus-visible { background: #1f5d99; color: #fff; }
