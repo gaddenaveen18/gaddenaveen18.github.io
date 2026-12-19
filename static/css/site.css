@@ -695,8 +695,6 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
 .home-journey .wrap { max-width: 72rem; }
 .journey-art, .journey-art img { display: block; width: 100%; height: auto; }
 @media (max-width: 700px) { .home-journey .wrap { padding-left: .5rem; padding-right: .5rem; } }
-/* The phone picture sits on the light page tone, so keep that tone behind it in dark mode too */
-@media (prefers-color-scheme: dark) and (max-width: 700px) { .home-journey { background: #f6f7f9; } }
 .world-place.is-home .world-place-name { font-size: .82rem; color: #fff; }
 .world-place.is-home .world-place-name::before { content: "★ "; color: #f3d9a4; }
 .world-place.is-home .world-place-note { color: #f3d9a4; font-weight: 600; }
