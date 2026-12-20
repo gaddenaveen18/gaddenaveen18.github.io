@@ -31,6 +31,7 @@
   "roles": "Engineer · Poet · Collector of Perspectives",
   "highlights": [
     { "value": "3", "label": ["Countries", "I’ve lived in"] },
+    { "value": "3", "label": ["Languages I read,", "write & speak"] },
     { "value": "4", "label": ["Fields", "of study"] },
     { "value": "20", "label": ["Years in", "technology"] },
     { "value": "25+", "label": ["Years of", "travel"] },
