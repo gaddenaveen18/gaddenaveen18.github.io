@@ -788,3 +788,9 @@ h2.series-path-label { font: 700 1rem/1.35 var(--sans); }
 .button.rd-o:hover, .button.rd-o:focus-visible { background: #1e7a46; color: #fff; }
 .button.ls-o { background: transparent; border-color: #1f5d99; color: #1f5d99; font-weight: 600; }
 .button.ls-o:hover, .button.ls-o:focus-visible { background: #1f5d99; color: #fff; }
+
+/* More books are coming: highlighted so visitors know the series continues */
+aside.series-more { margin-top: 1.5rem; padding: 1rem 1.25rem 1.1rem; border-left: 4px solid #c2570c; background: #fdf1e6; border-radius: 0 8px 8px 0; color: var(--ink); }
+.series-more-label { display: block; margin-bottom: .25rem; font: 700 .8rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #9a4309; }
+aside.series-more p { margin: 0; font: 400 1.05rem/1.5 var(--serif); color: var(--ink); }
+aside.series-more a { color: #9a4309; font-weight: 600; }
