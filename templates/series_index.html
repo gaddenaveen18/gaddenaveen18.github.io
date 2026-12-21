@@ -12,6 +12,11 @@
   </div>
 </section>
 
+{# Author intro, right under the title so visitors meet the author first #}
+{% if site.get('books_who') %}<section class="author-top" aria-label="About the author">
+  <div class="wrap"><aside class="author-note author-note-top"><span class="author-note-label">Who am I?</span><p class="author-note-lead">{{ site.get('books_who') }}</p>{% if site.get('books_who_line') %}<p class="author-note-body">{{ site.books_who_line }}</p>{% endif %}</aside></div>
+</section>{% endif %}
+
 {# Bookshelf and "Why I Wrote These Books": built from the real cover files; grows as series are added #}
 <section class="bookshelf" aria-labelledby="why-books-title">
   <div class="wrap">
@@ -79,7 +84,7 @@
 
 <section class="books-end">
   <div class="wrap">
-    {% if site.get('books_interests') %}<aside class="author-note"><span class="author-note-label">Who am I?</span><p class="author-note-lead">{{ site.get('books_who') }}</p>{% if site.get('books_who_line') %}<p class="author-note-body">{{ site.books_who_line }}</p>{% endif %}<p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}
+    {% if site.get('books_interests') %}<aside class="author-note"><span class="author-note-label">What shapes these books</span><p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}
     {{ reader_invite() }}
   </div>
 </section>

@@ -794,3 +794,9 @@ aside.series-more { margin-top: 1.5rem; padding: 1rem 1.25rem 1.1rem; border-lef
 .series-more-label { display: block; margin-bottom: .25rem; font: 700 .8rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #9a4309; }
 aside.series-more p { margin: 0; font: 400 1.05rem/1.5 var(--serif); color: var(--ink); }
 aside.series-more a { color: #9a4309; font-weight: 600; }
+
+/* Author intro near the top of Books & Audio */
+.author-top { padding: 0 0 .5rem; }
+.author-note-top { margin: 0 0 1rem; max-width: 44rem; background: rgba(31,93,153,.1); box-shadow: 0 1px 6px rgba(31,93,153,.12); }
+.author-note-top .author-note-lead { font-size: 1.3rem; }
+.author-note-top .author-note-body { color: var(--ink, #1a2230); }
