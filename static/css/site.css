@@ -800,3 +800,6 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .author-note-top { margin: 0 0 1rem; max-width: 44rem; background: rgba(31,93,153,.1); box-shadow: 0 1px 6px rgba(31,93,153,.12); }
 .author-note-top .author-note-lead { font-size: 1.3rem; }
 .author-note-top .author-note-body { color: var(--ink, #1a2230); }
+
+.author-note-why { margin: 0 auto 1.6rem; }
+.author-note-why .author-note-body { color: var(--ink, #1a2230); }

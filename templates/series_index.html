@@ -36,6 +36,7 @@
     {% endif %}
     <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
     {% set counts = {'1': 'One book', '2': 'Two books', '3': 'Three books', '4': 'Four books', '5': 'Five books', '6': 'Six books', '7': 'Seven books', '8': 'Eight books', '9': 'Nine books', '10': 'Ten books'} %}<p class="why-books-sub">{{ counts.get(live|length|string, live|length ~ ' books') }}. Different questions. Explore the conversation that interests you.</p>
+    {% if site.get('books_interests') %}<aside class="author-note author-note-why"><span class="author-note-label">What shapes these books</span><p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}
     <table class="why-books" role="table">
       <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">About</th><th scope="col" role="columnheader">Audience</th><th scope="col" role="columnheader">Examples</th><th scope="col" role="columnheader">Next</th></tr></thead>
       <tbody role="rowgroup">
@@ -84,7 +85,6 @@
 
 <section class="books-end">
   <div class="wrap">
-    {% if site.get('books_interests') %}<aside class="author-note"><span class="author-note-label">What shapes these books</span><p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}
     {{ reader_invite() }}
   </div>
 </section>
