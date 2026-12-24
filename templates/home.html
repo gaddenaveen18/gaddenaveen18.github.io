@@ -105,6 +105,11 @@
     {% endif %}
   </div>
 </section>
+{% if site.get('home_quote') %}
+<section class="home-quote" aria-label="A thought from {{ site.author }}">
+  <blockquote class="wrap">{% for l in site.home_quote %}<span>{% if loop.first %}“{% endif %}{{ l }}{% if loop.last %}”{% endif %}</span> {% endfor %}</blockquote>
+</section>
+{% endif %}
 
 {% set journey = site.get('journey_image') %}
 {% if journey and site.get('journey_on_home', true) %}

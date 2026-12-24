@@ -815,11 +815,20 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .about-journey img { display: block; width: 100%; height: auto; }
 @media (min-width: 701px) { .about-journey { position: relative; left: 50%; transform: translateX(-50%); width: min(60rem, calc(100vw - 3rem)); } }
 
-/* Homepage seated illustration: fills the empty right column on wide screens; the video already shows him on phones */
-.hero-portrait { display: none; margin: 0; }
+/* Homepage seated illustration: fills the empty right column on wide screens; follows the start card on phones */
+.hero-portrait { margin: 0; }
+.hero-portrait img { display: block; width: 100%; max-width: 16rem; height: auto; margin: 0 auto; }
 .intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1000px) {
   .intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-  .hero-portrait { display: block; padding-top: 2.6rem; }
-  .hero-portrait img { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+  .hero-portrait { padding-top: calc(2.6rem + 45px); }
+  .hero-portrait img { max-width: 26rem; }
 }
+
+/* Homepage signature thought */
+.home-quote { padding: 2.5rem 0 3.5rem; text-align: center; }
+.home-quote blockquote { margin: 0 auto; border: 0; font: italic 400 clamp(1.45rem, 1.1rem + 1.5vw, 2.1rem)/1.4 var(--serif); color: #1b2a4a; }
+.home-quote blockquote::before { content: ""; display: block; width: 3.5rem; height: 2px; margin: 0 auto 1.4rem; background: #c98f2e; }
+.home-quote span { display: block; }
+@media (prefers-color-scheme: dark) { .home-quote blockquote { color: var(--ink); } }
+@media (max-width: 700px) { .home-quote { padding: 1.25rem 0 2.25rem; } }
