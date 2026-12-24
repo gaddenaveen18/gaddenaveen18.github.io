@@ -33,7 +33,7 @@
     { "value": "3", "label": ["Countries", "I’ve lived in"] },
     { "value": "3", "label": ["Languages I read,", "write & speak"] },
     { "value": "4", "label": ["Fields", "of study"] },
-    { "value": "20", "label": ["Years in", "technology"] },
+    { "value": "20+", "label": ["Years in", "technology"] },
     { "value": "25+", "label": ["Years of", "travel"] },
     { "value": "∞", "label": ["Curiosity &", "perspective"] }
   ],
@@ -114,10 +114,14 @@
   },
   "series_order": ["Before the Thought Arrives", "Thought Experiments for the Superintelligence Era", "The Purpose That Finds Its Way"],
   "hero_portrait": {"src": "art/naveen-seated.webp", "w": 864, "h": 1392, "alt": "Illustration of Naveen Gadde seated on a wooden stool, smiling and holding a book."},
-  "home_quote": ["We are part of the journey.", "We are not the journey."],
   "home_video": {
     "src": "video/naveen-gadde-intro.mp4", "poster": "video/naveen-gadde-intro-cover.jpg", "w": 1280, "h": 720,
     "label": "A short welcome from Naveen Gadde (1 minute 27 seconds)"
+  },
+  "home_thought": {
+    "heading": "A Thought to Carry",
+    "lines": ["We are part of the journey.", "We are not the journey."],
+    "by": "Naveen Gadde"
   },
   "journey_on_home": false,
   "journey_on_about": true,
@@ -139,7 +143,7 @@
     "Together, they taught me to see from more than one place.",
     "Here, I share what I see, and ask what you see."
   ],
-  "intro_line": "Twenty years of engineering and keeping large systems running raise good questions. I share them here as short posts, practical frameworks and books that read like conversations.",
+  "intro_line": "More than twenty years of engineering and keeping large systems running raise good questions. I share them here as short posts, practical frameworks and books that read like conversations.",
   "about_story": [
     [
       "I speak three languages.",
