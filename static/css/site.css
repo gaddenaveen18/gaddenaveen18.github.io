@@ -816,10 +816,17 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 @media (min-width: 701px) { .about-journey { position: relative; left: 50%; transform: translateX(-50%); width: min(60rem, calc(100vw - 3rem)); } }
 
 
-/* Homepage seated illustration: fills the empty right column on wide screens; follows the start card on phones */
+/* Homepage seated illustration: fills the empty right column on wide screens; sits between the quote and the start card on phones */
 .hero-portrait { margin: 0; }
-.hero-portrait img { display: block; width: 100%; max-width: 16rem; height: auto; margin: 0 auto; }
+.hero-portrait img { display: block; width: 100%; max-width: 14.4rem; height: auto; margin: 0 auto; }
 .intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 999.98px) {
+  .intro-hero .intro-grid.has-portrait { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .has-portrait > div { display: contents; }
+  .has-portrait .home-thought { margin: 2rem auto 0; }
+  .has-portrait .hero-portrait { order: 1; margin: 1.75rem 0; }
+  .has-portrait .start-free { order: 2; margin-top: 0; }
+}
 @media (min-width: 1000px) {
   .intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
   .hero-portrait { padding-top: calc(2.6rem + 45px); }
