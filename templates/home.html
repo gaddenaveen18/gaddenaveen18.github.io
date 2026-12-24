@@ -12,7 +12,7 @@
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
   <h1 class="visually-hidden">{{ site.author }}</h1>
-  <div class="wrap intro-grid{% if site.get('journey_image') or (not loop_fw and not site.get('photo')) %} solo{% endif %}">
+  <div class="wrap intro-grid{% if site.get('hero_portrait') %} has-portrait{% elif site.get('journey_image') or (not loop_fw and not site.get('photo')) %} solo{% endif %}">
     <div>
       {% if site.get('photo') and site.get('roles') %}<p class="intro-kicker">{{ site.roles }}</p>{% endif %}
       {% set hv = site.get('home_video') %}
@@ -53,7 +53,10 @@
       </p>{% endif %}
       {% if sh and not site.get('photo') %}<p class="start-here">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
     </div>
-    {% if site.get('journey_image') %}
+    {% if site.get('hero_portrait') %}
+    {% set hp = site.hero_portrait %}
+    <figure class="hero-portrait"><img src="{{ base }}/assets/{{ hp.src }}" alt="{{ hp.alt }}" width="{{ hp.w }}" height="{{ hp.h }}" loading="lazy" decoding="async"></figure>
+    {% elif site.get('journey_image') %}
     {# The journey artwork below the intro is the homepage illustration #}
     {% elif site.get('photo') %}
     {% set pv = site.get('perspectives', []) %}

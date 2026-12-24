@@ -113,6 +113,7 @@
     "alt": "Two books by Naveen Gadde standing on a wooden shelf: Thought Experiments for the Superintelligence Era, Series 1, Parts 1 to 7, and Before the Thought Arrives, Five Short Thought Experiments on Body, Attention and Machines."
   },
   "series_order": ["Before the Thought Arrives", "Thought Experiments for the Superintelligence Era", "The Purpose That Finds Its Way"],
+  "hero_portrait": {"src": "art/naveen-seated.webp", "w": 864, "h": 1392, "alt": "Illustration of Naveen Gadde seated on a wooden stool, smiling and gesturing as if in conversation."},
   "home_video": {
     "src": "video/naveen-gadde-intro.mp4", "poster": "video/naveen-gadde-intro-cover.jpg", "w": 1280, "h": 720,
     "label": "A short welcome from Naveen Gadde (1 minute 27 seconds)"

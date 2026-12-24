@@ -814,3 +814,12 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .about-journey { margin: 2rem 0 2.25rem; }
 .about-journey img { display: block; width: 100%; height: auto; }
 @media (min-width: 701px) { .about-journey { position: relative; left: 50%; transform: translateX(-50%); width: min(60rem, calc(100vw - 3rem)); } }
+
+/* Homepage seated illustration: fills the empty right column on wide screens; the video already shows him on phones */
+.hero-portrait { display: none; margin: 0; }
+.intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) {
+  .intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .hero-portrait { display: block; padding-top: 2.6rem; }
+  .hero-portrait img { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+}
