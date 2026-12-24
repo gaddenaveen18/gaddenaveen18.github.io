@@ -9,6 +9,13 @@
 </div>
 {% endif %}{% endblock %}
 {% block content %}
+{% macro thought(ht) %}
+      <figure class="home-thought" aria-labelledby="home-thought-heading">
+        <h2 class="home-thought-heading" id="home-thought-heading">{{ ht.heading }}</h2>
+        <blockquote class="home-thought-lines"><p>{% for l in ht.lines %}<span class="vl">{{ l }}</span>{% endfor %}</p></blockquote>
+        <figcaption class="home-thought-by">{{ ht.by }}</figcaption>
+      </figure>
+{% endmacro %}
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
   <h1 class="visually-hidden">{{ site.author }}</h1>
@@ -37,13 +44,7 @@
       {% endif %}
       {% set sh = site.get('start_here') %}
       {% set ht = site.get('home_thought') %}
-      {% if ht %}
-      <figure class="home-thought" aria-labelledby="home-thought-heading">
-        <h2 class="home-thought-heading" id="home-thought-heading">{{ ht.heading }}</h2>
-        <blockquote class="home-thought-lines"><p>{% for l in ht.lines %}<span class="vl">{{ l }}</span>{% endfor %}</p></blockquote>
-        <figcaption class="home-thought-by">{{ ht.by }}</figcaption>
-      </figure>
-      {% endif %}
+      {% if ht and not site.get('hero_portrait') %}{{ thought(ht) }}{% endif %}
       {% if sh and site.get('photo') %}
       <section class="start-free" aria-labelledby="start-free-heading">
         <h2 class="start-free-heading" id="start-free-heading">{{ sh.heading }}</h2>
@@ -63,7 +64,10 @@
     </div>
     {% if site.get('hero_portrait') %}
     {% set hp = site.hero_portrait %}
+    <div class="hero-side">
     <figure class="hero-portrait"><img src="{{ base }}/assets/{{ hp.src }}" alt="{{ hp.alt }}" width="{{ hp.w }}" height="{{ hp.h }}" loading="lazy" decoding="async"></figure>
+    {% if site.get('home_thought') %}{{ thought(site.home_thought) }}{% endif %}
+    </div>
     {% elif site.get('journey_image') %}
     {# The journey artwork below the intro is the homepage illustration #}
     {% elif site.get('photo') %}

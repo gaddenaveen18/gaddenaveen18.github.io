@@ -823,14 +823,16 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 @media (max-width: 999.98px) {
   .intro-hero .intro-grid.has-portrait { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .has-portrait > div { display: contents; }
-  .has-portrait .home-thought { margin: 2rem auto 0; }
-  .has-portrait .hero-portrait { order: 1; margin: 1.75rem 0; }
-  .has-portrait .start-free { order: 2; margin-top: 0; }
+  .has-portrait .home-thought { order: 1; margin: 2rem auto 0; }
+  .has-portrait .hero-portrait { order: 2; margin: 1.75rem 0; }
+  .has-portrait .start-free { order: 3; margin-top: 0; }
 }
 @media (min-width: 1000px) {
   .intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
   .hero-portrait { padding-top: calc(2.6rem + 45px); }
   .hero-portrait img { max-width: 26rem; }
+  .has-portrait .home-thought { margin: 2.25rem auto 0; }
+  .has-portrait .home-thought-lines p { font-size: clamp(1.5rem, 2.2vw, 1.8rem); }
 }
 
 
