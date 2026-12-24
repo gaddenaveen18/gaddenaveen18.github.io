@@ -831,7 +831,8 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
   .intro-hero .intro-grid.has-portrait { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
   .hero-portrait { padding-top: calc(2.6rem + 45px); }
   .hero-portrait img { max-width: 26rem; }
-  .has-portrait .home-thought { margin: 2.25rem auto 0; }
+  .hero-side { align-self: stretch; display: flex; flex-direction: column; }
+  .has-portrait .home-thought { margin: auto; padding: 1.5rem 0 0; }
   .has-portrait .home-thought-lines p { font-size: clamp(1.5rem, 2.2vw, 1.8rem); }
 }
 
