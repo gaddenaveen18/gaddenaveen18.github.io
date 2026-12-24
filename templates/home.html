@@ -36,6 +36,14 @@
       <p class="intro-body">I write <em>{{ series_label }}</em>, a series I publish from time to time: one idea about leadership, engineering or work, examined from a different angle. This site keeps every post, framework and book in one place.</p>
       {% endif %}
       {% set sh = site.get('start_here') %}
+      {% set ht = site.get('home_thought') %}
+      {% if ht %}
+      <figure class="home-thought" aria-labelledby="home-thought-heading">
+        <h2 class="home-thought-heading" id="home-thought-heading">{{ ht.heading }}</h2>
+        <blockquote class="home-thought-lines"><p>{% for l in ht.lines %}<span class="vl">{{ l }}</span>{% endfor %}</p></blockquote>
+        <figcaption class="home-thought-by">{{ ht.by }}</figcaption>
+      </figure>
+      {% endif %}
       {% if sh and site.get('photo') %}
       <section class="start-free" aria-labelledby="start-free-heading">
         <h2 class="start-free-heading" id="start-free-heading">{{ sh.heading }}</h2>

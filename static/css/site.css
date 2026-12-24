@@ -814,3 +814,12 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .about-journey { margin: 2rem 0 2.25rem; }
 .about-journey img { display: block; width: 100%; height: auto; }
 @media (min-width: 701px) { .about-journey { position: relative; left: 50%; transform: translateX(-50%); width: min(60rem, calc(100vw - 3rem)); } }
+
+/* Home: "A Thought to Carry" quote above the free start box, centered, same width as the video and start box */
+.home-thought { margin: 2.75rem 0; max-width: 40rem; text-align: center; }
+.home-thought-heading { margin: 0 0 .9rem; font: 600 .95rem/1.3 var(--serif); letter-spacing: .02em; color: var(--muted); }
+.home-thought-lines { margin: 0; padding: 0; border: 0; }
+.home-thought-lines p { margin: 0; font: 500 clamp(1.4rem, 3.2vw, 1.8rem)/1.35 var(--serif); font-variation-settings: "opsz" 48; color: var(--accent); }
+.home-thought-lines .vl { display: block; }
+.home-thought-by { margin-top: .85rem; font: 500 .9rem/1.3 var(--sans); letter-spacing: .04em; color: var(--muted); }
+@media (max-width: 700px) { .home-thought { margin: 2.5rem 0; } }
