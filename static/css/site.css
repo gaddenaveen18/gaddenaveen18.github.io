@@ -803,3 +803,14 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 
 .author-note-why { margin: 0 auto 1.6rem; }
 .author-note-why .author-note-body { color: var(--ink, #1a2230); }
+
+/* Home: welcome video under the name, opens on its cover and plays only when pressed */
+.home-video { margin: .25rem 0 1.75rem; max-width: 40rem; }
+.home-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #f3efe6; box-shadow: 0 1px 2px rgba(11,18,38,.08), 0 8px 24px rgba(11,18,38,.12); }
+@media (max-width: 700px) { .home-video { margin: 0 0 1.4rem; } .home-video video { border-radius: 10px; } }
+@media (prefers-color-scheme: dark) and (min-width: 701px) { .home-video video { background: var(--card); } }
+
+/* About: the journey picture, wider than the text column on computers */
+.about-journey { margin: 2rem 0 2.25rem; }
+.about-journey img { display: block; width: 100%; height: auto; }
+@media (min-width: 701px) { .about-journey { position: relative; left: 50%; transform: translateX(-50%); width: min(60rem, calc(100vw - 3rem)); } }

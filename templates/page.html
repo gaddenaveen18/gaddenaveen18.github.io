@@ -5,8 +5,8 @@
 {% block content %}
 <article class="article">
   {% set is_about = path.startswith('/about') %}
-  <header class="wrap narrow article-head{% if is_about and site.get('photo') %} about-head{% endif %}">
-    {% if is_about and site.get('photo') %}<img class="about-photo" src="{{ base }}/assets/{{ site.photo }}" alt="Photo of {{ site.author }}" width="320" height="320">{% endif %}
+  <header class="wrap narrow article-head{% if is_about and site.get('photo') and site.get('about_photo', true) %} about-head{% endif %}">
+    {% if is_about and site.get('photo') and site.get('about_photo', true) %}<img class="about-photo" src="{{ base }}/assets/{{ site.photo }}" alt="Photo of {{ site.author }}" width="320" height="320">{% endif %}
     <div>
       <h1>{{ item.title }}</h1>
       {% if is_about and site.get('motto') and not site.get('about_poem') %}<p class="fw-tagline">{{ site.motto }}</p>{% endif %}
@@ -17,6 +17,15 @@
       {% for stanza in site.get('about_story', []) %}<p class="about-story">{% for line in stanza %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endfor %}
       {% if site.get('intro_verse') %}<p class="intro-verse about-verse">{% for line in site.intro_verse %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endif %}
       {% for para in site.about_bio %}<p class="about-lede">{{ para }}</p>{% endfor %}
+      {% set journey = site.get('journey_image') %}
+      {% if journey and site.get('journey_on_about') %}
+      <figure class="about-journey">
+        <picture>
+          {% if journey.get('mobile') %}<source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ journey.mobile_small }} 800w, {{ base }}/assets/{{ journey.mobile }} {{ journey.mobile_w }}w" sizes="100vw" width="{{ journey.mobile_w }}" height="{{ journey.mobile_h }}">{% endif %}
+          <img src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 1000px) 94vw, 60rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      {% endif %}
       {% if site.get('about_poem') %}<p class="about-poem">{% for line in site.about_poem %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
       <hr>
     {% elif is_about and site.get('short_bio') %}<p class="about-lede">{{ site.short_bio }}</p>{% endif %}

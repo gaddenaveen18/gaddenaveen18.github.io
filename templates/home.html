@@ -15,6 +15,15 @@
   <div class="wrap intro-grid{% if site.get('journey_image') or (not loop_fw and not site.get('photo')) %} solo{% endif %}">
     <div>
       {% if site.get('photo') and site.get('roles') %}<p class="intro-kicker">{{ site.roles }}</p>{% endif %}
+      {% set hv = site.get('home_video') %}
+      {% if hv %}
+      <figure class="home-video">
+        <video controls playsinline preload="none" width="{{ hv.w }}" height="{{ hv.h }}" poster="{{ base }}/assets/{{ hv.poster }}" aria-label="{{ hv.label }}">
+          <source src="{{ base }}/assets/{{ hv.src }}" type="video/mp4">
+          <a href="{{ base }}/assets/{{ hv.src }}">Watch the welcome video</a>
+        </video>
+      </figure>
+      {% endif %}
       {% set accent = site.get('tagline_accent', '') %}
       <p class="intro-lede">{% if site.get('photo') and accent and accent in site.tagline %}{{ site.tagline.split(accent)[0] }}<em class="lede-accent">{{ accent }}</em>{{ site.tagline.split(accent, 1)[1] }}{% else %}{{ site.tagline }}{% endif %}</p>
       {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
@@ -95,7 +104,7 @@
 </section>
 
 {% set journey = site.get('journey_image') %}
-{% if journey %}
+{% if journey and site.get('journey_on_home', true) %}
 <section class="home-journey">
   <div class="wrap">
     <picture class="journey-art">
