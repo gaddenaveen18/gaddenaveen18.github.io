@@ -9,6 +9,8 @@
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books &amp; Audio</h1>
     <p class="page-sub books-sub">Short thought experiments to read and to listen to. Each book is also an audiobook.</p>
+    {% if offer %}<aside class="series-more" aria-label="{{ offer.label }}"><span class="series-more-label">{{ offer.label }}</span><p>{{ offer.text }}</p></aside>{% endif %}
+
   </div>
 </section>
 

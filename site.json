@@ -173,6 +173,11 @@
       "Part engineer. Part poet. Always curious."
     ]
   ],
+  "audio_offer": {
+    "label": "Festive discount",
+    "text": "The complete audiobooks are specially priced on Spotify through January 3, 2027. New prices may take a few days to appear.",
+    "through": "2027-01-03"
+  },
   "books_interests": "The ideas come from what I care about: the Eight Limbs of Yoga, poetry and reflective writing, more than 25 years of travel, experiencing different cultures, seeing the world through others' perspectives, and my technical background.",
   "books_who": "Part engineer. Part poet. Always curious.",
   "books_who_line": "I’m an engineer, poet, and collector of perspectives. My books explore the questions that emerge where technology, experience, and everyday life meet.",

@@ -179,6 +179,12 @@ def site_now(cfg: dict) -> datetime:
         return datetime.now(timezone.utc)
 
 
+def current_offer(cfg: dict, today: date) -> dict | None:
+    """The limited-time notice in site.json ("audio_offer"), until its last day has passed."""
+    offer = cfg.get("audio_offer")
+    return offer if offer and today <= date.fromisoformat(offer["through"]) else None
+
+
 def build(out: Path = OUT, today: date | None = None) -> dict:
     cfg = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     now = None if today else site_now(cfg)
@@ -238,7 +244,8 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     env.filters["slug"] = slugify
     env.globals.update(cos=math.cos, sin=math.sin, topic_colors=topic_colors)
     env.globals.update(site=cfg, base=base, site_url=site_url, series_label=series_label,
-                       nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), nav_series=bool(series_list), nav_topics=fw_topics, year=datetime.now().year)
+                       nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), nav_series=bool(series_list), nav_topics=fw_topics, year=datetime.now().year,
+                       offer=current_offer(cfg, today))
 
     if out.exists():
         shutil.rmtree(out)

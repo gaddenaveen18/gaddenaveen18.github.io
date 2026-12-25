@@ -31,6 +31,8 @@
       </section>
       {% endif %}
     </div>
+    {% if offer and s.get('spotify_url') %}<aside class="series-more" aria-label="{{ offer.label }}"><span class="series-more-label">{{ offer.label }}</span><p>{{ offer.text }}</p></aside>{% endif %}
+
     {% if s.get('subscribe_url') %}<p class="series-subscribe"><a class="button quiet" href="{{ s.subscribe_url }}" rel="noopener">Subscribe on Substack</a> <span class="series-subscribe-note">for each new thought experiment by email.</span></p>{% endif %}
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
     {# Launch offers removed (Dec 2026); the listen_* fields stay in the series files #}
