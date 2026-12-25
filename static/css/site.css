@@ -846,3 +846,7 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .home-thought-by { margin-top: .85rem; font: 500 .9rem/1.3 var(--sans); letter-spacing: .04em; color: var(--muted); }
 @media (max-width: 700px) { .home-thought { margin: 2.5rem 0; } }
 
+
+/* Sample question under the homepage headline */
+.intro-sub a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.intro-sub a:hover { text-decoration-thickness: 2px; }

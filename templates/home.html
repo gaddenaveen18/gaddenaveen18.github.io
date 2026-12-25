@@ -4,7 +4,7 @@
 {% block header_extra %}{% if site.get('highlights') %}
 <div class="highlights-band">
   <ul class="wrap highlights" aria-label="A few numbers about me">
-    {% for h in site.highlights %}<li class="highlight{% if h.value == '∞' %} is-infinity{% endif %}"><span class="highlight-n" aria-hidden="true">{{ h.value }}</span><span class="highlight-label"><span class="visually-hidden">{{ 'Endless' if h.value == '∞' else h.value }} </span>{% for line in h.label %}<span class="hl-line">{{ line }}</span>{% endfor %}</span></li>{% endfor %}
+    {% for h in site.highlights %}<li class="highlight{% if h.value == '∞' %} is-infinity{% endif %}"><span class="highlight-n"{% if h.value == '∞' %} aria-hidden="true"{% endif %}>{{ h.value }}</span> <span class="highlight-label">{% if h.value == '∞' %}<span class="visually-hidden">Endless </span>{% endif %}{% for line in h.label %}<span class="hl-line">{{ line }}</span>{% endfor %}</span></li>{% endfor %}
   </ul>
 </div>
 {% endif %}{% endblock %}
@@ -33,7 +33,7 @@
       {% endif %}
       {% set accent = site.get('tagline_accent', '') %}
       <p class="intro-lede">{% if site.get('photo') and accent and accent in site.tagline %}{{ site.tagline.split(accent)[0] }}<em class="lede-accent">{{ accent }}</em>{{ site.tagline.split(accent, 1)[1] }}{% else %}{{ site.tagline }}{% endif %}</p>
-      {% if site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
+      {% if site.get('home_question') %}<p class="intro-sub"><a href="{{ base }}{{ site.home_question.url }}">{{ site.home_question.text }} <span aria-hidden="true">→</span></a></p>{% elif site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
       {# Homepage kept short: the intro verse and the poem are shown on the About page #}
       {% if site.get('photo') and site.get('intro_line') %}
       <p class="intro-body">{{ site.intro_line }}</p>

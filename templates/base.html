@@ -40,18 +40,6 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead{% block header_class %} masthead-map masthead-slim{% endblock %}">
-    {% block header_bg %}
-<div class="world-bg" aria-hidden="true">
-  <div class="world-fig">
-    <img src="{{ base }}/assets/art/world-wide.jpg" srcset="{{ base }}/assets/art/world-wide-sm.jpg 1000w, {{ base }}/assets/art/world-wide.jpg 2000w" sizes="100vw" width="2000" height="367" alt="" {% if path == '/' %}fetchpriority="high"{% endif %}>
-    <span class="world-mi" style="left:60.4%;top:26.4%">5,010 mi</span>
-    <span class="world-mi" style="left:35.8%;top:26.6%">4,670 mi</span>
-    {% for pl in (site.get('banner_places', []) if path != '/' else []) %}<span class="world-place{% if pl.get('home') %} is-home{% endif %}" style="left:{{ pl.left }}%;top:{{ pl.top }}%"><span class="world-place-name">{{ pl.name }}</span><span class="world-place-note">{{ pl.note }}</span></span>{% endfor %}
-  </div>
-  {% if site.get('roles') and path != '/' %}<p class="world-roles">{{ site.roles }}</p>{% endif %}
-</div>
-{% endblock %}
-    {% block header_extra %}{% endblock %}
     <div class="wrap masthead-inner">
       <a class="name brand" href="{{ base }}/" aria-label="{{ site.title }}, home">
         <img class="brand-mark" src="{{ base }}/assets/favicon-192.png" alt="" width="38" height="38">
@@ -72,6 +60,18 @@
         <a class="nav-search" href="{{ base }}/search/" aria-label="Search" title="Search" {% if path.startswith('/search') %}aria-current="page"{% endif %}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
       </nav>
     </div>
+    {% block header_bg %}
+<div class="world-bg" aria-hidden="true">
+  <div class="world-fig">
+    <img src="{{ base }}/assets/art/world-wide.jpg" srcset="{{ base }}/assets/art/world-wide-sm.jpg 1000w, {{ base }}/assets/art/world-wide.jpg 2000w" sizes="100vw" width="2000" height="367" alt="" {% if path == '/' %}fetchpriority="high"{% endif %}>
+    <span class="world-mi" style="left:60.4%;top:26.4%">5,010 mi</span>
+    <span class="world-mi" style="left:35.8%;top:26.6%">4,670 mi</span>
+    {% for pl in (site.get('banner_places', []) if path != '/' else []) %}<span class="world-place{% if pl.get('home') %} is-home{% endif %}" style="left:{{ pl.left }}%;top:{{ pl.top }}%"><span class="world-place-name">{{ pl.name }}</span><span class="world-place-note">{{ pl.note }}</span></span>{% endfor %}
+  </div>
+  {% if site.get('roles') and path != '/' %}<p class="world-roles">{{ site.roles }}</p>{% endif %}
+</div>
+{% endblock %}
+    {% block header_extra %}{% endblock %}
   </header>
 
   <main id="main">
