@@ -130,6 +130,18 @@ To hide a post without deleting it, add `draft: true` inside the `---` block.
 
 ---
 
+## How the site is organized
+
+The menu is **Ideas | Books | About | Subscribe**; the logo goes home.
+
+- **Ideas** (`/ideas/`) lists everything in `posts/` and `frameworks/`. Each item keeps its own address.
+- **Books** (`/books/`) is built from the files in `series/`. Each book page stays at `/books-audio/series-N/`.
+  A format link shows only when its address is in the file (`kindle_url`, `spotify_url`, `paperback_url`).
+- **Music** from a book appears on its page and on Books once you add a `music` list to its series file:
+  `"music": [{"title": "...", "kind": "Poem set to music", "url": "https://..."}]`. Nothing shows until then.
+- **Subscribe** (`/subscribe/`) uses the links in `site.json`.
+- The old addresses `/posts/`, `/frameworks/`, `/books-audio/` and `/audiobooks/` forward to the new pages.
+
 ## Books
 
 Each book has one text file in `books/` and two files in `static/books/`

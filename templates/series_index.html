@@ -9,6 +9,7 @@
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books</h1>
     <p class="page-sub books-sub">Short thought experiments to read and to listen to. Each book is also an audiobook.</p>
+    <p class="books-lead">Different questions. Explore the conversation that interests you.</p>
     {% if offer %}<aside class="series-more" aria-label="{{ offer.label }}"><span class="series-more-label">{{ offer.label }}</span><p>{{ offer.text }}</p></aside>{% endif %}
   </div>
 </section>
@@ -67,7 +68,6 @@
 <section class="books-why" aria-labelledby="why-books-title">
   <div class="wrap">
     <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
-    <p class="why-books-sub">Different questions. Explore the conversation that interests you.</p>
     <div class="books-why-grid">
       {% if site.get('books_who') %}<aside class="author-note"><span class="author-note-label">Who am I?</span><p class="author-note-lead">{{ site.books_who }}</p>{% if site.get('books_who_line') %}<p class="author-note-body">{{ site.books_who_line }}</p>{% endif %}</aside>{% endif %}
       {% if site.get('books_interests') %}<aside class="author-note"><span class="author-note-label">What shapes these books</span><p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}

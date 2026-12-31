@@ -10,7 +10,6 @@
   "email": "",
   "timezone": "America/Chicago",
   "series_label": "A Thought Experiment",
-  "home_post_count": 6,
   "goatcounter": "",
   "topics": {
     "Leadership & Mindset": "#7c3aed",
@@ -19,7 +18,6 @@
     "Security": "#c2410c",
     "Entrepreneurship": "#be185d"
   },
-  "home_framework_count": 3,
   "cards_per_page": 12,
   "ideas_intro": "Every idea begins with a question. Writing explores it. A framework gives it shape.",
   "facebook_url": "https://www.facebook.com/naveen.gadde",
@@ -76,7 +74,7 @@
     {"title": "Writing", "role": "The question", "text": "Short posts that each ask one question. A three-minute read.", "url": "/ideas/#writing"},
     {"title": "Frameworks", "role": "The shape", "text": "One picture and a few clear steps you can use at work.", "url": "/ideas/#frameworks"},
     {"title": "Books", "role": "The conversation", "text": "Short books that go deeper, with space to write your own answers and a closing poem.", "url": "/books/"},
-    {"title": "Audio", "role": "The companion", "text": "To listen to on a walk, a drive or a commute.", "url": "/books/#listen-free"}
+    {"title": "Audio", "role": "The companion", "text": "Audio to listen to on a walk, a drive or a commute.", "url": "/books/#listen-free"}
   ],
   "banner_places": [
     {"name": "United States", "note": "built my career · home", "left": 22.5, "top": 58, "home": true},

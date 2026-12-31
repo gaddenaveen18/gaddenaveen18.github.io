@@ -968,3 +968,9 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
   .button.rd-o { color: #6fcf97; border-color: #3f9a66; }
   .button.ls-o { color: #8fbbe0; border-color: #4f83b3; }
 }
+@media (prefers-color-scheme: dark) and (min-width: 701px) { .get-full { background: var(--accent-soft); } }
+
+/* Leave the type buttons in view when a link lands on #writing or #frameworks */
+.ideas-section { scroll-margin-top: 7.5rem; }
+.books-lead { margin: .4rem 0 0; font-style: italic; color: var(--muted); }
+h2.subscribe-title { letter-spacing: 0; }

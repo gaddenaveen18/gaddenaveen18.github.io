@@ -10,12 +10,11 @@
   </div>
 </section>
 <section class="wrap narrow subscribe-page">
-  <h2 class="visually-hidden">Subscribe by email</h2>
-  {{ subscribe_box(follow=false) }}
+  {{ subscribe_box(follow=false, tag="h2") }}
   <h2 class="ideas-title">Follow along</h2>
   <ul class="follow-list">
     {% if 'YOUR-' not in site.linkedin_url %}<li><a href="{{ site.linkedin_url }}" rel="me noopener"><span class="follow-name">LinkedIn</span><span class="follow-note">Posts and discussion.</span></a></li>{% endif %}
-    {% if site.get('facebook_url') %}<li><a href="{{ site.facebook_url }}" rel="me noopener"><span class="follow-name">Facebook</span><span class="follow-note">Personal updates.</span></a></li>{% endif %}
+    {% if site.get('facebook_url') %}<li><a href="{{ site.facebook_url }}" rel="me noopener"><span class="follow-name">Facebook</span><span class="follow-note">Connect on Facebook.</span></a></li>{% endif %}
     <li><a href="{{ base }}/feed.xml"><span class="follow-name">RSS</span><span class="follow-note">New writing in your feed reader.</span></a></li>
   </ul>
 </section>

@@ -41,7 +41,6 @@
     var h = location.hash.slice(1).toLowerCase().replace(/[^a-z0-9-]/g, "");
     var t = h && topics && topics.querySelector('[data-slug="' + h + '"]');
     if (!t && h !== "writing" && h !== "frameworks" && h) return;
-    if (e) q.value = "";
     setKind(t ? "frameworks" : h);
     if (t) setTopic(t.getAttribute("data-topic"));
     render();
@@ -56,9 +55,17 @@
   });
   if (topics) topics.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    setTopic(b.getAttribute("data-topic")); setHash(b.getAttribute("data-slug") || kind); render();
+    setKind("frameworks"); setTopic(b.getAttribute("data-topic")); setHash(b.getAttribute("data-slug") || kind); render();
+    types.scrollIntoView({ block: "start" });  // the writing list may just have closed above
   });
-  q.addEventListener("input", render);
+  q.addEventListener("input", function () {
+    var url = new URL(location.href);  // keeps the search when coming back from a result
+    if (q.value.trim()) url.searchParams.set("q", q.value); else url.searchParams.delete("q");
+    if (history.replaceState) history.replaceState(null, "", url);
+    render();
+  });
+  var saved = new URL(location.href).searchParams.get("q");
+  if (saved) q.value = saved;
   sections.forEach(function (s) {
     var more = s.querySelector(".cards-more button"), k = s.getAttribute("data-kind");
     if (more) more.addEventListener("click", function () { shown[k] = (shown[k] || size) + size; render(); });

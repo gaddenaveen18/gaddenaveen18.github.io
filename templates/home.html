@@ -148,8 +148,9 @@
 {% endif %}
 
 {% if site.get('journey_steps') %}
-<nav class="home-section home-go" aria-label="How the ideas connect">
+<section class="home-section home-go" aria-labelledby="home-journey-title">
   <div class="wrap">
+    <h2 class="home-title" id="home-journey-title">The Journey of an Idea</h2>
     <p class="home-go-line">{{ site.offerings_line }}</p>
     <ol class="go-grid journey-steps">
       {% for o in site.journey_steps %}
@@ -157,7 +158,7 @@
       {% endfor %}
     </ol>
   </div>
-</nav>
+</section>
 {% endif %}
 
 {% if posts or frameworks %}
@@ -185,6 +186,6 @@
 </section>
 
 <section class="home-section home-subscribe">
-  <div class="wrap">{{ subscribe_box() }}</div>
+  <div class="wrap">{{ subscribe_box(tag="h2") }}</div>
 </section>
 {% endblock %}

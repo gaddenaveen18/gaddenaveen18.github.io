@@ -18,7 +18,7 @@
       {% for stanza in site.get('about_story', []) %}<p class="about-story">{% for line in stanza %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endfor %}
       {% if site.get('intro_verse') %}<h2>Where I see from</h2>
       <p class="intro-verse about-verse">{% for line in site.intro_verse %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endif %}
-      <h2>What the books are</h2>
+      <h2>About the books</h2>
       {% for para in site.about_bio %}<p class="about-lede">{{ para }}</p>{% endfor %}
       {% set journey = site.get('journey_image') %}
       {% if journey and site.get('journey_on_about') %}
@@ -30,7 +30,7 @@
       </figure>
       {% endif %}
       {% if site.get('about_poem') %}<p class="about-poem">{% for line in site.about_poem %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
-      <h2>Outside the books</h2>
+      <h2>Poetry and people</h2>
     {% elif path.startswith('/music-poetry') and site.get('music_poetry') %}
       {% set mp = site.music_poetry %}
       <p class="about-lede">{{ mp.intro }}</p>
@@ -58,7 +58,7 @@
   </div>
   {% if is_about %}
   <div class="wrap narrow article-foot">
-    {{ subscribe_box() }}
+    {{ subscribe_box(tag="h2") }}
   </div>
   {% endif %}
 </article>

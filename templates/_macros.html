@@ -78,11 +78,11 @@
 </div>
 {% endmacro %}
 
-{% macro subscribe_box(heading="Get updates by email", follow=true) %}
+{% macro subscribe_box(heading="Get updates by email", follow=true, tag="p") %}
 {% if site.get('substack_url') %}
 <aside class="subscribe">
   <div class="subscribe-text">
-    <p class="subscribe-title">{{ heading }}</p>
+    <{{ tag }} class="subscribe-title">{{ heading }}</{{ tag }}>
     <p class="subscribe-sub">{{ site.get('subscribe_line', 'One email when something new is published. No spam, unsubscribe anytime.') }}</p>
   </div>
   <div class="subscribe-form">
@@ -121,11 +121,12 @@
       <p class="shelf-question">{{ s.question }}</p>
       {% if full %}
       <p class="shelf-text">{{ s.blurb }}</p>
-      {% if s.get('audience') %}<p class="shelf-audience">{% if not s.audience.startswith('For ') %}<span>Themes:</span> {% endif %}{{ s.audience }}{{ '' if s.audience.endswith('.') else '.' }}</p>{% endif %}
+      {% if s.get('audience') %}<p class="shelf-audience">{% if not s.audience.startswith('For ') %}Themes: {% endif %}{{ s.audience }}{{ '' if s.audience.endswith('.') else '.' }}{% if not s.audience.startswith('For ') and s.get('why_examples') %} {{ s.why_examples }}.{% endif %}</p>{% endif %}
       {% if s.get('kindle_url') or s.get('spotify_url') %}
       <p class="shelf-formats">
-        {% if s.get('kindle_url') %}<a href="{{ s.kindle_url }}" rel="noopener">Kindle<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
-        {% if s.get('paperback_live') and (s.get('paperback_url') or s.get('kindle_url')) %}<a href="{{ s.get('paperback_url', s.kindle_url) }}" rel="noopener">Paperback<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+        {# one Amazon page can sell both formats; a separate paperback_url gives paperback its own link #}
+        {% if s.get('kindle_url') %}<a href="{{ s.kindle_url }}" rel="noopener">Kindle{{ ' and paperback' if s.get('paperback_live') and not s.get('paperback_url') }}<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+        {% if s.get('paperback_live') and s.get('paperback_url') %}<a href="{{ s.paperback_url }}" rel="noopener">Paperback<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
         {% if s.get('spotify_url') %}<a href="{{ s.spotify_url }}" rel="noopener">Audiobook<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
       </p>
       {% endif %}
