@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% from "_macros.html" import reader_invite %}
+{% from "_macros.html" import reader_invite, music_list %}
 {% set title = s.name %}
 {% set description = s.blurb %}
 {% block content %}
 <section class="page-head series-head">
   <div class="wrap">
-    <p class="series-kicker">{{ s.kicker }}</p>
+    <p class="series-kicker"><a href="{{ base }}/books/">Books</a> · {{ s.kicker }}</p>
     <h1>{{ s.name }}</h1>
     <p class="series-question">{{ s.question }}</p>
     <p class="page-sub books-sub">{{ s.blurb }}</p>
@@ -93,10 +93,11 @@
     </div>
     {% endif %}
     {% if s.get('parts') %}<p class="series-note">{{ s.get('audio_note', '') }}</p>{% endif %}
+    {% if s.get('music') %}<section class="series-music" aria-labelledby="music-{{ s.slug }}"><h2 id="music-{{ s.slug }}">Music from this book</h2>{{ music_list(s) }}</section>{% endif %}
     {{ reader_invite() }}
     <section class="series-explore" aria-labelledby="explore-{{ s.slug }}">
       <h2 id="explore-{{ s.slug }}">Explore more</h2>
-      <p class="series-actions"><a class="button quiet" href="{{ base }}/books-audio/">Back to All Series</a>
+      <p class="series-actions"><a class="button quiet" href="{{ base }}/books/">Back to All Books</a>
       {% for o in (series_list or []) if o.slug != s.slug and not o.get('no_page') %}<a class="button quiet" href="{{ base }}/books-audio/{{ o.slug }}/">Explore {{ o.name }}</a>{% endfor %}</p>
     </section>
   </div>

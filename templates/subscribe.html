@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import subscribe_box %}
+{% set title = "Subscribe" %}
+{% set description = "Hear about new writing, frameworks and books by Naveen Gadde: subscribe by email on Substack, or follow on LinkedIn, Facebook or RSS." %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <h1>Subscribe</h1>
+    <p class="page-sub">Two ways to stay with the conversation: by email, or on the platforms you already use.</p>
+  </div>
+</section>
+<section class="wrap narrow subscribe-page">
+  <h2 class="visually-hidden">Subscribe by email</h2>
+  {{ subscribe_box(follow=false) }}
+  <h2 class="ideas-title">Follow along</h2>
+  <ul class="follow-list">
+    {% if 'YOUR-' not in site.linkedin_url %}<li><a href="{{ site.linkedin_url }}" rel="me noopener"><span class="follow-name">LinkedIn</span><span class="follow-note">Posts and discussion.</span></a></li>{% endif %}
+    {% if site.get('facebook_url') %}<li><a href="{{ site.facebook_url }}" rel="me noopener"><span class="follow-name">Facebook</span><span class="follow-note">Personal updates.</span></a></li>{% endif %}
+    <li><a href="{{ base }}/feed.xml"><span class="follow-name">RSS</span><span class="follow-note">New writing in your feed reader.</span></a></li>
+  </ul>
+</section>
+{% endblock %}

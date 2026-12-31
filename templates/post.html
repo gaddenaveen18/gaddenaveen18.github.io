@@ -9,7 +9,7 @@
 <article class="article">
   <header class="wrap narrow article-head">
     {% if item.meta.get('series') == 'thought-experiment' %}
-      <p class="series-kicker"><span aria-hidden="true">🧠</span> {{ series_label }}</p>
+      <p class="series-kicker"><span aria-hidden="true">🧠</span> {{ series_label }} · <a href="{{ base }}/ideas/#writing">Writing</a></p>
     {% endif %}
     <h1>{{ item.title }}</h1>
     <p class="article-meta"><time datetime="{{ item.date.isoformat() }}">{{ item.date|date }}</time>

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import question_loop %}
+{% from "_macros.html" import question_loop, book_shelf, card, subscribe_box %}
 {% block header_class %} masthead-map{% endblock %}
 {% block header_extra %}{% if site.get('highlights') %}
 <div class="highlights-band">
@@ -45,20 +45,8 @@
       {% set sh = site.get('start_here') %}
       {% set ht = site.get('home_thought') %}
       {% if ht and not site.get('hero_portrait') %}{{ thought(ht) }}{% endif %}
-      {% if sh and site.get('photo') %}
-      <section class="start-free" aria-labelledby="start-free-heading">
-        <h2 class="start-free-heading" id="start-free-heading">{{ sh.heading }}</h2>
-        <p class="start-free-text">{{ sh.text }}</p>
-        <p class="start-free-actions">
-          <a class="button rd" href="{{ base }}/books-audio/#read-free">Read Free</a>
-          <a class="button ls" href="{{ base }}/books-audio/#listen-free">Listen Free</a>
-          <a class="button quiet" href="{{ base }}/books-audio/">{{ sh.get('button', 'Explore All Series') }} <span aria-hidden="true">→</span></a>
-        </p>
-        {% if sh.get('collection_line') %}<p class="start-free-note">{{ sh.collection_line }}</p>{% endif %}
-      </section>
-      {% endif %}
       {% if not sh and not site.get('photo') %}<p class="intro-links">
-        {% if frameworks %}<a class="button" href="{{ base }}/frameworks/">Explore the frameworks</a>{% else %}<a class="button" href="{{ base }}/posts/">Read the Thought Experiments</a>{% endif %}
+        {% if frameworks %}<a class="button" href="{{ base }}/ideas/#frameworks">Explore the frameworks</a>{% else %}<a class="button" href="{{ base }}/ideas/">Read the Thought Experiments</a>{% endif %}
       </p>{% endif %}
       {% if sh and not site.get('photo') %}<p class="start-here">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
     </div>
@@ -130,25 +118,73 @@
 </section>
 {% endif %}
 
-{% if site.get('offerings') %}
-<nav class="home-go" aria-label="Explore the site">
+{% set live = series_list|rejectattr('no_page')|list %}
+{% if live %}
+<section class="home-section home-books" aria-labelledby="home-books-title">
   <div class="wrap">
-    {% if site.get('offerings_line') %}<p class="home-go-line">{{ site.offerings_line }}</p>{% endif %}
-    <ul class="go-grid">
-      {% for o in site.offerings %}
-      {% set soon = o.get('soon_key') and site.get(o.soon_key) and not (o.url == '/books/' and books) and not (o.url == '/frameworks/' and frameworks) %}
-      <li{% if soon %} class="is-soon"{% endif %}><a href="{{ base }}{{ o.url }}">{% if o.get('role') %}<span class="go-role">{{ o.role }}</span>{% endif %}<span class="go-title">{{ o.title }}{% if soon %} <span class="offer-soon">Coming soon</span>{% else %} <span class="offer-go" aria-hidden="true">→</span>{% endif %}</span>{% if o.get('short') %}<span class="go-text">{{ o.short }}</span>{% endif %}</a></li>
+    <h2 class="home-title" id="home-books-title">Books</h2>
+    <p class="home-sub">{{ site.book_series_name }}</p>
+    {{ book_shelf(live) }}
+    <p class="home-more"><a class="button" href="{{ base }}/books/">Explore the Books</a></p>
+  </div>
+</section>
+{% endif %}
+
+{% set sh = site.get('start_here') %}
+{% if sh and live %}
+<section class="home-section" aria-labelledby="start-free-heading">
+  <div class="wrap">
+    <div class="start-free">
+      <h2 class="start-free-heading" id="start-free-heading">{{ sh.heading }}</h2>
+      <p class="start-free-text">{{ sh.text }}</p>
+      <p class="start-free-actions">
+        <a class="button rd" href="{{ base }}/books/#read-free">Read Free</a>
+        <a class="button ls" href="{{ base }}/books/#listen-free">Listen Free</a>
+      </p>
+      {% if sh.get('collection_line') %}<p class="start-free-note">{{ sh.collection_line }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if site.get('journey_steps') %}
+<nav class="home-section home-go" aria-label="How the ideas connect">
+  <div class="wrap">
+    <p class="home-go-line">{{ site.offerings_line }}</p>
+    <ol class="go-grid journey-steps">
+      {% for o in site.journey_steps %}
+      <li><a href="{{ base }}{{ o.url }}"><span class="go-role">{{ o.role }}</span><span class="go-title">{{ o.title }}</span><span class="go-text">{{ o.text }}</span></a></li>
       {% endfor %}
-    </ul>
+    </ol>
   </div>
 </nav>
 {% endif %}
 
-{% if site.get('about_poem') %}
-<section class="home-poem" aria-label="The idea behind this site">
+{% if posts or frameworks %}
+<section class="home-section compact-cards" aria-labelledby="home-ideas-title">
   <div class="wrap">
-    <p class="home-poem-lines">{% for l in site.about_poem %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+    <h2 class="home-title" id="home-ideas-title">Ideas</h2>
+    <p class="home-sub">{{ site.ideas_intro }}</p>
+    <ul class="cards">
+      {% if writing_start and posts and writing_start[0].post.slug != posts[0].slug %}{{ card(writing_start[0].post, kicker='Writing · Start here', level=3) }}{% endif %}
+      {% if posts %}{{ card(posts[0], kicker='Writing · Latest', level=3) }}{% endif %}
+      {% if frameworks %}{{ card(frameworks[0], kicker='Framework · Latest', level=3) }}{% endif %}
+    </ul>
+    <p class="home-more"><a class="button quiet" href="{{ base }}/ideas/">Explore all Ideas</a></p>
   </div>
 </section>
 {% endif %}
+
+<section class="home-section home-about" aria-labelledby="home-about-title">
+  <div class="wrap">
+    <h2 class="home-title" id="home-about-title">About the author</h2>
+    {% if site.get('about_poem') %}<p class="home-poem-lines">{% for l in site.about_poem %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
+    {% if site.get('books_who_line') %}<p class="home-about-text">{{ site.books_who_line }}</p>{% endif %}
+    <p class="home-more"><a class="button quiet" href="{{ base }}/about/">Read my story</a></p>
+  </div>
+</section>
+
+<section class="home-section home-subscribe">
+  <div class="wrap">{{ subscribe_box() }}</div>
+</section>
 {% endblock %}

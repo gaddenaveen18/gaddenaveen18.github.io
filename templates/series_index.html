@@ -1,63 +1,27 @@
 {% extends "base.html" %}
-{% from "_macros.html" import reader_invite %}
-{% set title = "Books & Audio" %}
+{% from "_macros.html" import reader_invite, book_shelf, music_list %}
+{% set title = "Books" %}
 {% set description = (site.book_series_name ~ ", a growing book series by " ~ site.author) if site.get('book_series_name') else ("Book series by " ~ site.author) %}{% set description = description ~ ": short thought experiments to read and to listen to." %}
 {% set live = series_list|rejectattr('no_page')|list %}
 {% block content %}
 <section class="page-head">
   <div class="wrap">
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
-    <h1>Books &amp; Audio</h1>
+    <h1>Books</h1>
     <p class="page-sub books-sub">Short thought experiments to read and to listen to. Each book is also an audiobook.</p>
     {% if offer %}<aside class="series-more" aria-label="{{ offer.label }}"><span class="series-more-label">{{ offer.label }}</span><p>{{ offer.text }}</p></aside>{% endif %}
-
   </div>
 </section>
 
-{# Author intro, right under the title so visitors meet the author first #}
-{% if site.get('books_who') %}<section class="author-top" aria-label="About the author">
-  <div class="wrap"><aside class="author-note author-note-top"><span class="author-note-label">Who am I?</span><p class="author-note-lead">{{ site.get('books_who') }}</p>{% if site.get('books_who_line') %}<p class="author-note-body">{{ site.books_who_line }}</p>{% endif %}</aside></div>
-</section>{% endif %}
-
-{# Bookshelf and "Why I Wrote These Books": built from the real cover files; grows as series are added #}
-<section class="bookshelf" aria-labelledby="why-books-title">
+{# Every published book, standing on its piece of shelf. Only formats that exist get a link. #}
+<section class="books-featured" aria-label="The books">
   <div class="wrap">
-    {% set shelf = site.get('books_shelf_image') %}
-    {% if shelf and shelf.get('books') == live|length %}
-    {# his own shelf picture, used while it shows exactly the published books; otherwise the cover shelf below #}
-    <picture class="bookshelf-photo">
-      <img src="{{ base }}/assets/{{ shelf.src_md }}" srcset="{{ base }}/assets/{{ shelf.src_small }} 900w, {{ base }}/assets/{{ shelf.src_md }} 1400w, {{ base }}/assets/{{ shelf.src }} 2000w" sizes="(max-width: 1200px) 94vw, 68rem" width="{{ shelf.w }}" height="{{ shelf.h }}" alt="{{ shelf.alt }}">
-    </picture>
-    {% else %}
-    <ul class="bookshelf-row">
-      {% for s in live %}{% if s.get('cover') %}
-      <li><a href="{{ base }}/books-audio/{{ s.slug }}/"><img src="{{ base }}{{ s.cover }}" alt="{{ s.name }}: open the series page" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"></a></li>
-      {% endif %}{% endfor %}
-    </ul>
-    
-    {% endif %}
-    <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
-    {% set counts = {'1': 'One book', '2': 'Two books', '3': 'Three books', '4': 'Four books', '5': 'Five books', '6': 'Six books', '7': 'Seven books', '8': 'Eight books', '9': 'Nine books', '10': 'Ten books'} %}<p class="why-books-sub">{{ counts.get(live|length|string, live|length ~ ' books') }}. Different questions. Explore the conversation that interests you.</p>
-    {% if site.get('books_interests') %}<aside class="author-note author-note-why"><span class="author-note-label">What shapes these books</span><p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}
-    <table class="why-books" role="table">
-      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">About</th><th scope="col" role="columnheader">Audience</th><th scope="col" role="columnheader">Examples</th><th scope="col" role="columnheader">Next</th></tr></thead>
-      <tbody role="rowgroup">
-        {% for s in live %}
-        <tr role="row">
-          <th scope="row" role="rowheader" data-label="Book"><span class="why-book">{% if s.get('cover') %}<img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy">{% endif %}<span>{{ s.name }}</span></span></th>
-          <td role="cell" data-label="About">{{ s.question }}</td>
-          {% set aud = s.get('audience', '')|replace('For ', '', 1)|trim %}{% if aud.endswith('.') %}{% set aud = aud[:-1] %}{% endif %}<td role="cell" data-label="Audience">{{ (aud[:1]|upper ~ aud[1:]) if aud else '' }}</td>
-          <td role="cell" data-label="Examples">{{ s.get('why_examples', '') }}</td>
-          <td role="cell" data-label="Next"><a class="why-explore" href="{{ base }}/books-audio/{{ s.slug }}/">Explore<span class="visually-hidden"> {{ s.name }}</span> <span aria-hidden="true">→</span></a></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    {{ book_shelf(live, full=true) }}
     <aside class="series-more" aria-label="More books are coming"><span class="series-more-label">The story continues</span><p>More in the <em>Thought Experiments with Naveen Gadde</em> series is on the way. <strong>Bookmark this page</strong> and check back, or <a href="https://gaddenaveen.substack.com/subscribe" rel="noopener">subscribe on Substack</a> to hear when the next book arrives.</p></aside>
   </div>
 </section>
 
-{# START FREE: pick any series; every link here is a free summary, never a complete edition #}
+{# START FREE: every link here is a free summary, never a complete edition #}
 <section class="books-free" id="start-free" aria-labelledby="start-free-title">
   <div class="wrap">
     <h2 id="start-free-title">Start free</h2>
@@ -85,8 +49,29 @@
   </div>
 </section>
 
-<section class="books-end">
+{# Poetry is part of every book; music appears here only once a piece is released #}
+{% set mp = site.get('music_poetry') %}
+{% if mp %}
+<section class="books-poetry" aria-labelledby="books-poetry-title">
   <div class="wrap">
+    <h2 id="books-poetry-title">The poetry in the books</h2>
+    <p class="books-poetry-text">{{ mp.intro }}</p>
+    {% set ft = mp.get('featured') %}
+    {% if ft and ft.get('audio') %}<p class="books-poetry-text"><a href="{{ base }}/music-poetry/#mp-featured-title">Listen to “{{ ft.title }}”</a> <span aria-hidden="true">·</span> <em>{{ ft.subtitle }}</em></p>{% endif %}
+    {% for s in live if s.get('music') %}{% if loop.first %}<h3>Music from the books</h3>{% endif %}{{ music_list(s, name=true) }}{% endfor %}
+    <p class="books-poetry-more"><a class="button quiet" href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
+  </div>
+</section>
+{% endif %}
+
+<section class="books-why" aria-labelledby="why-books-title">
+  <div class="wrap">
+    <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
+    <p class="why-books-sub">Different questions. Explore the conversation that interests you.</p>
+    <div class="books-why-grid">
+      {% if site.get('books_who') %}<aside class="author-note"><span class="author-note-label">Who am I?</span><p class="author-note-lead">{{ site.books_who }}</p>{% if site.get('books_who_line') %}<p class="author-note-body">{{ site.books_who_line }}</p>{% endif %}</aside>{% endif %}
+      {% if site.get('books_interests') %}<aside class="author-note"><span class="author-note-label">What shapes these books</span><p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}
+    </div>
     {{ reader_invite() }}
   </div>
 </section>

@@ -59,15 +59,17 @@ def test_builds_with_no_posts(site):
     counts = build.build(copy / "_site")
     assert counts == {"posts": 0, "frameworks": _live_frameworks(copy), "books": 0, "pages": 2, "scheduled": []}
     home = (copy / "_site" / "index.html").read_text()
-    assert 'class="go-grid"' in home and "/frameworks/" in home  # short homepage: one button per section
+    assert "journey-steps" in home and "/ideas/#frameworks" in home  # Writing, Frameworks, Books, Audio
     assert "Latest frameworks" not in home
-    for f in ["about/index.html", "posts/index.html", "frameworks/the-question-loop/index.html",
+    for f in ["about/index.html", "ideas/index.html", "posts/index.html", "subscribe/index.html", "frameworks/the-question-loop/index.html",
               "404.html", "feed.xml", "sitemap.xml", "robots.txt", ".nojekyll", "assets/css/site.css"]:
         assert (copy / "_site" / f).exists(), f
 
 
 def test_import_and_build(site):
     copy, build, imp = site
+    for f in (copy / "posts").glob("2026-*.md"):
+        f.unlink()  # only the imported sample posts
     counts = imp.import_shares(FIXTURE, copy / "posts")
     assert counts["created"] == 4 and counts["skipped_private"] == 1 and counts["skipped_empty"] == 1
     again = imp.import_shares(FIXTURE, copy / "posts")
@@ -87,8 +89,8 @@ def test_import_and_build(site):
     two = (out / "posts" / "sample-series-post-two-a-longer-title-for-wrapping" / "index.html").read_text()
     assert "<h1>" in two and "<h1>not a heading" not in two
     home = (out / "index.html").read_text()
-    writing = (out / "posts" / "index.html").read_text()
-    assert "Sample Series Post One" in writing and ", latest" in writing  # latest post card lives on the Writing page
+    writing = (out / "ideas" / "index.html").read_text()
+    assert "Sample Series Post One" in writing
     assert "feature-card" not in home
     feed = (out / "feed.xml").read_text()
     assert feed.count("<entry>") == 4
@@ -133,6 +135,8 @@ def test_clear_errors_for_broken_files(site, content, message):
 
 def test_drafts_and_templates_are_skipped(site):
     copy, build, _ = site
+    for f in (copy / "posts").glob("2026-*.md"):
+        f.unlink()
     (copy / "posts" / "2026-01-02-hidden.md").write_text("---\ntitle: Hidden\ndraft: true\n---\nbody")
     assert build.build(copy / "_site")["posts"] == 0  # _TEMPLATE.md and the draft are ignored
 
@@ -234,3 +238,42 @@ def test_held_items_are_not_downloadable(site):
     build.build(out)
     assert not (out / "books" / "sample-1").exists()
     assert not (out / "assets" / "books" / "vol1-sample.pdf").exists()
+
+
+@pytest.mark.parametrize("old, to, anchor", [
+    ("posts", "/ideas/", "#writing"), ("frameworks", "/ideas/", "#frameworks"),
+    ("books-audio", "/books/", ""), ("audiobooks", "/books/", ""),
+])
+def test_old_list_pages_lead_to_the_new_ones(site, old, to, anchor):
+    copy, build, _ = site
+    build.build(copy / "_site")
+    page = (copy / "_site" / old / "index.html").read_text()
+    assert f'content="0; url={to}{anchor}"' in page and f'rel="canonical" href="https://naveengadde.com{to}"' in page
+    assert "location.hash" in page  # old links such as /frameworks/#ai-data keep their topic
+    sitemap = (copy / "_site" / "sitemap.xml").read_text()
+    assert f"naveengadde.com{to}</loc>" in sitemap and f"naveengadde.com/{old}/</loc>" not in sitemap
+
+
+def test_menu_and_ideas_page(site):
+    copy, build, _ = site
+    build.build(copy / "_site")
+    nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', (copy / "_site" / "index.html").read_text(), re.S).group(1)
+    assert re.findall(r">([A-Z][a-z]+)</a>", nav) == ["Ideas", "Books", "About", "Subscribe"]
+    ideas = (copy / "_site" / "ideas" / "index.html").read_text()
+    for folder in ("posts", "frameworks"):  # every live item has its own page and a card here
+        for page in (copy / "_site" / folder).glob("*/index.html"):
+            assert f'href="/{folder}/{page.parent.name}/"' in ideas
+
+
+def test_music_shows_only_when_released(site):
+    copy, build, _ = site
+    out = copy / "_site"
+    build.build(out)
+    assert "Music from" not in (out / "books" / "index.html").read_text() + (out / "books-audio" / "series-3" / "index.html").read_text()
+    f = copy / "series" / "series-3.json"
+    d = json.loads(f.read_text())
+    d["music"] = [{"title": "Sample Song", "kind": "Poem set to music", "url": "https://example.com"}]
+    f.write_text(json.dumps(d))
+    build.build(out)
+    assert "Sample Song" in (out / "books" / "index.html").read_text()
+    assert "Sample Song" in (out / "books-audio" / "series-3" / "index.html").read_text()

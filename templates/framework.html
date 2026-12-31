@@ -9,7 +9,7 @@
 {% set topic = item.meta.get('topic') %}
 <article class="article fw-page"{{ topic_style(topic) }}>
   <header class="wrap narrow article-head">
-    <p class="series-kicker"><a href="{{ base }}/frameworks/">Framework</a>{% if topic %} · <span class="topic-text">{{ topic }}</span>{% endif %}</p>
+    <p class="series-kicker"><a href="{{ base }}/ideas/#frameworks">Framework</a>{% if topic %} · <span class="topic-text">{{ topic }}</span>{% endif %}</p>
     <h1>{{ item.title }}</h1>
     {% if item.meta.get('tagline') %}<p class="fw-tagline">{{ item.meta.tagline }}</p>{% endif %}
     {% if item.meta.source %}
@@ -39,7 +39,7 @@
   <aside class="wrap fw-next">
     <h2 class="section-title">Up next</h2>
     <ul class="cards cards-single">{{ card(item.meta.next) }}</ul>
-    <p class="more"><a href="{{ base }}/frameworks/">All frameworks</a></p>
+    <p class="more"><a href="{{ base }}/ideas/#frameworks">All frameworks</a></p>
   </aside>
   {% endif %}
 </article>

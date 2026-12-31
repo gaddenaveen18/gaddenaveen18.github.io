@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <title>Moved to {{ to_title }}</title>
-  <meta name="robots" content="noindex">
+  {# GitHub Pages can't send a 301. An instant refresh plus a canonical link is what search engines treat as a permanent move. #}
   <link rel="canonical" href="{{ site_url }}{{ to }}">
-  <meta http-equiv="refresh" content="0; url={{ base }}{{ to }}">
+  <script>location.replace("{{ base }}{{ to }}" + location.search + (location.hash || "{{ anchor or '' }}"));</script>
+  <meta http-equiv="refresh" content="0; url={{ base }}{{ to }}{{ anchor or '' }}">
 </head>
 <body>
-  <p>This page has moved to <a href="{{ base }}{{ to }}">{{ to_title }}</a>.</p>
+  <p>This page has moved to <a href="{{ base }}{{ to }}{{ anchor or '' }}">{{ to_title }}</a>.</p>
 </body>
 </html>

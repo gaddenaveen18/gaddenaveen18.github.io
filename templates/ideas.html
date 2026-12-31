@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% set title = "Ideas" %}
+{% set description = "Writing and frameworks by Naveen Gadde: thought experiments that each ask one question, and simple models for leadership, AI and reliability." %}
+{% block content %}
+<div data-ideas data-page-size="{{ page_size }}">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Ideas</h1>
+    <p class="page-sub">{{ site.ideas_intro }}</p>
+    <div class="filter ideas-search" hidden>
+      <label for="q">Search ideas</label>
+      <input id="q" type="search" placeholder="Search by title, topic or words" autocomplete="off">
+    </div>
+    <div class="chips type-chips" role="group" aria-label="Show" hidden>
+      <button type="button" class="chip" aria-pressed="true" data-type="">All</button>
+      {% if posts %}<button type="button" class="chip" aria-pressed="false" data-type="writing">Writing</button>{% endif %}
+      {% if frameworks %}<button type="button" class="chip" aria-pressed="false" data-type="frameworks">Frameworks</button>{% endif %}
+    </div>
+    <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+{% if writing_start %}
+<section class="ideas-start" aria-labelledby="writing-start-title">
+  <div class="wrap">
+    <h2 class="writing-start-title" id="writing-start-title">New here? Start with these three</h2>
+    <ol class="writing-start-list">
+      {% for sh in writing_start %}
+      <li><a href="{{ base }}{{ sh.post.url }}"><span class="writing-start-name">{{ sh.post.title }}</span><span class="writing-start-note">{{ sh.note }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if posts %}
+<section class="ideas-section compact-cards" id="writing" data-kind="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <h2 class="ideas-title" id="writing-title">Writing</h2>
+    <p class="ideas-sub">Thought Experiment posts: each asks one question to get you thinking. Originally published on LinkedIn.</p>
+    <ul class="cards">
+      {% for p in posts %}{{ card(p, eager=loop.index <= 3, level=3) }}{% endfor %}
+    </ul>
+    <p class="cards-more" hidden><button type="button" class="button quiet">Show more writing</button></p>
+  </div>
+</section>
+{% endif %}
+
+{% if frameworks %}
+<section class="ideas-section compact-cards" id="frameworks" data-kind="frameworks" aria-labelledby="frameworks-title">
+  <div class="wrap">
+    <h2 class="ideas-title" id="frameworks-title">Frameworks</h2>
+    <p class="ideas-sub">Models you can use: one picture, a few clear steps, and questions to try with your team.</p>
+    {% if topics|length > 1 %}
+    <div class="chips topic-chips" role="group" aria-label="Filter frameworks by topic" hidden>
+      <button type="button" class="chip" aria-pressed="true" data-topic="">All topics</button>
+      {% for t in topics %}<button type="button" class="chip" aria-pressed="false" data-topic="{{ t }}" data-slug="{{ t|slug }}"{% if topic_colors.get(t) %} style="--t: {{ topic_colors[t] }}"{% endif %}>{{ t }}</button>{% endfor %}
+    </div>
+    {% endif %}
+    <ul class="cards">
+      {% for f in frameworks %}{{ card(f, level=3) }}{% endfor %}
+    </ul>
+    <p class="cards-more" hidden><button type="button" class="button quiet">Show more frameworks</button></p>
+  </div>
+</section>
+{% elif site.get('frameworks_coming_soon') %}
+<section class="ideas-section" id="frameworks"><div class="wrap"><h2 class="ideas-title">Frameworks</h2><p class="ideas-sub">{{ site.frameworks_coming_soon }}</p></div></section>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/assets/js/ideas.js" defer></script>{% endblock %}

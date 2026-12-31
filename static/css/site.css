@@ -53,7 +53,7 @@ h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-variation-settings: "opsz" 60; }
 .masthead nav { display: flex; gap: .25rem; flex-wrap: wrap; font-family: var(--sans); font-size: .95rem; }
 .masthead nav a { color: var(--muted); text-decoration: none; padding: .35rem .6rem; border-radius: 4px; }
 .masthead nav a:hover { color: var(--ink); background: var(--accent-soft); }
-.masthead nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+.masthead nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
 
 /* ---------- home ---------- */
 .intro { padding: 4.5rem 0 3.5rem; }
@@ -280,7 +280,7 @@ h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-variation-settings: "opsz" 60; }
   .card-img { background: #0a1120; }
 }
 @media (max-width: 560px) { .fw-hero { padding: 0; } .fw-hero img { border-radius: 0; } .key-box, .try-box { padding: 1.15rem 1.2rem; } }
-.chip[data-topic=""][aria-pressed="true"] { color: var(--paper); }
+.chip[data-topic=""][aria-pressed="true"], .chip[data-type][aria-pressed="true"] { color: var(--paper); }
 .cards-single .card > a { flex-direction: row; }
 .cards-single .card-img { width: 42%; flex: 0 0 42%; aspect-ratio: auto; height: auto; min-height: 100%; border-bottom: 0; border-right: 3px solid var(--t); }
 .cards-single .card-summary { -webkit-line-clamp: 2; }
@@ -504,7 +504,7 @@ circle.pv3 { fill: url(#tint-sc); fill-opacity: .11; stroke: #0065BD; stroke-opa
   .masthead-map .brand-motto { color: #f3d9a4; opacity: 1; }
   .masthead-map nav a { color: rgba(255,255,255,.9); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
   .masthead-map nav a:hover { color: #fff; background: rgba(255,255,255,.14); }
-  .masthead-map nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 #f3d9a4; }
+  .masthead-map nav a[aria-current] { color: #fff; box-shadow: inset 0 -2px 0 #f3d9a4; }
   .intro-hero { padding-top: 2.75rem; }
 }
 
@@ -869,3 +869,91 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .mp-featured audio { width: 100%; margin-top: .6rem; }
 .prose .mp-featured-title { margin-top: 0; }
 .mp-featured-note { margin: .5rem 0 0; font: 400 .85rem/1.4 var(--sans); color: var(--muted); }
+
+/* ---------- Ideas: writing and frameworks on one page ---------- */
+.ideas-search { max-width: 34rem; }
+.type-chips .chip { font-size: 1rem; padding: .7rem 1.15rem; }
+.type-chips { scroll-margin-top: 1rem; }
+.ideas-start { padding: .75rem 0 0; }
+.ideas-start .writing-start-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .9rem; }
+.ideas-start .writing-start-list a { height: 100%; align-content: start; background: var(--card); }
+.ideas-section { padding: 2.5rem 0 .5rem; }
+.ideas-section[hidden], .ideas-start[hidden] { display: none; }
+.ideas-title { margin: 0 0 .3rem; font-size: 1.7rem; }
+.ideas-sub { margin: 0 0 1.4rem; color: var(--muted); max-width: 44rem; }
+.topic-chips { margin: 0 0 1.5rem; }
+.chips[hidden], .filter[hidden] { display: none; }
+.card-date { font: 400 .85rem/1.2 var(--sans); color: var(--muted); }
+
+/* ---------- Books: covers on a shelf, details underneath ---------- */
+.shelf-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); column-gap: 0; row-gap: 2.75rem; }
+.shelf-book { display: flex; flex-direction: column; min-width: 0; }
+.shelf-cover { display: flex; justify-content: center; align-items: flex-end; height: 21rem; padding: 0 1rem .9rem; background: linear-gradient(180deg, #a86d3f 0%, #8a5530 55%, #5e3920 100%) bottom / 100% .9rem no-repeat; }
+.shelf-cover img { width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom; border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 10px 18px rgba(25,14,4,.28); }
+.shelf-body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem 1.25rem 0; }
+.shelf-title { margin: 0 0 .4rem; font-size: 1.3rem; line-height: 1.25; }
+.shelf-title a { color: var(--ink); text-decoration: none; }
+.shelf-title a:hover { color: var(--accent); text-decoration: underline; }
+.shelf-question { margin: 0; font: italic 1.05rem/1.45 var(--serif); color: var(--accent); }
+.shelf-text { margin: .75rem 0 0; font-size: 1rem; line-height: 1.55; }
+.shelf-audience { margin: .75rem 0 0; font: 400 .92rem/1.45 var(--sans); color: var(--muted); }
+.shelf-formats { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: .9rem 0 0; font: 600 .95rem/1.4 var(--sans); }
+.shelf-actions { margin: auto 0 0; padding-top: 1.1rem; }
+.home-books .shelf-cover { height: 17rem; }
+.home-books .shelf-body { text-align: center; }
+.books-featured { padding: 1rem 0 2rem; }
+.books-featured .series-more { margin-top: 2.5rem; }
+.books-poetry { padding: 1.5rem 0; }
+.books-poetry h2 { margin: 0 0 .5rem; font-size: 1.45rem; }
+.books-poetry-text { margin: 0 0 .9rem; max-width: 44rem; }
+.books-poetry-more { margin: 1.1rem 0 0; }
+.books-why { padding: 1rem 0 1rem; }
+.books-why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+.books-why-grid .author-note { margin: 0; max-width: none; }
+.books-why .reader-invite { max-width: none; }
+.music-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.music-list li { padding: .8rem 0; border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: .95rem; }
+.music-title { display: block; font-weight: 600; }
+.music-kind { display: block; color: var(--muted); }
+.music-list audio { display: block; width: 100%; max-width: 34rem; margin: .5rem 0 0; }
+@media (max-width: 700px) {
+  .shelf-body { padding: 1rem .25rem 0; }
+  /* homepage on phones: covers stay beside their titles, so three books don't fill three screens */
+  .home-books .shelf-row { row-gap: 1.25rem; }
+  .home-books .shelf-book { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
+  .home-books .shelf-cover { height: 9.5rem; padding: 0 .3rem .5rem; background-size: 100% .5rem; }
+  .home-books .shelf-body { padding: 0; text-align: left; }
+}
+
+/* ---------- Home sections ---------- */
+.home-section { padding: 2.25rem 0; }
+.home-title { margin: 0 0 .3rem; text-align: center; font-size: 1.8rem; }
+.home-sub { margin: 0 auto 1.6rem; max-width: 44rem; text-align: center; color: var(--muted); font-style: italic; }
+.home-more { margin: 1.75rem 0 0; text-align: center; }
+.home-section .start-free { margin: 0 auto; max-width: 46rem; }
+.journey-steps li { position: relative; }
+@media (min-width: 721px) { .journey-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -.95rem; top: 50%; transform: translateY(-50%); z-index: 1; font: 600 1rem/1 var(--sans); color: var(--accent); } .journey-steps { gap: 1.2rem; max-width: 62rem; } }
+.home-about { text-align: center; }
+.home-about .home-title { margin-bottom: 1rem; }
+.home-about-text { margin: 1.1rem auto 0; max-width: 40rem; }
+.home-subscribe .subscribe { max-width: 46rem; margin: 0 auto; }
+
+/* ---------- Subscribe page ---------- */
+.subscribe-actions a:not(.button) { font: 500 .95rem/1.4 var(--sans); }
+.follow-list { list-style: none; margin: .6rem 0 0; padding: 0; }
+.follow-list li { border-bottom: 1px solid var(--rule); }
+.follow-list a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; padding: .95rem 0; color: inherit; text-decoration: none; }
+.follow-name { font: 600 1.05rem/1.3 var(--sans); color: var(--accent); min-width: 6rem; }
+.follow-list a:hover .follow-name { text-decoration: underline; }
+.follow-note { color: var(--muted); font-size: 1rem; }
+
+/* Phones: compact idea cards, so two lists on one page stay easy to scroll */
+@media (max-width: 560px) {
+  .compact-cards .cards { gap: .9rem; }
+  .compact-cards .card > a { flex-direction: row; }
+  .compact-cards .card-img { width: 6.5rem; flex: 0 0 6.5rem; aspect-ratio: auto; height: auto; min-height: 100%; object-position: top center; border-bottom: 0; border-right: 3px solid var(--t); }
+  .compact-cards .card-body { padding: .85rem 1rem 1rem; gap: .35rem; }
+  .compact-cards .card-title { font-size: 1.1rem; }
+  .compact-cards .card-summary { -webkit-line-clamp: 2; font-size: .92rem; }
+}
+@media (max-width: 700px) { .books-featured .shelf-cover { height: 16rem; } }

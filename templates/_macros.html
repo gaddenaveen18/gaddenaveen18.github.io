@@ -48,10 +48,10 @@
 {%- if topic and topic_colors.get(topic) %} style="--t: {{ topic_colors[topic] }}"{% endif -%}
 {%- endmacro %}
 
-{% macro card(item, kicker=None, eager=false) %}
+{% macro card(item, kicker=None, eager=false, level=0) %}
 {# One card for frameworks, books and anything added later: picture, label, title, summary. #}
 {% set topic = item.meta.get('topic') %}
-<li class="card" data-topic="{{ topic or '' }}"{{ topic_style(topic) }}>
+<li class="card" data-topic="{{ topic or '' }}" data-text="{{ (item.title ~ ' ' ~ item.excerpt ~ ' ' ~ item.meta.get('card_summary', '') ~ ' ' ~ (topic or '') ~ ' ' ~ item.tags|join(' '))|lower }}"{{ topic_style(topic) }}>
   <a href="{{ base }}{{ item.url }}">
     {% if item.meta.get('thumb') %}
       <img class="card-img" src="{{ base }}/assets/{{ item.meta.thumb }}" alt="" width="760" height="420" {% if not eager %}loading="lazy" {% endif %}decoding="async">
@@ -60,7 +60,8 @@
     {% endif %}
     <span class="card-body">
       {% if kicker or topic %}<span class="topic">{{ kicker or topic }}</span>{% endif %}
-      <span class="card-title">{{ item.title }}</span>
+      {% if item.kind == 'post' and item.date %}<time class="card-date" datetime="{{ item.date.isoformat() }}">{{ item.date|date }}</time>{% endif %}
+      <span class="card-title"{% if level %} role="heading" aria-level="{{ level }}"{% endif %}>{{ item.title }}</span>
       <span class="card-summary">{{ item.meta.get('card_summary') or item.excerpt }}</span>
     </span>
   </a>
@@ -77,7 +78,7 @@
 </div>
 {% endmacro %}
 
-{% macro subscribe_box(heading="Get updates by email") %}
+{% macro subscribe_box(heading="Get updates by email", follow=true) %}
 {% if site.get('substack_url') %}
 <aside class="subscribe">
   <div class="subscribe-text">
@@ -88,7 +89,7 @@
     <a class="button" href="{{ site.substack_url }}/subscribe" rel="noopener" data-goatcounter-click="subscribe-substack">Subscribe on Substack</a>
   </div>
   <p class="subscribe-note">You'll subscribe on Substack, not on this site. Substack handles sign-ups under <a href="https://substack.com/privacy" rel="noopener">its privacy policy</a>.</p>
-  {% if 'YOUR-' not in site.linkedin_url %}<p class="subscribe-actions"><a class="button quiet" href="{{ site.linkedin_url }}" rel="me noopener">Follow on LinkedIn</a></p>{% endif %}
+  {% if follow %}<p class="subscribe-actions"><a href="{{ base }}/subscribe/">Other ways to follow</a></p>{% endif %}
 </aside>
 {% endif %}
 {% endmacro %}
@@ -107,4 +108,44 @@
   </p>
 </aside>
 {% endif %}
+{% endmacro %}
+
+{% macro book_shelf(books, full=false) %}
+{# Covers standing on a wooden shelf. full=true is the Books page (audience and formats); the homepage uses the short form. #}
+<ul class="shelf-row{% if full %} is-full{% endif %}">
+  {% for s in books %}
+  <li class="shelf-book">
+    <a class="shelf-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true">{% if s.get('cover') %}<img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"{% if not full %} loading="lazy"{% endif %}>{% endif %}</a>
+    <div class="shelf-body">
+      <h{{ 2 if full else 3 }} class="shelf-title"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a></h{{ 2 if full else 3 }}>
+      <p class="shelf-question">{{ s.question }}</p>
+      {% if full %}
+      <p class="shelf-text">{{ s.blurb }}</p>
+      {% if s.get('audience') %}<p class="shelf-audience">{% if not s.audience.startswith('For ') %}<span>Themes:</span> {% endif %}{{ s.audience }}{{ '' if s.audience.endswith('.') else '.' }}</p>{% endif %}
+      {% if s.get('kindle_url') or s.get('spotify_url') %}
+      <p class="shelf-formats">
+        {% if s.get('kindle_url') %}<a href="{{ s.kindle_url }}" rel="noopener">Kindle<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+        {% if s.get('paperback_live') and (s.get('paperback_url') or s.get('kindle_url')) %}<a href="{{ s.get('paperback_url', s.kindle_url) }}" rel="noopener">Paperback<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+        {% if s.get('spotify_url') %}<a href="{{ s.spotify_url }}" rel="noopener">Audiobook<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+      </p>
+      {% endif %}
+      <p class="shelf-actions"><a class="button" href="{{ base }}/books-audio/{{ s.slug }}/">Explore this book<span class="visually-hidden">: {{ s.name }}</span></a></p>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro music_list(s, name=false) %}
+{# Released music for one book, from the optional "music" list in its series file:
+   "music": [{"title": "...", "kind": "Poem set to music", "url": "https://..."}]   or "audio": "audio/file.mp3" #}
+<ul class="music-list">
+  {% for m in s.music %}
+  <li><span class="music-title">{{ m.title }}</span><span class="music-kind">{{ m.get('kind', '') }}{% if name %}{{ ' · ' if m.get('kind') }}{{ s.name }}{% endif %}</span>
+    {% if m.get('audio') %}<audio controls preload="none" src="{{ base }}/assets/{{ m.audio }}" aria-label="Play {{ m.title }}"></audio>{% endif %}
+    {% if m.get('url') %}<a href="{{ m.url }}" rel="noopener">Listen<span class="visually-hidden"> to {{ m.title }}</span></a>{% endif %}
+    {% if m.get('note') %}<span class="music-kind">{{ m.note }}</span>{% endif %}</li>
+  {% endfor %}
+</ul>
 {% endmacro %}

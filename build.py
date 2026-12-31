@@ -203,7 +203,6 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     order = [n.lower() for n in cfg.get("series_order", [])]  # the owner's chosen order; unlisted series go last
     series_list.sort(key=lambda x: (order.index(x.get("name", "").lower()) if x.get("name", "").lower() in order else len(order), x.get("slug", "")))
     series_label = cfg.get("series_label", "")
-    series_posts = [p for p in posts if p.meta.get("series") == "thought-experiment"]
 
     for i, p in enumerate(posts):
         p.meta["newer"] = posts[i - 1] if i > 0 else None
@@ -256,33 +255,31 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(env.get_template(template).render(path=rel, **ctx), encoding="utf-8")
 
-    write("/", "home.html", posts=posts[: cfg.get("home_post_count", 6)], all_count=len(posts),
-          latest_series=series_posts[0] if series_posts else None, frameworks=frameworks, books=books,
-          latest_frameworks=frameworks[: cfg.get("home_framework_count", 3)], series_list=series_list)
-    write("/posts/", "archive.html", posts=posts, years=_group_by_year(posts),
-          latest_series=series_posts[0] if series_posts else None, writing_start=writing_start)
+    write("/", "home.html", posts=posts, frameworks=frameworks, books=books, series_list=series_list,
+          writing_start=writing_start)
+    # Writing and frameworks share one page; the old list pages lead to it
+    write("/ideas/", "ideas.html", posts=posts, frameworks=frameworks, topics=fw_topics,
+          writing_start=writing_start, page_size=cfg.get("cards_per_page", 12))
+    write("/posts/", "redirect.html", to="/ideas/", anchor="#writing", to_title="Ideas")
+    write("/frameworks/", "redirect.html", to="/ideas/", anchor="#frameworks", to_title="Ideas")
+    write("/subscribe/", "subscribe.html")
     for p in posts:
         write(p.url, "post.html", item=p)
-    if frameworks:
-        write("/frameworks/", "frameworks.html", frameworks=frameworks, topics=fw_topics,
-              page_size=cfg.get("cards_per_page", 12))
-    elif cfg.get("frameworks_coming_soon"):
-        write("/frameworks/", "coming_soon.html", heading="Frameworks", note=cfg["frameworks_coming_soon"])
     for f in frameworks:
         write(f.url, "framework.html", item=f)
     if series_list:
-        write("/books-audio/", "series_index.html", series_list=series_list)
+        write("/books/", "series_index.html", series_list=series_list)
         for s in series_list:
             write(f"/books-audio/{s['slug']}/", "series.html", s=s, series_list=series_list)
-        # the old Books and Audiobooks addresses now lead to the combined page
-        write("/books/", "redirect.html", to="/books-audio/", to_title="Books & Audio")
-        write("/audiobooks/", "redirect.html", to="/books-audio/", to_title="Books & Audio")
+        # the old list addresses lead to /books/; each series keeps its own /books-audio/ address
+        write("/books-audio/", "redirect.html", to="/books/", to_title="Books")
+        write("/audiobooks/", "redirect.html", to="/books/", to_title="Books")
     elif books:
         write("/books/", "books.html", books=books)
     elif cfg.get("books_coming_soon"):
         write("/books/", "coming_soon.html", heading="Books", note=cfg["books_coming_soon"])
     if series_list:
-        pass  # handled above: /audiobooks/ redirects to /books-audio/
+        pass  # handled above: /audiobooks/ redirects to /books/
     elif audiobook_catalog.get("series"):
         write("/audiobooks/", "audiobooks.html", audiobook_catalog=audiobook_catalog)
     elif cfg.get("audiobooks_coming_soon"):
@@ -299,7 +296,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     write("404.html", "404.html")
     write("feed.xml", "feed.xml", posts=posts[:30],
           updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    write("sitemap.xml", "sitemap.xml", urls=["/", "/posts/"] + (["/books-audio/"] + [f"/books-audio/{s['slug']}/" for s in series_list] if series_list else []) + (["/frameworks/"] if frameworks or cfg.get("frameworks_coming_soon") else []) + (["/books/"] if not series_list and (books or cfg.get("books_coming_soon")) else []) + (["/audiobooks/"] if not series_list and (audiobook_catalog.get("series") or cfg.get("audiobooks_coming_soon")) else []) + [i.url for i in posts + frameworks + books + pages],
+    write("sitemap.xml", "sitemap.xml", urls=["/", "/ideas/", "/subscribe/"] + (["/books/"] + [f"/books-audio/{s['slug']}/" for s in series_list] if series_list else []) + (["/books/"] if not series_list and (books or cfg.get("books_coming_soon")) else []) + (["/audiobooks/"] if not series_list and (audiobook_catalog.get("series") or cfg.get("audiobooks_coming_soon")) else []) + [i.url for i in posts + frameworks + books + pages],
           lastmod={i.url: i.date.isoformat() for i in posts + frameworks + books if i.date})
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
@@ -394,13 +391,6 @@ def remove_unpublished_files(assets: Path, published) -> None:
                 rel = meta.get(k)
                 if rel and rel not in keep:
                     (assets / rel).unlink(missing_ok=True)
-
-
-def _group_by_year(posts):
-    years: dict[int, list] = {}
-    for p in posts:
-        years.setdefault(p.date.year, []).append(p)
-    return sorted(years.items(), reverse=True)
 
 
 def serve(port: int = 8000) -> None:
