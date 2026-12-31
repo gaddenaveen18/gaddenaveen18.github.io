@@ -957,3 +957,14 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
   .compact-cards .card-summary { -webkit-line-clamp: 2; font-size: .92rem; }
 }
 @media (max-width: 700px) { .books-featured .shelf-cover { height: 16rem; } }
+
+/* Readable contrast (WCAG AA) */
+.colophon-note { opacity: 1; }
+.card .topic { color: color-mix(in srgb, var(--t) 88%, #000); }
+@media (prefers-color-scheme: dark) and (min-width: 701px) {
+  .card .topic { color: color-mix(in srgb, var(--t) 55%, #fff); }
+  aside.series-more { background: #2b1f15; }
+  .series-more-label, aside.series-more a { color: #f0a870; }
+  .button.rd-o { color: #6fcf97; border-color: #3f9a66; }
+  .button.ls-o { color: #8fbbe0; border-color: #4f83b3; }
+}
