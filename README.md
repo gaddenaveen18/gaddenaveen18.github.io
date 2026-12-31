@@ -132,7 +132,7 @@ To hide a post without deleting it, add `draft: true` inside the `---` block.
 
 ## How the site is organized
 
-The menu is **Ideas | Books | About | Subscribe**; the logo goes home.
+The menu is **About | Ideas | Books | Subscribe**; the logo goes home.
 
 - **Ideas** (`/ideas/`) lists everything in `posts/` and `frameworks/`. Each item keeps its own address.
 - **Books** (`/books/`) is built from the files in `series/`. Each book page stays at `/books-audio/series-N/`.

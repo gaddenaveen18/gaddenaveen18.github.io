@@ -258,7 +258,7 @@ def test_menu_and_ideas_page(site):
     copy, build, _ = site
     build.build(copy / "_site")
     nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', (copy / "_site" / "index.html").read_text(), re.S).group(1)
-    assert re.findall(r">([A-Z][a-z]+)</a>", nav) == ["Ideas", "Books", "About", "Subscribe"]
+    assert re.findall(r">([A-Z][a-z]+)</a>", nav) == ["About", "Ideas", "Books", "Subscribe"]
     ideas = (copy / "_site" / "ideas" / "index.html").read_text()
     for folder in ("posts", "frameworks"):  # every live item has its own page and a card here
         for page in (copy / "_site" / folder).glob("*/index.html"):

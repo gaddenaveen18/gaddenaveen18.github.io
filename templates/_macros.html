@@ -150,3 +150,14 @@
   {% endfor %}
 </ul>
 {% endmacro %}
+
+{% macro who_box(heading="h2") %}
+{% if site.get('books_who') %}
+<aside class="who-box" aria-labelledby="who-am-i">
+  <{{ heading }} class="who-label" id="who-am-i">Who am I?</{{ heading }}>
+  <p class="who-lead">{{ site.books_who }}</p>
+  {% if site.get('books_who_line') %}<p class="who-text">{{ site.books_who_line }}</p>{% endif %}
+  <p class="who-more"><a href="{{ base }}/about/">Read my story <span aria-hidden="true">→</span></a></p>
+</aside>
+{% endif %}
+{% endmacro %}

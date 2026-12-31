@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import question_loop, book_shelf, card, subscribe_box %}
+{% from "_macros.html" import question_loop, book_shelf, card, subscribe_box, who_box %}
 {% block header_class %} masthead-map{% endblock %}
 {% block header_extra %}{% if site.get('highlights') %}
 <div class="highlights-band">
@@ -34,6 +34,7 @@
       {% set accent = site.get('tagline_accent', '') %}
       <p class="intro-lede">{% if site.get('photo') and accent and accent in site.tagline %}{{ site.tagline.split(accent)[0] }}<em class="lede-accent">{{ accent }}</em>{{ site.tagline.split(accent, 1)[1] }}{% else %}{{ site.tagline }}{% endif %}</p>
       {% if site.get('home_question') %}<p class="intro-sub"><a href="{{ base }}{{ site.home_question.url }}">{{ site.home_question.text }} <span aria-hidden="true">→</span></a></p>{% elif site.get('subtagline') %}<p class="intro-sub">{{ site.subtagline }}</p>{% endif %}
+      {{ who_box() }}
       {# Homepage kept short: the intro verse and the poem are shown on the About page #}
       {% if site.get('photo') and site.get('intro_line') %}
       <p class="intro-body">{{ site.intro_line }}</p>
@@ -118,6 +119,20 @@
 </section>
 {% endif %}
 
+{% if site.get('journey_steps') %}
+<section class="home-section home-go" aria-labelledby="home-journey-title">
+  <div class="wrap">
+    <h2 class="home-title" id="home-journey-title">The Journey of an Idea</h2>
+    <p class="home-go-line">{{ site.offerings_line }}</p>
+    <ol class="go-grid journey-steps">
+      {% for o in site.journey_steps %}
+      <li><a href="{{ base }}{{ o.url }}"><span class="go-role">{{ o.role }}</span><span class="go-title">{{ o.title }}</span><span class="go-text">{{ o.text }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
 {% set live = series_list|rejectattr('no_page')|list %}
 {% if live %}
 <section class="home-section home-books" aria-labelledby="home-books-title">
@@ -147,20 +162,6 @@
 </section>
 {% endif %}
 
-{% if site.get('journey_steps') %}
-<section class="home-section home-go" aria-labelledby="home-journey-title">
-  <div class="wrap">
-    <h2 class="home-title" id="home-journey-title">The Journey of an Idea</h2>
-    <p class="home-go-line">{{ site.offerings_line }}</p>
-    <ol class="go-grid journey-steps">
-      {% for o in site.journey_steps %}
-      <li><a href="{{ base }}{{ o.url }}"><span class="go-role">{{ o.role }}</span><span class="go-title">{{ o.title }}</span><span class="go-text">{{ o.text }}</span></a></li>
-      {% endfor %}
-    </ol>
-  </div>
-</section>
-{% endif %}
-
 {% if posts or frameworks %}
 <section class="home-section compact-cards" aria-labelledby="home-ideas-title">
   <div class="wrap">
@@ -176,14 +177,11 @@
 </section>
 {% endif %}
 
-<section class="home-section home-about" aria-labelledby="home-about-title">
-  <div class="wrap">
-    <h2 class="home-title" id="home-about-title">About the author</h2>
-    {% if site.get('about_poem') %}<p class="home-poem-lines">{% for l in site.about_poem %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
-    {% if site.get('books_who_line') %}<p class="home-about-text">{{ site.books_who_line }}</p>{% endif %}
-    <p class="home-more"><a class="button quiet" href="{{ base }}/about/">Read my story</a></p>
-  </div>
+{% if site.get('about_poem') %}
+<section class="home-section home-about" aria-label="The idea behind this site">
+  <div class="wrap"><p class="home-poem-lines">{% for l in site.about_poem %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
 </section>
+{% endif %}
 
 <section class="home-section home-subscribe">
   <div class="wrap">{{ subscribe_box(tag="h2") }}</div>

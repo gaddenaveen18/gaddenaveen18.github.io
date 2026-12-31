@@ -1,15 +1,18 @@
 {% extends "base.html" %}
-{% from "_macros.html" import reader_invite, book_shelf, music_list %}
+{% from "_macros.html" import reader_invite, book_shelf, music_list, who_box %}
 {% set title = "Books" %}
 {% set description = (site.book_series_name ~ ", a growing book series by " ~ site.author) if site.get('book_series_name') else ("Book series by " ~ site.author) %}{% set description = description ~ ": short thought experiments to read and to listen to." %}
 {% set live = series_list|rejectattr('no_page')|list %}
 {% block content %}
 <section class="page-head">
-  <div class="wrap">
+  <div class="wrap books-head">
+    <div>
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books</h1>
     <p class="page-sub books-sub">Short thought experiments to read and to listen to. Each book is also an audiobook.</p>
     <p class="books-lead">Different questions. Explore the conversation that interests you.</p>
+    </div>
+    {{ who_box() }}
     {% if offer %}<aside class="series-more" aria-label="{{ offer.label }}"><span class="series-more-label">{{ offer.label }}</span><p>{{ offer.text }}</p></aside>{% endif %}
   </div>
 </section>
@@ -68,10 +71,7 @@
 <section class="books-why" aria-labelledby="why-books-title">
   <div class="wrap">
     <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
-    <div class="books-why-grid">
-      {% if site.get('books_who') %}<aside class="author-note"><span class="author-note-label">Who am I?</span><p class="author-note-lead">{{ site.books_who }}</p>{% if site.get('books_who_line') %}<p class="author-note-body">{{ site.books_who_line }}</p>{% endif %}</aside>{% endif %}
-      {% if site.get('books_interests') %}<aside class="author-note"><span class="author-note-label">What shapes these books</span><p class="author-note-body">{{ site.books_interests }}</p></aside>{% endif %}
-    </div>
+    {% if site.get('books_interests') %}<p class="books-why-text">{{ site.books_interests }}</p>{% endif %}
     {{ reader_invite() }}
   </div>
 </section>
