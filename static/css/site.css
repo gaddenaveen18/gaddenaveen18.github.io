@@ -868,3 +868,4 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .mp-featured-status { display: inline-block; margin: .4rem 0 0; padding: .3rem .75rem; border: 1px solid var(--accent); border-radius: 999px; font: 600 .85rem/1.2 var(--sans); color: var(--accent); }
 .mp-featured audio { width: 100%; margin-top: .6rem; }
 .prose .mp-featured-title { margin-top: 0; }
+.mp-featured-note { margin: .5rem 0 0; font: 400 .85rem/1.4 var(--sans); color: var(--muted); }

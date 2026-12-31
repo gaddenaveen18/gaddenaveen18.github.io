@@ -144,7 +144,10 @@
       "title": "Thank You, 2026. Welcome, 2027.",
       "subtitle": "A Musical New Year Reflection",
       "text": ["As 2026 comes to a close, I’m bringing together reflections from a year of learning, writing, family, and 25 years of travel.", "This new musical piece combines poetry, rhythm, and reflection to welcome 2027 with gratitude, clarity, and possibility."],
-      "status": "Coming soon"
+      "status": "Coming soon",
+      "audio": "audio/thank-you-2026-welcome-2027.mp3",
+      "audio_label": "Play Thank You, 2026. Welcome, 2027. (2 minutes 17 seconds)",
+      "audio_note": "Narrated in the author’s digitally recreated voice."
     },
     "poems": [
       { "source": "The idea behind this site", "use": "about_poem" },

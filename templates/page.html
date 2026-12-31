@@ -37,7 +37,7 @@
         <h2 class="mp-featured-title" id="mp-featured-title">{{ ft.title }}</h2>
         <p class="mp-featured-sub">{{ ft.subtitle }}</p>
         {% for t in ft.text %}<p class="mp-featured-text">{{ t }}</p>{% endfor %}
-        {% if ft.get('audio') %}<audio controls preload="none" src="{{ base }}/assets/{{ ft.audio }}"></audio>{% else %}<p class="mp-featured-status">{{ ft.status }}</p>{% endif %}
+        {% if ft.get('audio') %}<audio controls preload="metadata" src="{{ base }}/assets/{{ ft.audio }}" aria-label="{{ ft.get('audio_label', ft.title) }}"><a href="{{ base }}/assets/{{ ft.audio }}">Listen to {{ ft.title }}</a></audio>{% if ft.get('audio_note') %}<p class="mp-featured-note">{{ ft.audio_note }}</p>{% endif %}{% else %}<p class="mp-featured-status">{{ ft.status }}</p>{% endif %}
       </section>
       {% endif %}
       <h2 class="mp-heading">Poetry</h2>
