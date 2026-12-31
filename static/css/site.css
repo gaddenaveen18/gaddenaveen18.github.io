@@ -850,3 +850,12 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 /* Sample question under the homepage headline */
 .intro-sub a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .intro-sub a:hover { text-decoration-thickness: 2px; }
+
+/* Music & Poetry page */
+.mp-heading { margin: 2.2rem 0 1rem; font: 600 1.35rem/1.3 var(--serif); color: var(--ink); }
+.mp-poem { margin: 0 0 1.8rem; }
+.mp-poem .mp-lines { margin: 0; }
+.mp-poem .mp-lines .vl { display: block; }
+.mp-source { margin: .5rem 0 0 1.1rem; font: 500 .85rem/1.3 var(--sans); letter-spacing: .03em; color: var(--muted); }
+.mp-follow { margin: 1rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.mp-follow-note { font-family: var(--sans); font-size: .95rem; color: var(--muted); }

@@ -137,6 +137,16 @@
     "alt": "Illustration titled A Journey of Experiences and Perspectives. Naveen Gadde smiles beside engineering drawings, a globe and compass, handwritten pages and a pen, and a meditating figure. A winding path runs through three places: India, where my journey began, with village homes, rice fields, palm trees and a hilltop temple; Scotland, where I learned, with a harbour town and a lighthouse; and the United States, where I built my career and home, with a city skyline, a river bridge and a capitol building. An open book with a sound wave and a question mark, and an open hand offering a seed to a young plant, close the scene. The text reads: Different experiences. Different questions. New perspectives. Explore an idea. Share a thought. Discover another perspective. And what do you see?"
   },
   "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it.",
+  "music_poetry": {
+    "intro": "Poetry has always been part of how I think. Every book I write ends with a poem, because some ideas only land when they’re felt.",
+    "poems": [
+      { "source": "The idea behind this site", "use": "about_poem" },
+      { "source": "Where I see from", "use": "intro_verse" },
+      { "source": "From The Purpose That Finds Its Way", "lines": ["We are part of the journey.", "We are not the journey."] }
+    ],
+    "music_heading": "Music",
+    "music_text": "My own songs are on the way. The first one tells the story behind this site."
+  },
   "intro_verse": [
     "Three languages taught me ways of saying.",
     "Four fields of study taught me ways of thinking.",

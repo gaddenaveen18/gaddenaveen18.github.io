@@ -28,6 +28,19 @@
       {% endif %}
       {% if site.get('about_poem') %}<p class="about-poem">{% for line in site.about_poem %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
       <hr>
+    {% elif path.startswith('/music-poetry') and site.get('music_poetry') %}
+      {% set mp = site.music_poetry %}
+      <p class="about-lede">{{ mp.intro }}</p>
+      <h2 class="mp-heading">Poetry</h2>
+      {% for poem in mp.poems %}{% set lines = site.get(poem.use) if poem.get('use') else poem.lines %}
+      <figure class="mp-poem">
+        <p class="about-verse mp-lines">{% for line in lines %}<span class="vl">{{ line }}</span>{% endfor %}</p>
+        {% if poem.get('source') %}<figcaption class="mp-source">{{ poem.source }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+      <h2 class="mp-heading">{{ mp.music_heading }}</h2>
+      <p class="about-lede">{{ mp.music_text }}</p>
+      {% if site.get('substack_url') %}<p class="mp-follow"><a class="button quiet" href="{{ site.substack_url }}/subscribe" rel="noopener">Subscribe on Substack</a> <span class="mp-follow-note">to hear when it arrives.</span></p>{% endif %}
     {% elif is_about and site.get('short_bio') %}<p class="about-lede">{{ site.short_bio }}</p>{% endif %}
     {{ item.body_html|safe }}
   </div>
