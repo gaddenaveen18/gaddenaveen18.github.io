@@ -867,3 +867,4 @@ aside.series-more a { color: #9a4309; font-weight: 600; }
 .mp-featured-text { margin: 0 0 .7rem; font: 400 1.02rem/1.6 var(--serif); color: var(--ink); }
 .mp-featured-status { display: inline-block; margin: .4rem 0 0; padding: .3rem .75rem; border: 1px solid var(--accent); border-radius: 999px; font: 600 .85rem/1.2 var(--sans); color: var(--accent); }
 .mp-featured audio { width: 100%; margin-top: .6rem; }
+.prose .mp-featured-title { margin-top: 0; }
