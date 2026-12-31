@@ -57,7 +57,7 @@ def test_builds_with_no_posts(site):
     for f in (copy / "frameworks").glob("*.md"):
         f.write_text(re.sub(r"(date|publish_at): .*\n", "", f.read_text()))
     counts = build.build(copy / "_site")
-    assert counts == {"posts": 0, "frameworks": _live_frameworks(copy), "books": 0, "pages": 1, "scheduled": []}
+    assert counts == {"posts": 0, "frameworks": _live_frameworks(copy), "books": 0, "pages": 2, "scheduled": []}
     home = (copy / "_site" / "index.html").read_text()
     assert 'class="go-grid"' in home and "/frameworks/" in home  # short homepage: one button per section
     assert "Latest frameworks" not in home
