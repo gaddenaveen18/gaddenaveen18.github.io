@@ -123,6 +123,16 @@
       "audio_label": "Play A Road Lit by Gratitude (2 minutes 17 seconds)",
       "audio_note": "Narrated in the author’s digitally recreated voice."
     },
+    "videos": {
+      "heading": "New Year 2027",
+      "text": "A short New Year greeting, in the three languages I read, write and speak.",
+      "note": "Narrated in the author’s digitally recreated voice.",
+      "items": [
+        { "label": "English", "lang": "en", "src": "video/new-year-2027-english.mp4", "poster": "video/new-year-2027-english-poster.jpg", "length": "1 minute 16 seconds" },
+        { "label": "Telugu", "native": "తెలుగు", "lang": "te", "src": "video/new-year-2027-telugu.mp4", "poster": "video/new-year-2027-telugu-poster.jpg", "length": "1 minute 33 seconds" },
+        { "label": "Hindi", "native": "हिन्दी", "lang": "hi", "src": "video/new-year-2027-hindi.mp4", "poster": "video/new-year-2027-hindi-poster.jpg", "length": "1 minute 24 seconds" }
+      ]
+    },
     "poems": [
       { "source": "The idea behind this site", "use": "about_poem" },
       { "source": "Where I see from", "use": "intro_verse" },

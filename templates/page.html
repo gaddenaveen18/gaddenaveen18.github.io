@@ -43,6 +43,22 @@
         {% if ft.get('audio') %}<audio controls preload="metadata" src="{{ base }}/assets/{{ ft.audio }}" aria-label="{{ ft.get('audio_label', ft.title) }}"><a href="{{ base }}/assets/{{ ft.audio }}">Listen to {{ ft.title }}</a></audio>{% if ft.get('audio_note') %}<p class="mp-featured-note">{{ ft.audio_note }}</p>{% endif %}{% else %}<p class="mp-featured-status">{{ ft.status }}</p>{% endif %}
       </section>
       {% endif %}
+      {% if mp.get('videos') %}{% set nv = mp.videos %}
+      <section class="mp-videos" aria-labelledby="mp-videos-title">
+        <h2 class="mp-heading" id="mp-videos-title">{{ nv.heading }}</h2>
+        {% if nv.get('text') %}<p class="mp-videos-text">{{ nv.text }}</p>{% endif %}
+        {% for v in nv['items'] %}
+        <figure class="mp-video">
+          <figcaption class="mp-video-label">{{ v.label }}{% if v.get('native') %} <span lang="{{ v.lang }}">· {{ v.native }}</span>{% endif %}</figcaption>
+          <video controls playsinline preload="none" width="1280" height="720" poster="{{ base }}/assets/{{ v.poster }}" aria-label="{{ nv.heading }} greeting in {{ v.label }} ({{ v.length }})">
+            <source src="{{ base }}/assets/{{ v.src }}" type="video/mp4">
+            <a href="{{ base }}/assets/{{ v.src }}">Watch the {{ v.label }} greeting</a>
+          </video>
+          {% if nv.get('note') %}<p class="mp-featured-note">{{ nv.note }}</p>{% endif %}
+        </figure>
+        {% endfor %}
+      </section>
+      {% endif %}
       <h2 class="mp-heading">Poetry</h2>
       {% for poem in mp.poems %}{% set lines = site.get(poem.use) if poem.get('use') else poem.lines %}
       <figure class="mp-poem">
