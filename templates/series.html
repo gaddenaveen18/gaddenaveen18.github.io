@@ -85,6 +85,14 @@
     {% for c in s.get('closing_lines', []) %}<p>{{ c }}</p>{% endfor %}
 
     {% endif %}
+    {% if s.get('framework') %}
+    <section class="book-framework" aria-labelledby="fw-{{ s.slug }}">
+      <h2 id="fw-{{ s.slug }}">Use it: the framework from this book</h2>
+      <a class="book-framework-pic" href="{{ base }}{{ s.framework.url }}" tabindex="-1" aria-hidden="true"><img src="{{ base }}/assets/{{ s.framework.meta.image }}" alt="" loading="lazy"></a>
+      <p><strong>{{ s.framework.title }}.</strong> {{ s.framework.meta.card_summary }}</p>
+      <p class="series-actions"><a class="button" href="{{ base }}{{ s.framework.url }}">Open the framework</a></p>
+    </section>
+    {% endif %}
     {% if s.get('parts') %}
     <div class="get-full">
       <h2>Get the full book</h2>

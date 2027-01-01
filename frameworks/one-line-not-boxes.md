@@ -29,12 +29,12 @@ This framework asks you to draw the line instead, and to pause at five points al
 *What stays familiar while its expression changes?*
 
 ### 3. Gift
-**When you help, then start keeping count.** Giving and getting belong in one loop.
+**When you become good at something without planning to.** Many gifts begin as practical responses.
 
-*Must the one who crosses become a rower, or is the crossing enough?*
+*If I row across a river, must I become a rower, or is the crossing enough?*
 
 ### 4. Direction
-**When you feel you should know by now.** It doesn’t need a final name to be real.
+**When you feel you should know your purpose by now.** Purpose doesn’t need a final name to be real.
 
 *Does a purpose need to be known to be real?*
 

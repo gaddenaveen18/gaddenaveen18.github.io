@@ -19,7 +19,7 @@ This framework turns that journey into a map. You don’t have to walk it in ord
 ## The seven stops
 
 ### 1. Attention
-**When something goes wrong.** Mistakes do not create discovery. Attention does.
+**When a mistake surprises you.** Mistakes do not create discovery. Attention does.
 
 *What belief do I hold mainly because it is familiar?*
 
@@ -34,7 +34,7 @@ This framework turns that journey into a map. You don’t have to walk it in ord
 *What do the people we serve need that they have not said?*
 
 ### 4. Ownership
-**When everyone sees it, no one owns it.** You don’t need to own the company to own the outcome.
+**When everyone sees a problem and no one owns it.** You don’t need to own the company to own the outcome.
 
 *What problem around me could I decide is mine?*
 

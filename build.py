@@ -234,6 +234,13 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         b.meta["key_ideas"] = [k.strip() for k in b.meta.get("key_ideas", "").split("|") if k.strip()]
 
     topic_colors = cfg.get("topics", {})
+    by_slug = {s["slug"]: s for s in series_list}
+    for f in frameworks:  # a framework drawn from a book links to it, and the book links back
+        if f.meta.get("book"):
+            if f.meta["book"] not in by_slug:
+                raise ContentError(f"{f.slug}: there is no book called {f.meta['book']} in series/")
+            f.meta["from_book"] = by_slug[f.meta["book"]]
+            by_slug[f.meta["book"]]["framework"] = f
     for i, f in enumerate(frameworks):
         f.meta["next"] = frameworks[(i + 1) % len(frameworks)] if len(frameworks) > 1 else None
         shape_framework(f)
@@ -353,9 +360,9 @@ def shape_framework(f):
     body = re.sub(r"<h2>The key principle</h2>\s*(.+?)(?=<h2>|$)",
                   r'<aside class="key-box"><p class="key-label">The key principle</p>\1</aside>', body, flags=re.S)
     def team(m):
-        inner = m.group(1).replace("<ul>", "<ol>").replace("</ul>", "</ol>")
-        return f'<section class="try-box"><h2>Try it with your team</h2>{inner}</section>'
-    body = re.sub(r"<h2>Try it with your team</h2>(.+?)(?=<h2>|$)", team, body, flags=re.S)
+        inner = m.group(2).replace("<ul>", "<ol>").replace("</ul>", "</ol>")
+        return f'<section class="try-box"><h2>{m.group(1)}</h2>{inner}</section>'
+    body = re.sub(r"<h2>(Try it (?:with your team|yourself))</h2>(.+?)(?=<h2>|$)", team, body, flags=re.S)
     f.body_html = body
 
 

@@ -21,7 +21,7 @@ These are lenses, not steps. They are not a method and not advice. Pick up the o
 ### 1. Pause
 **When a few words become a whole story.** Breath is one of the few things you can reach in that moment.
 
-*Which sentence grew into a story before I checked whether it was true?*
+*Which sentence is growing into a story before I have checked whether it is true?*
 
 ### 2. Awareness
 **When the answer is ready before the question ends.** A quiet answer is your own answer, not a predefined one.
@@ -36,19 +36,19 @@ These are lenses, not steps. They are not a method and not advice. Pick up the o
 ### 4. Rest
 **When the day won’t let go of you.** “Done” may be less a stop than a handover.
 
-*What am I carrying out of today that this phase doesn’t need?*
+*What am I carrying out of today that this part of the day doesn’t need?*
 
 ### 5. Choice
 **When a trade feels like a sacrifice.** Seeing the goal and the price together is what makes a choice honest.
 
 *What is the cost of this choice, in one word?*
 
-## How to use it
+## One way to look
 
-1. **Notice the moment.** A message, a question, the end of a day, a decision.
-2. **Choose one lens.** The one whose “when” line fits. One is enough.
-3. **Ask its question, then wait.** Let your own answer arrive before you reply.
-4. **Say or do the next thing.** If nothing needs to be said, that can be an answer too.
+- You might simply notice the moment: a message, a question, the end of a day, a decision.
+- One lens is enough. Take the one whose “when” line sounds like now.
+- Let its question sit for a breath or two, and see whether your own answer arrives.
+- If nothing needs to be said, that can be an answer too.
 
 ## The key principle
 

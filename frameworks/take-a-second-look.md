@@ -7,10 +7,10 @@ book: the-art-of-finding-another-way
 summary: When it feels as if there is only one way, look again. Five second looks drawn from art, poetry and everyday things, each with a question to ask.
 card_summary: When there seems to be only one way, five places to look again.
 image: posts/take-a-second-look.jpg
-image_alt: Infographic of Take a Second Look: What is already here, What I haven’t seen, What the shape hides, What a drawing shows, What stays open. Each has a moment to use it, one idea and one question. A resemblance is a reason to look closer, not proof of where something came from.
+image_alt: Infographic of Take a Second Look: What is already here, What I haven’t seen, What the shape hides, What a drawing shows, What stays open. Each has a moment to use it, one idea and one question. Another way often begins with a second look.
 ---
 
-**Another way often begins with a second look.**
+**Look again at what is already in front of you.**
 
 When it feels as if there is only one way, is that true of the world, or only of the place where you are standing?
 
@@ -19,17 +19,17 @@ You don’t always need a new idea. Sometimes you need to look again at what is 
 ## Five second looks
 
 ### 1. What is already here
-**When you find what you weren’t looking for.** It can still matter.
+**When you find what you weren’t looking for.** What you find can still matter.
 
 *What did I find, and what will I carry forward, if anything?*
 
 ### 2. What I haven’t seen
-**When the plan no longer fits the moment.** Move in quick short steps while keeping the long view.
+**When you think it doesn’t exist.** Not remembering something is not proof that it never existed.
 
-*What short step could keep this moving?*
+*What might already be there that I haven’t seen?*
 
 ### 3. What the shape hides
-**When two things look the same.** A familiar shape doesn’t tell you the need behind it.
+**When you reach for a familiar method.** A familiar shape doesn’t tell you the need behind it.
 
 *What was this designed to serve, and what am I using it for?*
 
@@ -39,7 +39,7 @@ You don’t always need a new idea. Sometimes you need to look again at what is 
 *How would I show this difficulty without my usual words?*
 
 ### 5. What stays open
-**When it feels finished.** A solution can become a beginning.
+**When the work feels finished.** A solution can become a beginning.
 
 *What could I leave open, and what might someone else discover there?*
 
@@ -52,7 +52,7 @@ You don’t always need a new idea. Sometimes you need to look again at what is 
 
 ## The key principle
 
-**A resemblance is a reason to look closer, not proof of where something came from.**
+**Another way often begins with a second look.**
 
 ## Try it yourself
 
