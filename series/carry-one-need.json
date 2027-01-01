@@ -1,0 +1,95 @@
+{
+  "slug": "carry-one-need",
+  "label": "Carry One Need",
+  "name": "Carry One Need",
+  "subtitle": "Seven Angles on What Deserves to Exist",
+  "kicker": "Thought Experiments with Naveen Gadde",
+  "question": "When answers are everywhere, who notices the need?",
+  "blurb": "Seven angles on what deserves to exist. Choose one real need and carry it through execution, purpose, tools, memory, trust, soil and a step to the side.",
+  "audience": "For builders, makers and anyone who sees something that could work better.",
+  "cover": "/assets/series/carry-one-need-cover.jpg",
+  "cover_width": 800,
+  "cover_height": 1280,
+  "cover_alt": "Book cover: Carry One Need, Seven Angles on What Deserves to Exist, by Naveen Gadde",
+  "kindle_url": "https://www.amazon.com/dp/B0HYMHWLQJ",
+  "spotify_url": "https://open.spotify.com/show/0OADl41WKsqvBcHxW1GluV",
+  "subscribe_url": "https://gaddenaveen.substack.com/subscribe",
+  "summary_pdf": "series/Carry_One_Need_Summary.pdf",
+  "free_tag": "Short summary",
+  "summary_heading": "The short summary",
+  "ebook_note": "The Kindle edition is on Amazon and the audiobook is on Spotify.",
+  "audio_note": "Written by Naveen Gadde, with AI assistance. The audiobook is narrated in the author’s digitally recreated voice.",
+  "intro": [
+    "Most of what I have seen built began long before anyone opened a tool. It began when someone noticed something that did not work the way it should, and cared enough to stay with it.",
+    "Artificial intelligence is making the building faster still. This book asks what that leaves for us: if intelligence becomes abundant, what becomes scarce, and what happens to entrepreneurship?",
+    "Before you read on, think of one real need at work, at home or in your community: something you believe could work better. Do not solve it yet. Carry it through the seven parts below."
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "title": "When Execution Becomes Abundant",
+      "text": [
+        "Research, code, tests, documentation: more and more of the building can now be assisted by intelligence. But when someone asks for an application, the application was never the beginning. The need was. When execution gets easy, the advantage moves to noticing what truly needs to exist."
+      ],
+      "carry": "If execution becomes abundant, what becomes more valuable in the need you are carrying?"
+    },
+    {
+      "n": 2,
+      "title": "When Purpose Meets Need",
+      "text": [
+        "When someone’s purpose meets another person’s need, something useful becomes possible. Intelligence can begin moving knowledge closer to a person at the moment it is needed. Used that way, the person does not disappear. The person becomes more capable."
+      ],
+      "carry": "Where does your purpose meet the need you are carrying, and what part of it should stay human?"
+    },
+    {
+      "n": 3,
+      "title": "The Boss of Tools",
+      "text": [
+        "Each tool solves something. Together they can quietly become the work. Picture ten remarkably capable AI tools, and you have a new job: managing ten tools. Intelligence became abundant. Your attention did not. Tools should work for us. We should work for each other."
+      ],
+      "carry": "In the need you are carrying, which tool would serve you, and which would quietly make you serve it?"
+    },
+    {
+      "n": 4,
+      "title": "The Product Has a Memory",
+      "text": [
+        "A small restaurant changes a popular dish so it is faster and cheaper to make, and regular customers stop ordering it. The sales numbers show what happened. They cannot say why. Products work the same way: understanding today’s outcome means remembering yesterday’s decisions, all the way back to the original need."
+      ],
+      "carry": "What would your idea need to remember, so that a year from now someone can still explain why it is the way it is?"
+    },
+    {
+      "n": 5,
+      "title": "Protect the Trust, Shrink the Promise",
+      "text": [
+        "You thought you had ninety days. Now you have thirty. Security, essential quality and the core need should never become the price of speed. Make something else smaller instead: the feature, the audience, the first place you serve. Keep a smaller promise rather than break a bigger one."
+      ],
+      "carry": "What promise could you make smaller, so that you never have to break the trust behind it?"
+    },
+    {
+      "n": 6,
+      "title": "The Seed and the Soil",
+      "text": [
+        "Two people with the same AI and the same tools will not create the same thing. A good seed in the wrong soil may never become what it could have become, and good soil cannot guarantee a good seed. It takes both. And when people create, the creator should not become invisible."
+      ],
+      "carry": "What soil does your need require, and who could help prepare it?"
+    },
+    {
+      "n": 7,
+      "title": "Stay Human, Step Sideways",
+      "text": [
+        "Before you build, look at your need from one step to the side. Be yourself. Listen well. Respect the rules. Step sideways on purpose. Then ask the question few plans ever ask: what happens if I build nothing?"
+      ],
+      "carry": "Standing one step to the side, what do you see in your need that you could not see head-on?"
+    }
+  ],
+  "thread_title": "Back to the need",
+  "thread": [
+    "At the end of the book, you write your need again and compare it with the words you started with. You may find a clearer purpose, or a different need. You may even decide it should not be built at all, and that can be one of the most thoughtful entrepreneurial decisions there is."
+  ],
+  "thread_close": "Answers are abundant. Noticing is ours.",
+  "closing_lines": [
+    "The answers will keep coming. The need is still ours to carry.",
+    "The views here are the author’s own opinions, offered for reflection, not professional advice."
+  ],
+  "full_edition": "the full thinking behind each of the seven angles, room to write in every part, a return to the need you started with, a Quiet Question, a closing poem and Key Ideas in One Minute"
+}

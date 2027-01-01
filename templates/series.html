@@ -7,6 +7,7 @@
   <div class="wrap">
     <p class="series-kicker"><a href="{{ base }}/books/">Books</a> · {{ s.kicker }}</p>
     <h1>{{ s.name }}</h1>
+    {% if s.get('subtitle') %}<p class="series-subtitle">{{ s.subtitle }}</p>{% endif %}
     <p class="series-question">{{ s.question }}</p>
     <p class="page-sub books-sub">{{ s.blurb }}</p>
     {# A: start free, B: continue with the complete edition; C (explore more) is at the end of the page #}

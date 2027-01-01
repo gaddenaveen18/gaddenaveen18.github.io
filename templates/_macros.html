@@ -110,18 +110,40 @@
 {% endif %}
 {% endmacro %}
 
-{% macro book_shelf(books, full=false) %}
-{# Covers standing on a wooden shelf. full=true is the Books page (audience and formats); the homepage uses the short form. #}
-<ul class="shelf-row{% if full %} is-full{% endif %}">
+{% macro book_shelf(books) %}
+{# Every cover on one wooden shelf. Under each: title and one line. #}
+<ul class="shelf-row">
   {% for s in books %}
   <li class="shelf-book">
-    <a class="shelf-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true">{% if s.get('cover') %}<img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"{% if not full %} loading="lazy"{% endif %}>{% endif %}</a>
+    <a class="shelf-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy"></a>
     <div class="shelf-body">
-      <h{{ 2 if full else 3 }} class="shelf-title"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a></h{{ 2 if full else 3 }}>
+      <h3 class="shelf-title"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a></h3>
+      <p class="shelf-question">{{ s.get('shelf_question', s.question) }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro book_rows(books) %}
+{# Books page: the shelf shows the covers, the rows below hold the details. Phones show the cover inside each row instead. #}
+<div class="shelf-only" aria-hidden="true">
+  {% for s in books %}<a class="shelf-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1"><img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"></a>{% endfor %}
+</div>
+<ul class="bk-rows">
+  {% for s in books %}
+  <li class="bk-row">
+    <a class="bk-row-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy"></a>
+    <div class="bk-row-name">
+      <h2 class="shelf-title"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a></h2>
       <p class="shelf-question">{{ s.question }}</p>
-      {% if full %}
+    </div>
+    <div class="bk-row-about">
       <p class="shelf-text">{{ s.blurb }}</p>
-      {% if s.get('audience') %}<p class="shelf-audience">{% if not s.audience.startswith('For ') %}Themes: {% endif %}{{ s.audience }}{{ '' if s.audience.endswith('.') else '.' }}{% if not s.audience.startswith('For ') and s.get('why_examples') %} {{ s.why_examples }}.{% endif %}</p>{% endif %}
+      {% if s.get('audience') %}<p class="shelf-audience">{{ s.audience }}</p>{% endif %}
+    </div>
+    <div class="bk-row-get">
+      <p class="shelf-actions"><a class="button" href="{{ base }}/books-audio/{{ s.slug }}/">Explore this book<span class="visually-hidden">: {{ s.name }}</span></a></p>
       {% if s.get('kindle_url') or s.get('spotify_url') %}
       <p class="shelf-formats">
         {# one Amazon page can sell both formats; a separate paperback_url gives paperback its own link #}
@@ -129,8 +151,6 @@
         {% if s.get('paperback_live') and s.get('paperback_url') %}<a href="{{ s.paperback_url }}" rel="noopener">Paperback<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
         {% if s.get('spotify_url') %}<a href="{{ s.spotify_url }}" rel="noopener">Audiobook<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
       </p>
-      {% endif %}
-      <p class="shelf-actions"><a class="button" href="{{ base }}/books-audio/{{ s.slug }}/">Explore this book<span class="visually-hidden">: {{ s.name }}</span></a></p>
       {% endif %}
     </div>
   </li>

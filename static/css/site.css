@@ -1000,3 +1000,35 @@ h2.subscribe-title { letter-spacing: 0; }
 .home-music-note a { color: #f8d27c; font-weight: 600; }
 .home-music + .intro-hero { padding-top: 2.25rem; }
 @media (max-width: 760px) { .home-music { padding-top: 1.1rem; } .home-music-art { height: 9.5rem; } .home-music-body { padding: 8.5rem 1.15rem 1.2rem; } }
+
+/* ---------- Five books: one shelf, then a row each ---------- */
+.shelf-row { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+.home-books .shelf-cover { height: 15.5rem; padding: 0 .9rem .9rem; }
+.home-books .shelf-body { padding: 1rem .6rem 0; }
+.home-books .shelf-title { font-size: 1.1rem; }
+.home-books .shelf-question { font-size: .98rem; }
+.shelf-only { display: flex; align-items: flex-end; }
+.shelf-only .shelf-cover { flex: 1 1 0; min-width: 0; height: 17.5rem; padding: 0 .8rem .9rem; }
+.shelf-cover img { transition: transform .2s ease; }
+.shelf-cover:hover img { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .shelf-cover img { transition: none; } .shelf-cover:hover img { transform: none; } }
+.bk-rows { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.bk-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) 11.5rem; gap: .5rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.bk-row-cover { display: none; }
+.bk-row .shelf-text { margin: 0; }
+.bk-row .shelf-audience { margin-top: .5rem; }
+.bk-row .shelf-actions { margin: 0; padding: 0; }
+.bk-row .shelf-actions .button { width: 100%; text-align: center; }
+.bk-row .shelf-formats { margin: .75rem 0 0; }
+.series-subtitle { margin: -.35rem 0 .9rem; font: 400 1.25rem/1.4 var(--serif); color: var(--muted); }
+@media (max-width: 860px) {
+  .shelf-only { display: none; }
+  .bk-row { grid-template-columns: 6.5rem minmax(0, 1fr); gap: .6rem 1.1rem; }
+  .bk-row-cover { display: block; grid-row: 1 / span 3; }
+  .bk-row-cover img { display: block; width: 100%; height: auto; border-radius: 2px 4px 4px 2px; box-shadow: 0 4px 12px rgba(25,14,4,.25); }
+  .bk-row > div { grid-column: 2; }
+  .bk-row .shelf-actions .button { width: auto; }
+}
+@media (max-width: 700px) { .home-books .shelf-row { grid-template-columns: minmax(0, 1fr); } .home-books .shelf-cover { height: 9.5rem; padding: 0 .3rem .5rem; } .home-books .shelf-body { padding: 0; } }
+.shelf-cover img { height: auto; max-height: 100%; }
+.bk-row .shelf-actions .button { justify-content: center; }
