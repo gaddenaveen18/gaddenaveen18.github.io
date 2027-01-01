@@ -6,7 +6,7 @@
   "kicker": "Thought Experiments with Naveen Gadde",
   "question": "When it feels as if there is only one way, is that true of the world, or only of the place where you are standing?",
   "shelf_question": "Another way often begins with a second look.",
-  "blurb": "Thought experiments on art, poetry and seeing differently. Each short chapter brings together a poem, a small everyday example and a question for you.",
+  "blurb": "Thought experiments on art, poetry and seeing differently. Each short chapter brings together a poem and a small everyday example or thought, and ends with a question for you.",
   "audience": "For readers drawn to art, poetry and a second look at everyday things.",
   "cover": "/assets/series/art-of-finding-another-way-cover.jpg",
   "cover_width": 640,
@@ -87,6 +87,7 @@
   ],
   "thread_close": "Another way often begins with a second look.",
   "closing_lines": [
+    "The book closes with one quiet question: when it feels as if there is only one way, is that true of the world, or only of the place where you are standing?",
     "Put today’s answer into one line. Then come back in a few months and see what has changed.",
     "The views here are my own."
   ],
