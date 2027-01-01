@@ -1071,3 +1071,4 @@ h2.subscribe-title { letter-spacing: 0; }
 .bookcase .spine-author { display: none; }
 .bookcase .bc-spine { justify-content: center; }
 @media (min-width: 701px) { .bc-cell { height: 17.6rem; } .bc-spine { width: 4.6rem; height: 16.2rem; } .bc-h2 { height: 15.5rem; } .bc-h0 { height: 15.8rem; } .bookcase .spine-title { font-size: 1.1rem; max-height: 14.3rem; } }
+.bookcase .spine-title { text-wrap: balance; }

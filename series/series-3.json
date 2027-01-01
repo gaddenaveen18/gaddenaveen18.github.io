@@ -97,5 +97,6 @@
     "Keep walking. The way has been finding you all along."
   ],
   "spine": "#1d4f5c",
-  "spine_ink": "#f6efdf"
+  "spine_ink": "#f6efdf",
+  "face_out": true
 }
