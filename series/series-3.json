@@ -5,7 +5,7 @@
   "kicker": "Thought Experiments with Naveen Gadde",
   "question": "Must purpose wait ahead of us, or is it already in how we live?",
   "blurb": "Five short thought experiments on experience, identity, usefulness and purpose.",
-  "audience": "Life, meaning and reflection",
+  "audience": "For readers reflecting on life, meaning and purpose.",
   "why_examples": "Change, experiences, kindness, usefulness",
   "home_line": "Five short thought experiments on experience, identity, usefulness and purpose.",
   "cover": "/assets/series/series-3-cover.jpg",
@@ -95,5 +95,8 @@
     "Put today's answer about purpose into one line, then come back in a few months and see what changed.",
     "The views here are my own, drawn from personal experience, and offered for reflection.",
     "Keep walking. The way has been finding you all along."
-  ]
+  ],
+  "spine": "#1d4f5c",
+  "spine_ink": "#f6efdf",
+  "face_out": true
 }

@@ -110,18 +110,52 @@
 {% endif %}
 {% endmacro %}
 
-{% macro book_shelf(books, full=false) %}
-{# Covers standing on a wooden shelf. full=true is the Books page (audience and formats); the homepage uses the short form. #}
-<ul class="shelf-row{% if full %} is-full{% endif %}">
+{% macro book_shelf(books) %}
+{# Every cover on one wooden shelf. Under each: title and one line. #}
+<ul class="shelf-row">
   {% for s in books %}
   <li class="shelf-book">
-    <a class="shelf-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true">{% if s.get('cover') %}<img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"{% if not full %} loading="lazy"{% endif %}>{% endif %}</a>
+    <a class="shelf-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy"></a>
     <div class="shelf-body">
-      <h{{ 2 if full else 3 }} class="shelf-title"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a></h{{ 2 if full else 3 }}>
+      <h3 class="shelf-title"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a></h3>
+      <p class="shelf-question">{{ s.get('shelf_question', s.question) }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro spine(s, n) %}<a class="bc-spine bc-h{{ n % 3 }}" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" style="--spine: {{ s.get('spine', '#1a2233') }}; --ink: {{ s.get('spine_ink', '#f6efdf') }}"><span class="spine-title">{{ s.name }}</span><span class="spine-author">Naveen Gadde</span></a>{% endmacro %}
+
+{% macro book_rows(books) %}
+{# Books page: the shelf shows the covers, the rows below hold the details. Phones show the cover inside each row instead. #}
+{% set half = (books|length + 1) // 2 %}
+<div class="bookcase" aria-hidden="true">
+  <div class="bc-row">
+    <div class="bc-cell bc-books">{% for s in books[:half] %}{{ spine(s, loop.index) }}{% endfor %}</div>
+    <div class="bc-cell bc-vase"><svg viewBox="0 0 120 190" role="presentation"><path d="M50 8h20c4 0 5 4 3 8-5 12-3 22 8 34 16 17 25 38 25 62 0 42-18 74-46 74s-46-32-46-74c0-24 9-45 25-62 11-12 13-22 8-34-2-4-1-8 3-8z" fill="#ece8df"/><g fill="none" stroke="#cfc8ba" stroke-width="3"><path d="M60 46v138M50 48C28 84 28 150 48 183M70 48c22 36 22 102 2 135M42 56C14 90 12 140 30 170M78 56c28 34 30 84 12 114"/></g><ellipse cx="60" cy="10" rx="13" ry="4" fill="#b9b1a1"/></svg></div>
+    {% set f = (books|selectattr('face_out', 'defined')|list + books)|first %}<div class="bc-cell bc-face"><a href="{{ base }}/books-audio/{{ f.slug }}/" tabindex="-1"><img src="{{ base }}{{ f.cover }}" alt="" width="{{ f.get('cover_width', 506) }}" height="{{ f.get('cover_height', 759) }}"></a></div>
+  </div>
+  <div class="bc-row bc-row-2">
+    <div class="bc-cell bc-globe"><svg viewBox="0 0 150 190" role="presentation"><path d="M118 26A66 66 0 1 1 30 128" fill="none" stroke="#a8763e" stroke-width="6" stroke-linecap="round"/><circle cx="74" cy="78" r="52" fill="#8fb3c4"/><g fill="#d8c48f"><path d="M34 62c8-16 20-24 32-24 4 6-4 12-2 18s-10 8-10 16-12 2-20-10zM60 82c10-4 22 2 22 12s-10 14-12 26c-8-4-6-16-10-22s-4-12 0-16zM92 44c12 2 22 10 28 22-8 6-12 0-18 6s-14-2-16-10 0-14 6-18z"/></g><path d="M75 144v28" stroke="#a8763e" stroke-width="7"/><path d="M42 184c4-10 16-14 33-14s29 4 33 14z" fill="#8a5a33"/></svg></div>
+    <div class="bc-cell bc-books bc-lean">{% for s in books[half:] %}{{ spine(s, loop.index + 1) }}{% endfor %}</div>
+    <div class="bc-cell bc-plant"><svg viewBox="0 0 140 190" role="presentation"><g fill="#5f8a63"><path d="M68 118C44 100 36 66 46 34c18 20 28 50 26 84z"/><path d="M72 118c0-36 8-70 30-88 6 34-4 68-26 88z" fill="#78a37a"/><path d="M66 120C40 118 18 102 10 78c26 2 48 18 60 42z" fill="#78a37a"/><path d="M76 120c6-24 26-42 54-46-6 26-26 44-54 46z"/><path d="M70 118c-8-30-6-66 2-96 10 30 12 66 2 96z" fill="#8db88c"/></g><path d="M32 118h78l-8 58c-1 6-5 10-11 10H51c-6 0-10-4-11-10z" fill="#f4f1ea"/><path d="M32 118h78l-2 14H34z" fill="#d9d3c6"/></svg></div>
+  </div>
+</div>
+<ul class="bk-rows">
+  {% for s in books %}
+  <li class="bk-row">
+    <a class="bk-row-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}" loading="lazy"></a>
+    <div class="bk-row-name">
+      <h2 class="shelf-title"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a></h2>
       <p class="shelf-question">{{ s.question }}</p>
-      {% if full %}
+    </div>
+    <div class="bk-row-about">
       <p class="shelf-text">{{ s.blurb }}</p>
-      {% if s.get('audience') %}<p class="shelf-audience">{% if not s.audience.startswith('For ') %}Themes: {% endif %}{{ s.audience }}{{ '' if s.audience.endswith('.') else '.' }}{% if not s.audience.startswith('For ') and s.get('why_examples') %} {{ s.why_examples }}.{% endif %}</p>{% endif %}
+      {% if s.get('audience') %}<p class="shelf-audience">{{ s.audience }}</p>{% endif %}
+    </div>
+    <div class="bk-row-get">
+      <p class="shelf-actions"><a class="button" href="{{ base }}/books-audio/{{ s.slug }}/">Explore this book<span class="visually-hidden">: {{ s.name }}</span></a></p>
       {% if s.get('kindle_url') or s.get('spotify_url') %}
       <p class="shelf-formats">
         {# one Amazon page can sell both formats; a separate paperback_url gives paperback its own link #}
@@ -129,8 +163,6 @@
         {% if s.get('paperback_live') and s.get('paperback_url') %}<a href="{{ s.paperback_url }}" rel="noopener">Paperback<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
         {% if s.get('spotify_url') %}<a href="{{ s.spotify_url }}" rel="noopener">Audiobook<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
       </p>
-      {% endif %}
-      <p class="shelf-actions"><a class="button" href="{{ base }}/books-audio/{{ s.slug }}/">Explore this book<span class="visually-hidden">: {{ s.name }}</span></a></p>
       {% endif %}
     </div>
   </li>

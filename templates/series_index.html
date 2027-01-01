@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import reader_invite, book_shelf, music_list, who_box %}
+{% from "_macros.html" import reader_invite, book_rows, music_list, who_box %}
 {% set title = "Books" %}
 {% set description = (site.book_series_name ~ ", a growing book series by " ~ site.author) if site.get('book_series_name') else ("Book series by " ~ site.author) %}{% set description = description ~ ": short thought experiments to read and to listen to." %}
 {% set live = series_list|rejectattr('no_page')|list %}
@@ -20,7 +20,7 @@
 {# Every published book, standing on its piece of shelf. Only formats that exist get a link. #}
 <section class="books-featured" aria-label="The books">
   <div class="wrap">
-    {{ book_shelf(live, full=true) }}
+    {{ book_rows(live) }}
     <aside class="series-more" aria-label="More books are coming"><span class="series-more-label">The story continues</span><p>More in the <em>Thought Experiments with Naveen Gadde</em> series is on the way. <strong>Bookmark this page</strong> and check back, or <a href="https://gaddenaveen.substack.com/subscribe" rel="noopener">subscribe on Substack</a> to hear when the next book arrives.</p></aside>
   </div>
 </section>
@@ -29,7 +29,7 @@
 <section class="books-free" id="start-free" aria-labelledby="start-free-title">
   <div class="wrap">
     <h2 id="start-free-title">Start free</h2>
-    <p class="books-free-lead">Every book has a free place to start. Pick a book, then read, watch or listen.</p>
+    <p class="books-free-lead">Every book has a free summary to read. Some also have one to watch or listen to.</p>
     <div class="books-free-grid">
       <div class="books-free-col" id="read-free">
         <h3>Read free</h3>

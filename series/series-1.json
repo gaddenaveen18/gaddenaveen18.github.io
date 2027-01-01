@@ -133,5 +133,7 @@
   "about": "Written for a world where AI makes answers easy. Seven short thought experiments on what stays valuable: better questions, originality, ownership, learning, collaboration and giving.",
   "home_line": "What stays valuable when AI makes answers easy: better questions, ownership and giving.",
   "audience": "For AI enthusiasts, professionals and technology leaders.",
-  "why_examples": "Better questions, originality, ownership, lasting fixes, collaboration with AI and giving"
+  "why_examples": "Better questions, originality, ownership, lasting fixes, collaboration with AI and giving",
+  "spine": "#1a1c2e",
+  "spine_ink": "#f2c063"
 }

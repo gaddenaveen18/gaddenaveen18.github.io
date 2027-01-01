@@ -16,7 +16,8 @@
     "AI & Data": "#0f766e",
     "Reliability & Operations": "#1d5b8f",
     "Security": "#c2410c",
-    "Entrepreneurship": "#be185d"
+    "Entrepreneurship": "#be185d",
+    "From the Books": "#92590a"
   },
   "cards_per_page": 12,
   "ideas_intro": "Every idea begins with a question. Writing explores it. A framework gives it shape.",
@@ -41,8 +42,8 @@
   "book_series_name": "Thought Experiments with Naveen Gadde",
   "start_here": {
     "heading": "Start with a Free Thought Experiment",
-    "text": "Curious about an idea? Start with a free ten-minute introduction. Read or listen, explore a question, and see where the conversation takes you.",
-    "collection_line": "Every series in Thought Experiments with Naveen Gadde begins this way.",
+    "text": "Curious about an idea? Start with a free short introduction. Explore a question, and see where the conversation takes you.",
+    "collection_line": "Every book in Thought Experiments with Naveen Gadde has a free summary to read.",
     "title": "the ten-minute Series 1 summary",
     "url": "/books-audio/series-1/#summary"
   },
@@ -85,7 +86,7 @@
     "books": 2,
     "alt": "Two books by Naveen Gadde standing on a wooden shelf: Thought Experiments for the Superintelligence Era, Series 1, Parts 1 to 7, and Before the Thought Arrives, Five Short Thought Experiments on Body, Attention and Machines."
   },
-  "series_order": ["Before the Thought Arrives", "Thought Experiments for the Superintelligence Era", "The Purpose That Finds Its Way"],
+  "series_order": ["Before the Thought Arrives", "Thought Experiments for the Superintelligence Era", "The Purpose That Finds Its Way", "Carry One Need", "The Art of Finding Another Way"],
   "hero_portrait": {"src": "art/naveen-seated.webp", "w": 864, "h": 1392, "alt": "Illustration of Naveen Gadde seated on a wooden stool, smiling and holding a book."},
   "home_video": {
     "src": "video/naveen-gadde-intro.mp4", "poster": "video/naveen-gadde-intro-cover.jpg", "w": 1280, "h": 720,
