@@ -22,6 +22,7 @@
   <div class="wrap"><div class="home-music-card">
     <img class="home-music-art" src="{{ base }}/assets/art/fireworks.svg" alt="" width="1040" height="260">
     <div class="home-music-body">
+      {% if home_music.get('home_greeting') %}<p class="home-music-greeting">{{ home_music.home_greeting }}</p>{% endif %}
       <h2 class="home-music-title" id="home-music-title">{{ home_music.title }}</h2>
       <p class="home-music-sub">{{ home_music.subtitle }}</p>
       <audio controls preload="none" src="{{ base }}/assets/{{ home_music.audio }}" aria-label="{{ home_music.get('audio_label', home_music.title) }}"></audio>

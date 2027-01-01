@@ -998,6 +998,7 @@ h2.subscribe-title { letter-spacing: 0; }
 .home-music-card { position: relative; overflow: hidden; border-radius: 12px; background: linear-gradient(180deg, #070c1c, #0b1226 55%, #1a1440); color: #fff; }
 .home-music-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .home-music-body { position: relative; max-width: 36rem; margin: 0 auto; padding: 9.5rem 1.5rem 1.25rem; text-align: center; }
+.home-music-greeting { margin: 0 0 .35rem; font: 600 clamp(1rem, 2.2vw, 1.2rem)/1.3 var(--sans); letter-spacing: .02em; color: #fff; text-shadow: 0 1px 8px #070c1c; }
 .home-music-title { margin: 0 0 .15rem; font-size: clamp(1.5rem, 3.4vw, 2rem); text-wrap: balance; color: #f8d27c; text-shadow: 0 2px 12px #070c1c; }
 .home-music-sub { margin: 0 0 .8rem; font-style: italic; color: #fff; text-shadow: 0 1px 8px #070c1c; }
 .home-music audio { display: block; width: 100%; height: 44px; }
