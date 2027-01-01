@@ -988,12 +988,15 @@ h2.subscribe-title { letter-spacing: 0; }
 @media (max-width: 999.98px) { .has-portrait .who-box { max-width: none; } }
 .who-box + .intro-body { margin-top: 1.6rem; }
 
-/* Home: the featured song, for as long as site.json says (home_through) */
-.home-music { padding: 1rem 0 .5rem; }
-.home-music-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem 2.25rem; align-items: center; padding: 1.5rem 1.75rem; border-radius: 12px; background: #0b1226; color: #fff; }
-.home-music-title { margin: 0 0 .25rem; font-size: 1.6rem; color: #f5c96a; }
-.home-music-sub { margin: 0; font-style: italic; color: rgba(255,255,255,.88); }
-.home-music audio { display: block; width: 100%; }
-.home-music-note { margin: .6rem 0 0; font: 400 .88rem/1.45 var(--sans); color: rgba(255,255,255,.82); }
-.home-music-note a { color: #f5c96a; font-weight: 600; }
-@media (max-width: 760px) { .home-music-card { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; } }
+/* Home: the featured song with fireworks, at the top for as long as site.json says (home_through) */
+.home-music { padding: 1.75rem 0 0; }
+.home-music-card { position: relative; overflow: hidden; border-radius: 12px; background: linear-gradient(180deg, #070c1c, #0b1226 55%, #1a1440); color: #fff; }
+.home-music-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.home-music-body { position: relative; max-width: 36rem; margin: 0 auto; padding: 9.5rem 1.5rem 1.25rem; text-align: center; }
+.home-music-title { margin: 0 0 .15rem; font-size: clamp(1.5rem, 3.4vw, 2rem); text-wrap: balance; color: #f8d27c; text-shadow: 0 2px 12px #070c1c; }
+.home-music-sub { margin: 0 0 .8rem; font-style: italic; color: #fff; text-shadow: 0 1px 8px #070c1c; }
+.home-music audio { display: block; width: 100%; height: 44px; }
+.home-music-note { margin: .6rem 0 0; font: 400 .88rem/1.45 var(--sans); color: rgba(255,255,255,.86); }
+.home-music-note a { color: #f8d27c; font-weight: 600; }
+.home-music + .intro-hero { padding-top: 2.25rem; }
+@media (max-width: 760px) { .home-music { padding-top: 1.1rem; } .home-music-art { height: 9.5rem; } .home-music-body { padding: 8.5rem 1.15rem 1.2rem; } }

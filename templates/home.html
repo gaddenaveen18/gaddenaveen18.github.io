@@ -17,6 +17,20 @@
       </figure>
 {% endmacro %}
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
+{% if home_music %}
+<section class="home-music" aria-labelledby="home-music-title">
+  <div class="wrap"><div class="home-music-card">
+    <img class="home-music-art" src="{{ base }}/assets/art/fireworks.svg" alt="" width="1040" height="260">
+    <div class="home-music-body">
+      <h2 class="home-music-title" id="home-music-title">{{ home_music.title }}</h2>
+      <p class="home-music-sub">{{ home_music.subtitle }}</p>
+      <audio controls preload="none" src="{{ base }}/assets/{{ home_music.audio }}" aria-label="{{ home_music.get('audio_label', home_music.title) }}"></audio>
+      <p class="home-music-note">{{ home_music.get('audio_note', '') }} <a href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
+    </div>
+  </div></div>
+</section>
+{% endif %}
+
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
   <h1 class="visually-hidden">{{ site.author }}</h1>
   <div class="wrap intro-grid{% if site.get('hero_portrait') %} has-portrait{% elif site.get('journey_image') or (not loop_fw and not site.get('photo')) %} solo{% endif %}">
@@ -116,21 +130,6 @@
       <img src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 1200px) 94vw, 68rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" decoding="async">
     </picture>
   </div>
-</section>
-{% endif %}
-
-{% if home_music %}
-<section class="home-section home-music" aria-labelledby="home-music-title">
-  <div class="wrap"><div class="home-music-card">
-    <div>
-      <h2 class="home-music-title" id="home-music-title">{{ home_music.title }}</h2>
-      <p class="home-music-sub">{{ home_music.subtitle }}</p>
-    </div>
-    <div>
-      <audio controls preload="none" src="{{ base }}/assets/{{ home_music.audio }}" aria-label="{{ home_music.get('audio_label', home_music.title) }}"></audio>
-      <p class="home-music-note">{{ home_music.get('audio_note', '') }} <a href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
-    </div>
-  </div></div>
 </section>
 {% endif %}
 
