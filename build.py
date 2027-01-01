@@ -187,9 +187,9 @@ def current_offer(cfg: dict, today: date) -> dict | None:
 
 
 def home_music(cfg: dict, today: date) -> dict | None:
-    """The featured song, shown on the homepage too until its "home_through" day has passed."""
-    song = cfg.get("music_poetry", {}).get("featured") or {}
-    return song if song.get("audio") and song.get("home_through") and today <= date.fromisoformat(song["home_through"]) else None
+    """The New Year video card ("home_new_year"), shown on the homepage until its "through" day has passed."""
+    card = cfg.get("home_new_year") or {}
+    return card if card.get("video") and card.get("through") and today <= date.fromisoformat(card["through"]) else None
 
 
 def build(out: Path = OUT, today: date | None = None) -> dict:

@@ -110,17 +110,23 @@
     "alt": "Illustration titled A Journey of Experiences and Perspectives. Naveen Gadde smiles beside engineering drawings, a globe and compass, handwritten pages and a pen, and a meditating figure. A winding path runs through three places: India, where my journey began, with village homes, rice fields, palm trees and a hilltop temple; Scotland, where I learned, with a harbour town and a lighthouse; and the United States, where I built my career and home, with a city skyline, a river bridge and a capitol building. An open book with a sound wave and a question mark, and an open hand offering a seed to a young plant, close the scene. The text reads: Different experiences. Different questions. New perspectives. Explore an idea. Share a thought. Discover another perspective. And what do you see?"
   },
   "offerings_line": "A post opens a question. A framework gives it shape. A book takes the conversation deeper. Audio lets you carry it.",
+  "home_new_year": {
+    "through": "2027-01-31",
+    "title": "Thank You, 2026. Welcome, 2027.",
+    "video": "video/thank-you-2026-welcome-2027.mp4", "poster": "video/thank-you-2026-welcome-2027-poster.jpg", "w": 1280, "h": 720,
+    "label": "Thank You, 2026. Welcome, 2027. A short New Year video (1 minute 16 seconds)",
+    "note": "Narrated in the author’s digitally recreated voice."
+  },
   "music_poetry": {
     "intro": "Poetry has always been part of how I think. Every book I write ends with a poem, because some ideas only land when they’re felt. Now, I’m exploring another way to bring those words to life: through music.",
     "featured": {
       "kicker": "Featured",
-      "home_through": "2027-01-15",
-      "title": "Thank You, 2026. Welcome, 2027.",
+      "title": "A Road Lit by Gratitude",
       "subtitle": "A Musical New Year Reflection",
       "text": ["As 2026 comes to a close, I’m bringing together reflections from a year of learning, writing, family, and 25 years of travel.", "This new musical piece combines poetry, rhythm, and reflection to welcome 2027 with gratitude, clarity, and possibility."],
       "status": "Coming soon",
       "audio": "audio/thank-you-2026-welcome-2027.mp3",
-      "audio_label": "Play Thank You, 2026. Welcome, 2027. (2 minutes 17 seconds)",
+      "audio_label": "Play A Road Lit by Gratitude (2 minutes 17 seconds)",
       "audio_note": "Narrated in the author’s digitally recreated voice."
     },
     "poems": [
