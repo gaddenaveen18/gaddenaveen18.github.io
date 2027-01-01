@@ -20,13 +20,12 @@
 {% if home_music %}
 <section class="home-music" aria-labelledby="home-music-title">
   <div class="wrap"><div class="home-music-card">
+    <img class="home-music-art" src="{{ base }}/assets/art/fireworks.svg" alt="" width="1040" height="260">
     <div class="home-music-body">
       <h2 class="home-music-title" id="home-music-title">{{ home_music.title }}</h2>
-      <video controls playsinline preload="none" width="{{ home_music.w }}" height="{{ home_music.h }}" poster="{{ base }}/assets/{{ home_music.poster }}" aria-label="{{ home_music.label }}">
-        <source src="{{ base }}/assets/{{ home_music.video }}" type="video/mp4">
-        <a href="{{ base }}/assets/{{ home_music.video }}">Watch {{ home_music.title }}</a>
-      </video>
-      <p class="home-music-note">{{ home_music.get('note', '') }} <a href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
+      <p class="home-music-sub">{{ home_music.subtitle }}</p>
+      <audio controls preload="none" src="{{ base }}/assets/{{ home_music.audio }}" aria-label="{{ home_music.get('audio_label', home_music.title) }}"></audio>
+      <p class="home-music-note">{{ home_music.get('audio_note', '') }} <a href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
     </div>
   </div></div>
 </section>
