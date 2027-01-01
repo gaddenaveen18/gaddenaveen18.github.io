@@ -90,5 +90,7 @@
     "Put today’s answer into one line. Then come back in a few months and see what has changed.",
     "The views here are my own."
   ],
-  "full_edition": "all fifteen chapters, each with its poem and its question, and the closing poem, Another Way"
+  "full_edition": "all fifteen chapters, each with its poem and its question, and the closing poem, Another Way",
+  "spine": "#dfe5c8",
+  "spine_ink": "#3b3a1c"
 }

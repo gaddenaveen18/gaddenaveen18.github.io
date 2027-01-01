@@ -127,8 +127,9 @@
 
 {% macro book_rows(books) %}
 {# Books page: the shelf shows the covers, the rows below hold the details. Phones show the cover inside each row instead. #}
-<div class="shelf-only" aria-hidden="true">
-  {% for s in books %}<a class="shelf-cover" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1"><img src="{{ base }}{{ s.cover }}" alt="" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"></a>{% endfor %}
+<div class="spines" aria-hidden="true">
+  {% for s in books %}<a class="spine" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" style="--spine: {{ s.get('spine', '#1a2233') }}; --ink: {{ s.get('spine_ink', '#f6efdf') }}"><span class="spine-title">{{ s.name }}</span><span class="spine-author">Naveen Gadde</span></a>{% endfor %}
+  {% set f = books[-1] %}<a class="spine-face" href="{{ base }}/books-audio/{{ f.slug }}/" tabindex="-1"><img src="{{ base }}{{ f.cover }}" alt="" width="{{ f.get('cover_width', 506) }}" height="{{ f.get('cover_height', 759) }}"></a>
 </div>
 <ul class="bk-rows">
   {% for s in books %}
