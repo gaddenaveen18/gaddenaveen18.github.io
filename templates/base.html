@@ -33,9 +33,8 @@
   <link rel="icon" href="{{ base }}/favicon.ico" sizes="48x48">
   <link rel="icon" href="{{ base }}/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="{{ base }}/apple-touch-icon.png">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ base }}/feed.xml">
   <link rel="preload" href="{{ base }}/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ base }}/assets/css/site.css">
+  <link rel="stylesheet" href="{{ base }}/assets/css/site.css?v={{ asset_version }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -79,14 +78,13 @@
         {% if site.email %}<a href="mailto:{{ site.email }}">Email</a>{% endif %}
         {% if site.get('substack_url') and not site.get('hide_substack_link') %}<a href="{{ site.substack_url }}" rel="me noopener">Substack</a>{% endif %}
         {% if site.get('facebook_url') %}<a href="{{ site.facebook_url }}" rel="me noopener">Facebook</a>{% endif %}
-        <a href="{{ base }}/feed.xml">RSS</a>
       </span>
     </div>
     {% if nav_topics|length > 1 %}<nav class="wrap colophon-topics" aria-label="Topics"><span class="colophon-topics-label">Browse by topic:</span>{% for t in nav_topics %}<a href="{{ base }}/ideas/#{{ t|slug }}">{{ t }}</a>{% endfor %}</nav>{% endif %}
     {% if not site.goatcounter %}<p class="wrap colophon-note">This site does not use analytics, advertising cookies or tracking scripts. If you subscribe or follow a link to Substack, LinkedIn, Spotify or another site, that site's own privacy practices apply.</p>{% endif %}
   </footer>
   {% block scripts %}{% endblock %}
-  <script src="{{ base }}/assets/js/share.js" defer></script>
+  <script src="{{ base }}/assets/js/share.js?v={{ asset_version }}" defer></script>
   {% if site.goatcounter %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
 </body>
 </html>

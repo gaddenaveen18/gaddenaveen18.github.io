@@ -22,6 +22,7 @@ import html
 import json
 import math
 import re
+import hashlib
 import shutil
 import sys
 from dataclasses import dataclass, field
@@ -247,7 +248,9 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
                       trim_blocks=True, lstrip_blocks=True)
     env.filters["date"] = format_date
     env.filters["slug"] = slugify
-    env.globals.update(cos=math.cos, sin=math.sin, topic_colors=topic_colors)
+    # changes whenever the styles or scripts change, so browsers never pair a new page with old styles
+    asset_version = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "static").glob("*s/*.*s*")))).hexdigest()[:8]
+    env.globals.update(asset_version=asset_version, cos=math.cos, sin=math.sin, topic_colors=topic_colors)
     env.globals.update(site=cfg, base=base, site_url=site_url, series_label=series_label,
                        nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), nav_series=bool(series_list), nav_topics=fw_topics, year=datetime.now().year,
                        offer=current_offer(cfg, today), home_music=home_music(cfg, today))
@@ -300,8 +303,6 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     index += [{"kind": "Series", "title": s['name'], "url": f"{base}/books-audio/{s['slug']}/", "topic": "", "summary": s["blurb"]} for s in series_list]
     (out / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     write("404.html", "404.html")
-    write("feed.xml", "feed.xml", posts=posts[:30],
-          updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     write("sitemap.xml", "sitemap.xml", urls=["/", "/ideas/", "/subscribe/"] + (["/books/"] + [f"/books-audio/{s['slug']}/" for s in series_list] if series_list else []) + (["/books/"] if not series_list and (books or cfg.get("books_coming_soon")) else []) + (["/audiobooks/"] if not series_list and (audiobook_catalog.get("series") or cfg.get("audiobooks_coming_soon")) else []) + [i.url for i in posts + frameworks + books + pages],
           lastmod={i.url: i.date.isoformat() for i in posts + frameworks + books if i.date})
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")

@@ -62,7 +62,7 @@ def test_builds_with_no_posts(site):
     assert "journey-steps" in home and "/ideas/#frameworks" in home  # Writing, Frameworks, Books, Audio
     assert "Latest frameworks" not in home
     for f in ["about/index.html", "ideas/index.html", "posts/index.html", "subscribe/index.html", "frameworks/the-question-loop/index.html",
-              "404.html", "feed.xml", "sitemap.xml", "robots.txt", ".nojekyll", "assets/css/site.css"]:
+              "404.html", "sitemap.xml", "robots.txt", ".nojekyll", "assets/css/site.css"]:
         assert (copy / "_site" / f).exists(), f
 
 
@@ -92,8 +92,8 @@ def test_import_and_build(site):
     writing = (out / "ideas" / "index.html").read_text()
     assert "Sample Series Post One" in writing
     assert "feature-card" not in home
-    feed = (out / "feed.xml").read_text()
-    assert feed.count("<entry>") == 4
+    assert not (out / "feed.xml").exists() and "feed.xml" not in home  # no RSS on this site
+    assert "site.css?v=" in home
     assert "/posts/sample-from-last-year/" in (out / "sitemap.xml").read_text()
 
 
@@ -118,7 +118,7 @@ def test_custom_domain_and_base_path(site):
     (copy / "site.json").write_text(json.dumps(cfg))
     build.build(copy / "_site")
     assert (copy / "_site" / "CNAME").read_text().strip() == "example.com"
-    assert 'href="/blog/assets/css/site.css"' in (copy / "_site" / "index.html").read_text()
+    assert 'href="/blog/assets/css/site.css?v=' in (copy / "_site" / "index.html").read_text()
 
 
 @pytest.mark.parametrize("content, message", [
@@ -159,7 +159,7 @@ def test_scheduled_posts_appear_on_their_date(site):
     before = build.build(copy / "_site", today=date(2026, 11, 9))
     assert before["posts"] == 1 and before["scheduled"] == ["2026-11-10"]
     assert not (copy / "_site" / "posts" / "future").exists()
-    assert "Future Post" not in (copy / "_site" / "feed.xml").read_text()
+    assert "/posts/future/" not in (copy / "_site" / "sitemap.xml").read_text()
     on_day = build.build(copy / "_site", today=date(2026, 11, 10))
     assert on_day["posts"] == 2 and (copy / "_site" / "posts" / "future" / "index.html").exists()
 
