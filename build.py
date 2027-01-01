@@ -185,6 +185,12 @@ def current_offer(cfg: dict, today: date) -> dict | None:
     return offer if offer and today <= date.fromisoformat(offer["through"]) else None
 
 
+def home_music(cfg: dict, today: date) -> dict | None:
+    """The featured song, shown on the homepage too until its "home_through" day has passed."""
+    song = cfg.get("music_poetry", {}).get("featured") or {}
+    return song if song.get("audio") and song.get("home_through") and today <= date.fromisoformat(song["home_through"]) else None
+
+
 def build(out: Path = OUT, today: date | None = None) -> dict:
     cfg = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     now = None if today else site_now(cfg)
@@ -244,7 +250,7 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     env.globals.update(cos=math.cos, sin=math.sin, topic_colors=topic_colors)
     env.globals.update(site=cfg, base=base, site_url=site_url, series_label=series_label,
                        nav_frameworks=bool(frameworks) or bool(cfg.get("frameworks_coming_soon")), nav_books=bool(books) or bool(cfg.get("books_coming_soon")), nav_audiobooks=bool(audiobook_catalog.get("series")) or bool(cfg.get("audiobooks_coming_soon")), nav_series=bool(series_list), nav_topics=fw_topics, year=datetime.now().year,
-                       offer=current_offer(cfg, today))
+                       offer=current_offer(cfg, today), home_music=home_music(cfg, today))
 
     if out.exists():
         shutil.rmtree(out)

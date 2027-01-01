@@ -987,3 +987,13 @@ h2.subscribe-title { letter-spacing: 0; }
 @media (max-width: 899.98px) { .books-head .who-box { margin-top: 1.5rem; } }
 @media (max-width: 999.98px) { .has-portrait .who-box { max-width: none; } }
 .who-box + .intro-body { margin-top: 1.6rem; }
+
+/* Home: the featured song, for as long as site.json says (home_through) */
+.home-music { padding: 1rem 0 .5rem; }
+.home-music-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem 2.25rem; align-items: center; padding: 1.5rem 1.75rem; border-radius: 12px; background: #0b1226; color: #fff; }
+.home-music-title { margin: 0 0 .25rem; font-size: 1.6rem; color: #f5c96a; }
+.home-music-sub { margin: 0; font-style: italic; color: rgba(255,255,255,.88); }
+.home-music audio { display: block; width: 100%; }
+.home-music-note { margin: .6rem 0 0; font: 400 .88rem/1.45 var(--sans); color: rgba(255,255,255,.82); }
+.home-music-note a { color: #f5c96a; font-weight: 600; }
+@media (max-width: 760px) { .home-music-card { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; } }

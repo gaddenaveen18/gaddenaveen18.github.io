@@ -119,6 +119,21 @@
 </section>
 {% endif %}
 
+{% if home_music %}
+<section class="home-section home-music" aria-labelledby="home-music-title">
+  <div class="wrap"><div class="home-music-card">
+    <div>
+      <h2 class="home-music-title" id="home-music-title">{{ home_music.title }}</h2>
+      <p class="home-music-sub">{{ home_music.subtitle }}</p>
+    </div>
+    <div>
+      <audio controls preload="none" src="{{ base }}/assets/{{ home_music.audio }}" aria-label="{{ home_music.get('audio_label', home_music.title) }}"></audio>
+      <p class="home-music-note">{{ home_music.get('audio_note', '') }} <a href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
+    </div>
+  </div></div>
+</section>
+{% endif %}
+
 {% if site.get('journey_steps') %}
 <section class="home-section home-go" aria-labelledby="home-journey-title">
   <div class="wrap">
