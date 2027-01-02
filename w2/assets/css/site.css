@@ -1213,6 +1213,8 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 .welcome .home-thought { margin: 3rem auto 1rem; }
 .welcome-greeting .home-music { padding: 1rem 0 3rem; }
 .welcome-greeting .home-music-card { max-width: 40rem; margin: 0 auto; }
+.welcome-greeting .home-music-art { height: 9.5rem; }
+.welcome-greeting .home-music-body { padding-top: 9rem; }
 @media (max-width: 760px) {
   .welcome { padding: 2.25rem 0 1rem; }
   .welcome-head { margin-bottom: 1.5rem; }
