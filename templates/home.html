@@ -39,9 +39,10 @@
 {# A personal welcome: name, roles, the welcome video, one line. Books, poetry and music stay one click away in the menu. #}
 {% set hv = site.home_video %}
 <section class="cine welcome">
-  <div class="wrap welcome-head">
-    <h1 class="welcome-name">{{ site.author }}</h1>
-    <p class="welcome-roles">{{ site.roles }}</p>
+  {# The name and roles are on the video's cover, so the heading is for search engines and screen readers only #}
+  <div class="visually-hidden">
+    <h1>{{ site.author }}</h1>
+    <p>{{ site.roles }}</p>
   </div>
   <div class="cine-stage">
     <figure class="cine-video">
@@ -172,7 +173,7 @@
 {% endif %}
 
 {% set journey = site.get('journey_image') %}
-{% if journey and site.get('journey_on_home', true) %}
+{% if journey and site.get('journey_on_home', true) and not minimal %}
 <section class="home-journey">
   <div class="wrap">
     <picture class="journey-art">

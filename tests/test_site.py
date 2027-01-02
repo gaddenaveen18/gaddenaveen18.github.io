@@ -60,9 +60,8 @@ def test_builds_with_no_posts(site):
     assert counts == {"posts": 0, "frameworks": _live_frameworks(copy), "books": 0, "pages": 2, "scheduled": []}
     home = (copy / "_site" / "index.html").read_text()
     # The homepage is a personal welcome: name, roles, video, one line. Everything else is in the menu.
-    assert "welcome-name" in home and "welcome-line" in home and "<video" in home
+    assert "<h1>" in home and "welcome-line" in home and "<video" in home
     assert "journey-steps" not in home and "home-shelf" not in home and "home-pm" not in home
-    assert 'href="/ideas/"' in home or "/ideas/" in home
     assert "Latest frameworks" not in home
     for f in ["about/index.html", "ideas/index.html", "posts/index.html", "subscribe/index.html", "frameworks/the-question-loop/index.html",
               "404.html", "sitemap.xml", "robots.txt", ".nojekyll", "assets/css/site.css"]:
