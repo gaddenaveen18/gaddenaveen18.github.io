@@ -16,7 +16,7 @@
       <p class="article-meta">From the book <a href="{{ base }}/books-audio/{{ item.meta.from_book.slug }}/">{{ item.meta.from_book.name }}</a></p>
     {% elif item.meta.source %}
       <p class="article-meta">Introduced in <a href="{{ base }}{{ item.meta.source.url }}">{{ item.meta.source.title }}</a></p>
-    {% elif item.meta.get('source_post') %}
+    {% elif item.meta.get('source_post') and item.meta.source_post != item.title %}
       <p class="article-meta">Introduced in “{{ item.meta.source_post }}”</p>
     {% endif %}
   </header>

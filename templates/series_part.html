@@ -38,10 +38,11 @@
     {{ reader_invite() }}
     <div class="get-full">
       <h2>Continue with the full book</h2>
-      <p>You have read the question behind each part. The full edition adds {{ s.get('full_edition', 'seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers') }}.</p>
+      <p>The summary gives you the question behind each part. The full edition gives you the journey: {{ s.get('full_edition', 'seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers') }}.</p>
       <p class="series-actions">{% if s.get('kindle_url') %}<a class="button rd-o" href="{{ s.kindle_url }}" rel="noopener">Read on Kindle</a>{% endif %}{% if s.get('spotify_url') %}<a class="button ls-o" href="{{ s.spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}</p>
     </div>
     {% if s.get('framework') %}{{ next_up(s.framework.title, s.framework.url, s.framework.meta.card_summary, "Use it: the framework from this book") }}{% endif %}
+    {% if next_book %}{{ next_up(next_book.question, "/books-audio/" ~ next_book.slug ~ "/", next_book.name, "Next book") }}{% endif %}
     {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
   {% else %}
     {% for t in s.intro %}<p>{{ t }}</p>{% endfor %}

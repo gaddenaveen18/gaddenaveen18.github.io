@@ -1160,3 +1160,5 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 .music-feature { margin: 0; box-sizing: border-box; width: 100%; max-width: none; }
 .next-up + .series-note { margin-top: 1.1rem; }
 .article-head.about-wide, .prose.about-wide { max-width: var(--wrap, 68rem); } .prose.about-wide > * { max-width: 44rem; }
+.subnav + .topic-chips { margin-top: 1.4rem; }
+.next-up + .next-up { margin-top: 1rem; }

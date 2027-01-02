@@ -16,7 +16,7 @@
   <div class="wrap {{ 'narrow-left' if is_about else 'narrow' }} prose">
     {% if is_about and site.get('about_bio') %}
       {% for stanza in site.get('about_story', []) %}<p class="about-story">{% for line in stanza %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endfor %}
-      {{ next_up("My journey", "/about/journey/", "India, where I began. Scotland, where I learned. The United States, where I built a career and a home.") }}
+      {{ next_up("My journey", "/about/journey/", "Three countries, in one picture.") }}
     {% elif is_about and site.get('short_bio') %}<p class="about-lede">{{ site.short_bio }}</p>{% endif %}
     {% if not (is_about and site.get('about_bio')) %}{{ item.body_html|safe }}{% endif %}
   </div>

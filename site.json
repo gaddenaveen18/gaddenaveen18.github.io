@@ -79,7 +79,7 @@
   "banner_places": [
     {"name": "United States", "note": "built my career · home", "left": 22.5, "top": 58, "home": true},
     {"name": "Scotland", "note": "learned", "left": 48.7, "top": 33},
-    {"name": "India", "note": "grew up", "left": 77, "top": 66}
+    {"name": "India", "note": "grew up", "left": 78.6, "top": 66}
   ],
   "books_shelf_image": {
     "src": "art/books-shelf.webp", "src_md": "art/books-shelf-md.webp", "src_small": "art/books-shelf-sm.webp", "w": 2000, "h": 857,

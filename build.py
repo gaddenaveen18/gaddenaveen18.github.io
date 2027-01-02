@@ -292,13 +292,15 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         write("/books/", "series_index.html", series_list=series_list)
         for s in series_list:
             write(f"/books-audio/{s['slug']}/", "series.html", s=s, series_list=series_list)
+            live = [x for x in series_list if not x.get("no_page")]
+            next_book = live[(live.index(s) + 1) % len(live)] if s in live and len(live) > 1 else None
             parts = s.get("parts", [])  # the summary: one short page per part, each leading to the next
             if parts:
                 write(f"/books-audio/{s['slug']}/read/", "series_part.html", s=s, p=None, nxt=None, end=False)
                 for i, p in enumerate(parts):
                     write(f"/books-audio/{s['slug']}/read/{p['n']}/", "series_part.html", s=s, p=p, end=False,
                           nxt=parts[i + 1] if i + 1 < len(parts) else None)
-                write(f"/books-audio/{s['slug']}/read/end/", "series_part.html", s=s, p=None, nxt=None, end=True)
+                write(f"/books-audio/{s['slug']}/read/end/", "series_part.html", s=s, p=None, nxt=None, end=True, next_book=next_book)
         for name in book_sections:
             write(f"/books/{name}/", f"books_{name.replace('audiobooks', 'audio')}.html", series_list=[s for s in series_list if not s.get("no_page")])
         # the old list addresses lead to /books/; each series keeps its own /books-audio/ address

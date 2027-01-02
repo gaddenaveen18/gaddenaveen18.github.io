@@ -40,8 +40,8 @@
       <p><a class="button quiet" href="{{ item.meta.linkedin_url }}" rel="noopener">Join the discussion on LinkedIn</a></p>
     {% endif %}
     {{ share_bar(item) }}
-    {% set nx = item.meta.older or item.meta.newer %}
-    {% if nx %}{{ next_up(nx.title, nx.url, nx.excerpt, "Next question") }}{% else %}{{ next_up("See an idea take shape", "/ideas/frameworks/") }}{% endif %}
+    {% set nx = item.meta.newer %}
+    {% if nx %}{{ next_up(nx.title, nx.url, nx.excerpt, "Next question") }}{% else %}{{ next_up("Take the conversation deeper", "/books/", "Open the bookshelf and pick the question that interests you.") }}{% endif %}
     {{ subscribe_line() }}
   </footer>
 </article>
