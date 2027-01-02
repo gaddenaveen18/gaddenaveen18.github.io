@@ -81,6 +81,8 @@
   "summary_youtube_short": "Five shorts on YouTube",
   "summary_heading": "The short summary",
   "kindle_url": "https://www.amazon.com/dp/B0HV5KYBPG",
+  "paperback_url": "https://www.amazon.com/dp/B0HX3B3W3M",
+  "paperback_live": true,
   "spotify_url": "https://open.spotify.com/show/6rKAP2QI0Zievcy9IHF28t",
   "ebook_note": "The audiobook is on Spotify and the Kindle edition is on Amazon. The paperback is on the way.",
   "intro_ways_label": "Five ways of looking, not five steps",
