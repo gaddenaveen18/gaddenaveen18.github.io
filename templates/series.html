@@ -5,8 +5,14 @@
 {% set book = "/books-audio/" ~ s.slug ~ "/" %}
 {% block content %}
 <section class="page-head book-page">
-  <div class="wrap book-top">
-    <div class="book-cover"><img src="{{ base }}{{ s.cover }}" alt="{{ s.cover_alt }}" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"></div>
+  <div class="wrap book-top{% if s.get('question_clip') %} has-clip{% endif %}">
+    {% if s.get('question_clip') %}{% set clip = s.question_clip %}<figure class="book-clip">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="{{ base }}{{ clip.poster }}" aria-label="Video: the question behind {{ s.name }}, by Naveen Gadde">
+        <source src="{{ base }}{{ clip.video }}" type="video/mp4">
+        <img src="{{ base }}{{ s.cover }}" alt="{{ s.cover_alt }}" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}">
+      </video>
+      {% if clip.get('note') %}<figcaption>{{ clip.note }}</figcaption>{% endif %}
+    </figure>{% else %}<div class="book-cover"><img src="{{ base }}{{ s.cover }}" alt="{{ s.cover_alt }}" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}"></div>{% endif %}
     <div>
       <p class="series-kicker"><a href="{{ base }}/books/">Books</a> · {{ s.kicker }}</p>
       <h1>{{ s.name }}</h1>

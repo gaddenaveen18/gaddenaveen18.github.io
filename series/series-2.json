@@ -92,5 +92,10 @@
   "audience": "For readers drawn to mindfulness, personal growth and self-awareness.",
   "why_examples": "The breath before an answer, the quiet that keeps working, the skill we can’t explain, the rest that completes a day and the choice that costs",
   "spine": "#efe6cf",
-  "spine_ink": "#3a2c12"
+  "spine_ink": "#3a2c12",
+  "question_clip": {
+    "video": "/assets/video/book-clips/series-2-question.mp4",
+    "poster": "/assets/video/book-clips/series-2-question-poster.jpg",
+    "note": "Narrated in the author’s digitally recreated voice."
+  }
 }

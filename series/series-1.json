@@ -135,5 +135,10 @@
   "audience": "For AI enthusiasts, professionals and technology leaders.",
   "why_examples": "Better questions, originality, ownership, lasting fixes, collaboration with AI and giving",
   "spine": "#1a1c2e",
-  "spine_ink": "#f2c063"
+  "spine_ink": "#f2c063",
+  "question_clip": {
+    "video": "/assets/video/book-clips/series-1-question.mp4",
+    "poster": "/assets/video/book-clips/series-1-question-poster.jpg",
+    "note": "Narrated in the author’s digitally recreated voice."
+  }
 }

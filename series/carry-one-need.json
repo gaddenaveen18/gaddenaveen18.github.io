@@ -93,5 +93,10 @@
   ],
   "full_edition": "the full thinking behind each of the seven angles, room to write in every part, a return to the need you started with, a Quiet Question, a closing poem and Key Ideas in One Minute",
   "spine": "#10243d",
-  "spine_ink": "#8fe0cf"
+  "spine_ink": "#8fe0cf",
+  "question_clip": {
+    "video": "/assets/video/book-clips/carry-one-need-question.mp4",
+    "poster": "/assets/video/book-clips/carry-one-need-question-poster.jpg",
+    "note": "Narrated in the author’s digitally recreated voice."
+  }
 }

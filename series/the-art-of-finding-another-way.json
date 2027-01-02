@@ -94,5 +94,10 @@
   ],
   "full_edition": "all fifteen chapters, each with its poem and its question, and the closing poem, Another Way",
   "spine": "#dfe5c8",
-  "spine_ink": "#3b3a1c"
+  "spine_ink": "#3b3a1c",
+  "question_clip": {
+    "video": "/assets/video/book-clips/the-art-of-finding-another-way-question.mp4",
+    "poster": "/assets/video/book-clips/the-art-of-finding-another-way-question-poster.jpg",
+    "note": "Narrated in the author’s digitally recreated voice."
+  }
 }

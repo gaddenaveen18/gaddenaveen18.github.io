@@ -100,5 +100,10 @@
   ],
   "spine": "#1d4f5c",
   "spine_ink": "#f6efdf",
-  "face_out": true
+  "face_out": true,
+  "question_clip": {
+    "video": "/assets/video/book-clips/series-3-question.mp4",
+    "poster": "/assets/video/book-clips/series-3-question-poster.jpg",
+    "note": "Narrated in the author’s digitally recreated voice."
+  }
 }

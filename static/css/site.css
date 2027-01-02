@@ -1196,3 +1196,10 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 @media (max-width: 700px) { .cine-stage { padding: 0 1.15rem; } }
 @media (min-width: 1000px) { .cine-lede { max-width: 56rem; font-size: 3.15rem; } }
 .cine .home-thought { margin-bottom: 1.5rem; }
+/* Book page: the question clip takes the cover's place (poster shows the cover until pressed) */
+.book-top.has-clip { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 2.5rem; }
+.book-clip { margin: 0; }
+.book-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #0d1422; box-shadow: 0 1px 2px rgba(11,18,38,.08), 0 10px 26px rgba(11,18,38,.18); }
+.book-clip figcaption { margin: .55rem 0 0; font: 400 .85rem/1.4 var(--sans); color: var(--muted); }
+@media (max-width: 900px) { .book-top.has-clip { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .book-clip { max-width: 40rem; } }
+@media (max-width: 700px) { .book-clip video { border-radius: 8px; } }
