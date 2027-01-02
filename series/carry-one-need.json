@@ -97,6 +97,7 @@
   "question_clip": {
     "video": "/assets/video/book-clips/carry-one-need-question.mp4",
     "poster": "/assets/video/book-clips/carry-one-need-question-poster.jpg",
-    "note": "Narrated in the author’s digitally recreated voice."
+    "note": "Narrated in the author’s digitally recreated voice.",
+    "length": "0:51"
   }
 }

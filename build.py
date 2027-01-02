@@ -356,6 +356,11 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         for key in ("cover", "pdf", "audio"):
             if b.meta.get(key) and not (ROOT / "static" / b.meta[key]).is_file():
                 raise ContentError(f"books: '{key}' file not found in static/: {b.meta[key]}")
+    for s_ in series_list:  # a book page's question clip must point at real files
+        for key in ("video", "poster"):
+            ref = (s_.get("question_clip") or {}).get(key)
+            if ref and not (ROOT / "static" / ref.removeprefix("/assets/")).is_file():
+                raise ContentError(f"{s_.get('slug')}: question_clip {key} not found in static/: {ref}")
     return {"posts": len(posts), "frameworks": len(frameworks), "books": len(books), "pages": len(pages), "scheduled": scheduled}
 
 

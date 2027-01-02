@@ -104,6 +104,7 @@
   "question_clip": {
     "video": "/assets/video/book-clips/series-3-question.mp4",
     "poster": "/assets/video/book-clips/series-3-question-poster.jpg",
-    "note": "Narrated in the author’s digitally recreated voice."
+    "note": "Narrated in the author’s digitally recreated voice.",
+    "length": "0:44"
   }
 }

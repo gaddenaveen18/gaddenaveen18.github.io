@@ -98,6 +98,7 @@
   "question_clip": {
     "video": "/assets/video/book-clips/the-art-of-finding-another-way-question.mp4",
     "poster": "/assets/video/book-clips/the-art-of-finding-another-way-question-poster.jpg",
-    "note": "Narrated in the author’s digitally recreated voice."
+    "note": "Narrated in the author’s digitally recreated voice.",
+    "length": "0:49"
   }
 }

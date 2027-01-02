@@ -7,7 +7,7 @@
 <section class="page-head book-page">
   <div class="wrap book-top{% if s.get('question_clip') %} has-clip{% endif %}">
     {% if s.get('question_clip') %}{% set clip = s.question_clip %}<figure class="book-clip">
-      <video controls playsinline preload="none" width="1920" height="1080" poster="{{ base }}{{ clip.poster }}" aria-label="Video: the question behind {{ s.name }}, by Naveen Gadde">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="{{ base }}{{ clip.poster }}" aria-label="The question behind {{ s.name }}, by Naveen Gadde{% if clip.get('length') %} ({{ clip.length }}){% endif %}">
         <source src="{{ base }}{{ clip.video }}" type="video/mp4">
         <img src="{{ base }}{{ s.cover }}" alt="{{ s.cover_alt }}" width="{{ s.get('cover_width', 506) }}" height="{{ s.get('cover_height', 759) }}">
       </video>

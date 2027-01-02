@@ -96,6 +96,7 @@
   "question_clip": {
     "video": "/assets/video/book-clips/series-2-question.mp4",
     "poster": "/assets/video/book-clips/series-2-question-poster.jpg",
-    "note": "Narrated in the author’s digitally recreated voice."
+    "note": "Narrated in the author’s digitally recreated voice.",
+    "length": "0:52"
   }
 }
