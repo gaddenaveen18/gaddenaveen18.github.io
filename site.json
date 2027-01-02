@@ -45,7 +45,7 @@
     "text": "Curious about an idea? Start with a free short introduction. Explore a question, and see where the conversation takes you.",
     "collection_line": "Every book in Thought Experiments with Naveen Gadde has a free summary to read.",
     "title": "the ten-minute Series 1 summary",
-    "url": "/books-audio/series-1/#summary"
+    "url": "/books-audio/series-1/read/"
   },
   "perspectives": [
     "United States",
@@ -71,10 +71,10 @@
     "until you write the rest."
   ],
   "journey_steps": [
-    {"title": "Writing", "role": "The question", "text": "Short posts that each ask one question. A three-minute read.", "url": "/ideas/#writing"},
-    {"title": "Frameworks", "role": "The shape", "text": "One picture and a few clear steps you can use at work.", "url": "/ideas/#frameworks"},
+    {"title": "Writing", "role": "The question", "text": "Short posts that each ask one question. A three-minute read.", "url": "/ideas/writing/"},
+    {"title": "Frameworks", "role": "The shape", "text": "One picture and a few clear steps you can use at work.", "url": "/ideas/frameworks/"},
     {"title": "Books", "role": "The conversation", "text": "Short books that go deeper, with space to write your own answers and a closing poem.", "url": "/books/"},
-    {"title": "Audio", "role": "The companion", "text": "Audio to listen to on a walk, a drive or a commute.", "url": "/books/#listen-free"}
+    {"title": "Audio", "role": "The companion", "text": "Audio to listen to on a walk, a drive or a commute.", "url": "/books/audiobooks/"}
   ],
   "banner_places": [
     {"name": "United States", "note": "built my career · home", "left": 22.5, "top": 58, "home": true},

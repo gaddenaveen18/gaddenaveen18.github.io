@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% from "_macros.html" import reader_invite, book_rows, music_list, who_box %}
+{% from "_macros.html" import book_rows, who_box, books_nav, next_up %}
 {% set title = "Books" %}
-{% set description = (site.book_series_name ~ ", a growing book series by " ~ site.author) if site.get('book_series_name') else ("Book series by " ~ site.author) %}{% set description = description ~ ": short thought experiments to read and to listen to." %}
+{% set description = "Thought Experiments with Naveen Gadde, a growing book series: short thought experiments to read and to listen to." %}
 {% set live = series_list|rejectattr('no_page')|list %}
 {% block content %}
 <section class="page-head">
@@ -10,90 +10,16 @@
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books</h1>
     <p class="page-sub books-sub">Short thought experiments to read and to listen to. Each book is also an audiobook, narrated in the author’s digitally recreated voice.</p>
-    <p class="books-lead">Different questions. Explore the conversation that interests you.</p>
-    <nav class="chips books-chips" aria-label="On this page">
-      <a class="chip" href="#books">Books</a>
-      {% if live|selectattr('spotify_url', 'defined')|list %}<a class="chip" href="#audio">Audiobooks</a>{% endif %}
-      <a class="chip" href="#start-free">Start free</a>
-      {% if site.get('music_poetry') %}<a class="chip" href="#poetry">Poetry</a>
-      <a class="chip" href="#music">Music</a>{% endif %}
-    </nav>
+    {{ books_nav("/books/") }}
     </div>
     {{ who_box() }}
     {% if offer %}<aside class="series-more" aria-label="{{ offer.label }}"><span class="series-more-label">{{ offer.label }}</span><p>{{ offer.text }}</p></aside>{% endif %}
   </div>
 </section>
-
-{# Every published book, standing on its piece of shelf. Only formats that exist get a link. #}
-<section class="books-featured" id="books" aria-label="The books">
+<section class="books-featured" aria-label="The books">
   <div class="wrap">
     {{ book_rows(live) }}
-    <aside class="series-more" aria-label="More books are coming"><span class="series-more-label">The story continues</span><p>More in the <em>Thought Experiments with Naveen Gadde</em> series is on the way. <strong>Bookmark this page</strong> and check back, or <a href="https://gaddenaveen.substack.com/subscribe" rel="noopener">subscribe on Substack</a> to hear when the next book arrives.</p></aside>
-  </div>
-</section>
-
-<section class="books-free" id="audio" aria-labelledby="audio-title">
-  <div class="wrap">
-    <h2 id="audio-title">Audiobooks</h2>
-    <p class="books-free-lead">Listen to the complete books on a walk, a drive or a commute.</p>
-    <ul class="start-rows">
-      {% for s in live if s.get('spotify_url') %}
-      <li class="start-row"><span class="start-name">{{ s.name }}</span>
-        <span class="start-badges"><a class="start-badge is-listen" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify<span class="visually-hidden">: {{ s.name }}</span></a></span></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-{# START FREE: every link here is a free summary, never a complete edition #}
-<section class="books-free" id="start-free" aria-labelledby="start-free-title">
-  <div class="wrap">
-    <h2 id="start-free-title">Start free</h2>
-    <p class="books-free-lead">Every book has a free summary to read. Some also have one to watch or listen to.</p>
-    <span id="read-free"></span><span id="listen-free"></span>
-    <ul class="start-rows">
-      {% for s in live if s.get('parts') %}{% set vh %}<span class="visually-hidden">: {{ s.name }}</span>{% endset %}
-      <li class="start-row"><span class="start-name">{{ s.name }}</span>
-        <span class="start-badges"><a class="start-badge is-read" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read{{ vh }}</a>
-          {% if s.get('summary_pdf') %}<a class="start-badge" href="{{ base }}/assets/{{ s.summary_pdf }}" download>PDF{{ vh }}</a>{% endif %}
-          {% if s.get('summary_youtube_url') %}<a class="start-badge is-watch" href="{{ s.summary_youtube_url }}" rel="noopener">Watch on YouTube{{ vh }}</a>{% endif %}
-          {% if s.get('summary_spotify_url') %}<a class="start-badge is-listen" href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify{{ vh }}</a>{% endif %}</span></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-{# Poetry is part of every book; music appears here only once a piece is released #}
-{% set mp = site.get('music_poetry') %}
-{% if mp %}
-<section class="books-poetry" id="poetry" aria-labelledby="books-poetry-title">
-  <div class="wrap">
-    <h2 id="books-poetry-title">Poetry</h2>
-    <p class="books-poetry-text">{{ mp.intro }}</p>
-    {% set bp = mp.get('poems', [])|selectattr('lines', 'defined')|list|last %}
-    {% if bp %}<blockquote class="books-verse"><p>{{ bp.lines|join('<br>')|safe }}</p><footer>{{ bp.source }}</footer></blockquote>{% endif %}
-    <p class="books-poetry-more"><a class="button quiet" href="{{ base }}/music-poetry/#poetry">Read the poetry</a></p>
-  </div>
-</section>
-<section class="books-poetry" id="music" aria-labelledby="books-music-title">
-  <div class="wrap">
-    <h2 id="books-music-title">Music</h2>
-    {% set ft = mp.get('featured') %}
-    <ul class="start-rows">
-      {% if ft and ft.get('audio') %}<li class="start-row"><span class="start-name">{{ ft.title }} <span class="start-sub">{{ ft.subtitle }}</span></span>
-        <span class="start-badges"><a class="start-badge is-listen" href="{{ base }}/music-poetry/#mp-featured-title">Listen<span class="visually-hidden">: {{ ft.title }}</span></a></span></li>{% endif %}
-      {% set mv = mp.get('videos') %}{% if mv and mv.get('items') %}<li class="start-row"><span class="start-name">{{ mv.heading }} <span class="start-sub">{{ mv['items']|map(attribute='label')|join(', ') }}</span></span>
-        <span class="start-badges"><a class="start-badge is-watch" href="{{ base }}/music-poetry/#mp-videos-title">Watch<span class="visually-hidden">: {{ mv.heading }}</span></a></span></li>{% endif %}
-    </ul>
-    {% for s in live if s.get('music') %}{% if loop.first %}<h3>Music from the books</h3>{% endif %}{{ music_list(s, name=true) }}{% endfor %}
-    <p class="books-poetry-more"><a class="button quiet" href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
-  </div>
-</section>
-{% endif %}
-
-<section class="books-why">
-  <div class="wrap">
-    {{ reader_invite() }}
+    {{ next_up("Read a summary in a few minutes", "/books/start/", "Every book has a free summary. The story continues, and the next book is on the way.", "Not sure where to begin?") }}
   </div>
 </section>
 {% endblock %}

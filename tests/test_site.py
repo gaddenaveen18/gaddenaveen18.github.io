@@ -59,7 +59,7 @@ def test_builds_with_no_posts(site):
     counts = build.build(copy / "_site")
     assert counts == {"posts": 0, "frameworks": _live_frameworks(copy), "books": 0, "pages": 2, "scheduled": []}
     home = (copy / "_site" / "index.html").read_text()
-    assert "journey-steps" in home and "/ideas/#frameworks" in home  # Writing, Frameworks, Books, Audio
+    assert "journey-steps" in home and "/ideas/frameworks/" in home  # Writing, Frameworks, Books, Audio
     assert "Latest frameworks" not in home
     for f in ["about/index.html", "ideas/index.html", "posts/index.html", "subscribe/index.html", "frameworks/the-question-loop/index.html",
               "404.html", "sitemap.xml", "robots.txt", ".nojekyll", "assets/css/site.css"]:
@@ -241,8 +241,8 @@ def test_held_items_are_not_downloadable(site):
 
 
 @pytest.mark.parametrize("old, to, anchor", [
-    ("posts", "/ideas/", "#writing"), ("frameworks", "/ideas/", "#frameworks"),
-    ("books-audio", "/books/", ""), ("audiobooks", "/books/", ""),
+    ("posts", "/ideas/writing/", ""), ("frameworks", "/ideas/frameworks/", ""),
+    ("books-audio", "/books/", ""), ("audiobooks", "/books/audiobooks/", ""), ("music-poetry", "/books/music/", ""),
 ])
 def test_old_list_pages_lead_to_the_new_ones(site, old, to, anchor):
     copy, build, _ = site
@@ -259,8 +259,8 @@ def test_menu_and_ideas_page(site):
     build.build(copy / "_site")
     nav = re.search(r'<nav aria-label="Main">(.*?)</nav>', (copy / "_site" / "index.html").read_text(), re.S).group(1)
     assert re.findall(r">([A-Z][a-z]+)</a>", nav) == ["About", "Ideas", "Books", "Subscribe"]
-    ideas = (copy / "_site" / "ideas" / "index.html").read_text()
-    for folder in ("posts", "frameworks"):  # every live item has its own page and a card here
+    for folder, sub in (("posts", "writing"), ("frameworks", "frameworks")):  # every live item has its own page and a card here
+        ideas = (copy / "_site" / "ideas" / sub / "index.html").read_text()
         for page in (copy / "_site" / folder).glob("*/index.html"):
             assert f'href="/{folder}/{page.parent.name}/"' in ideas
 
@@ -269,11 +269,23 @@ def test_music_shows_only_when_released(site):
     copy, build, _ = site
     out = copy / "_site"
     build.build(out)
-    assert "Music from" not in (out / "books" / "index.html").read_text() + (out / "books-audio" / "series-3" / "index.html").read_text()
+    assert "Music from" not in (out / "books" / "music" / "index.html").read_text() + (out / "books-audio" / "series-3" / "index.html").read_text()
     f = copy / "series" / "series-3.json"
     d = json.loads(f.read_text())
     d["music"] = [{"title": "Sample Song", "kind": "Poem set to music", "url": "https://example.com"}]
     f.write_text(json.dumps(d))
     build.build(out)
-    assert "Sample Song" in (out / "books" / "index.html").read_text()
+    assert "Sample Song" in (out / "books" / "music" / "index.html").read_text()
     assert "Sample Song" in (out / "books-audio" / "series-3" / "index.html").read_text()
+
+
+def test_each_summary_part_leads_to_the_next(site):
+    copy, build, _ = site
+    out = copy / "_site"
+    build.build(out)
+    for f in (copy / "series").glob("*.json"):
+        s = json.loads(f.read_text())
+        root = f"/books-audio/{s['slug']}/read/"
+        steps = [""] + [f"{p['n']}/" for p in s["parts"]] + ["end/"]
+        for here, there in zip(steps, steps[1:]):
+            assert f'href="{root}{there}"' in (out / (root + here).strip("/") / "index.html").read_text()

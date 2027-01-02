@@ -1,81 +1,24 @@
 {% extends "base.html" %}
-{% from "_macros.html" import subscribe_box %}
+{% from "_macros.html" import about_nav, next_up %}
 {% set title = item.title %}
 {% set description = item.excerpt %}
 {% block content %}
 <article class="article">
   {% set is_about = path.startswith('/about') %}
-  <header class="wrap narrow article-head{% if is_about and site.get('photo') and site.get('about_photo', true) %} about-head{% endif %}">
+  {% if is_about %}<div class="page-head">{% endif %}<header class="wrap{{ '' if is_about else ' narrow article-head' }}{% if is_about and site.get('photo') and site.get('about_photo', true) %} about-head{% endif %}">
     {% if is_about and site.get('photo') and site.get('about_photo', true) %}<img class="about-photo" src="{{ base }}/assets/{{ site.photo }}" alt="Photo of {{ site.author }}" width="320" height="320">{% endif %}
     <div>
-      {% if path.startswith('/music-poetry') %}<p class="series-kicker"><a href="{{ base }}/books/">Books</a> · Music &amp; Poetry</p>{% endif %}
       <h1>{{ item.title }}</h1>
+      {% if is_about %}{{ about_nav('/about/') }}{% endif %}
       {% if is_about and site.get('motto') and not site.get('about_poem') %}<p class="fw-tagline">{{ site.motto }}</p>{% endif %}
     </div>
-  </header>
-  <div class="wrap narrow prose">
+  </header>{% if is_about %}</div>{% endif %}
+  <div class="wrap {{ 'narrow-left' if is_about else 'narrow' }} prose">
     {% if is_about and site.get('about_bio') %}
       {% for stanza in site.get('about_story', []) %}<p class="about-story">{% for line in stanza %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endfor %}
-      {% if site.get('intro_verse') %}<h2>Where I see from</h2>
-      <p class="intro-verse about-verse">{% for line in site.intro_verse %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% endif %}
-      <h2>About the books</h2>
-      {% for para in site.about_bio %}<p class="about-lede">{{ para }}</p>{% endfor %}
-      {% set journey = site.get('journey_image') %}
-      {% if journey and site.get('journey_on_about') %}
-      <figure class="about-journey">
-        <picture>
-          {% if journey.get('mobile') %}<source media="(max-width: 700px)" srcset="{{ base }}/assets/{{ journey.mobile_small }} 800w, {{ base }}/assets/{{ journey.mobile }} {{ journey.mobile_w }}w" sizes="100vw" width="{{ journey.mobile_w }}" height="{{ journey.mobile_h }}">{% endif %}
-          <img src="{{ base }}/assets/{{ journey.src_md }}" srcset="{{ base }}/assets/{{ journey.src_small }} 1000w, {{ base }}/assets/{{ journey.src_md }} 1600w, {{ base }}/assets/{{ journey.src }} {{ journey.w }}w" sizes="(max-width: 1000px) 94vw, 60rem" width="{{ journey.w }}" height="{{ journey.h }}" alt="{{ journey.alt }}" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      {% endif %}
-      {% if site.get('about_poem') %}<p class="about-poem">{% for line in site.about_poem %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
-      <h2>Poetry and people</h2>
-    {% elif path.startswith('/music-poetry') and site.get('music_poetry') %}
-      {% set mp = site.music_poetry %}
-      <p class="about-lede">{{ mp.intro }}</p>
-      {% if mp.get('featured') %}{% set ft = mp.featured %}
-      <section class="mp-featured" aria-labelledby="mp-featured-title">
-        <p class="mp-featured-kicker">{{ ft.kicker }}</p>
-        <h2 class="mp-featured-title" id="mp-featured-title">{{ ft.title }}</h2>
-        <p class="mp-featured-sub">{{ ft.subtitle }}</p>
-        {% for t in ft.text %}<p class="mp-featured-text">{{ t }}</p>{% endfor %}
-        {% if ft.get('audio') %}<audio controls preload="metadata" src="{{ base }}/assets/{{ ft.audio }}" aria-label="{{ ft.get('audio_label', ft.title) }}"><a href="{{ base }}/assets/{{ ft.audio }}">Listen to {{ ft.title }}</a></audio>{% if ft.get('audio_note') %}<p class="mp-featured-note">{{ ft.audio_note }}</p>{% endif %}{% else %}<p class="mp-featured-status">{{ ft.status }}</p>{% endif %}
-      </section>
-      {% endif %}
-      {% if mp.get('videos') %}{% set nv = mp.videos %}
-      <section class="mp-videos" aria-labelledby="mp-videos-title">
-        <h2 class="mp-heading" id="mp-videos-title">{{ nv.heading }}</h2>
-        {% if nv.get('text') %}<p class="mp-videos-text">{{ nv.text }}</p>{% endif %}
-        {% for v in nv['items'] %}
-        <figure class="mp-video">
-          <figcaption class="mp-video-label">{{ v.label }}{% if v.get('native') %} <span lang="{{ v.lang }}">· {{ v.native }}</span>{% endif %}</figcaption>
-          <video controls playsinline preload="none" width="1280" height="720" poster="{{ base }}/assets/{{ v.poster }}" aria-label="{{ nv.heading }} greeting in {{ v.label }} ({{ v.length }})">
-            <source src="{{ base }}/assets/{{ v.src }}" type="video/mp4">
-            <a href="{{ base }}/assets/{{ v.src }}">Watch the {{ v.label }} greeting</a>
-          </video>
-          {% if nv.get('note') %}<p class="mp-featured-note">{{ nv.note }}</p>{% endif %}
-        </figure>
-        {% endfor %}
-      </section>
-      {% endif %}
-      <h2 class="mp-heading" id="poetry">Poetry</h2>
-      {% for poem in mp.poems %}{% set lines = site.get(poem.use) if poem.get('use') else poem.lines %}
-      <figure class="mp-poem">
-        <p class="about-verse mp-lines">{% for line in lines %}<span class="vl">{{ line }}</span>{% endfor %}</p>
-        {% if poem.get('source') %}<figcaption class="mp-source">{{ poem.source }}</figcaption>{% endif %}
-      </figure>
-      {% endfor %}
-      <h2 class="mp-heading" id="music">{{ mp.music_heading }}</h2>
-      <p class="about-lede">{{ mp.music_text }}</p>
-      {% if site.get('substack_url') %}<p class="mp-follow"><a class="button quiet" href="{{ site.substack_url }}/subscribe" rel="noopener">Subscribe on Substack</a> <span class="mp-follow-note">{{ mp.get('follow_note', 'for updates when new pieces are released.') }}</span></p>{% endif %}
+      {{ next_up("My journey", "/about/journey/", "India, where I began. Scotland, where I learned. The United States, where I built a career and a home.") }}
     {% elif is_about and site.get('short_bio') %}<p class="about-lede">{{ site.short_bio }}</p>{% endif %}
-    {{ item.body_html|safe }}
+    {% if not (is_about and site.get('about_bio')) %}{{ item.body_html|safe }}{% endif %}
   </div>
-  {% if is_about %}
-  <div class="wrap narrow article-foot">
-    {{ subscribe_box(tag="h2") }}
-  </div>
-  {% endif %}
 </article>
 {% endblock %}

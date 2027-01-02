@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import books_nav, next_up %}
+{% set title = "Start free" %}
+{% set description = "Free summaries of every book in Thought Experiments with Naveen Gadde." %}
+{% block content %}
+<section class="page-head"><div class="wrap"><p class="series-kicker"><a href="{{ base }}/books/">Books</a></p><h1>Start free</h1><p class="page-sub">Every book has a free summary to read. Some also have one to watch or listen to.</p>{{ books_nav(path) }}</div></section>
+<section class="sub-body"><div class="wrap">
+<ul class="start-rows">
+  {% for s in series_list if s.get('parts') %}
+  <li class="start-row"><span class="start-name"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a><span class="start-q">{{ s.question }}</span></span>
+    <span class="start-badges"><a class="start-badge is-read" href="{{ base }}/books-audio/{{ s.slug }}/read/">Read<span class="visually-hidden">: {{ s.name }}</span></a>
+      {% if s.get('summary_pdf') %}<a class="start-badge" href="{{ base }}/assets/{{ s.summary_pdf }}" download>PDF<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+      {% if s.get('summary_youtube_url') %}<a class="start-badge is-watch" href="{{ s.summary_youtube_url }}" rel="noopener">YouTube<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}
+      {% if s.get('summary_spotify_url') %}<a class="start-badge is-listen" href="{{ s.summary_spotify_url }}" rel="noopener">Spotify<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
+  {% endfor %}
+</ul>
+{{ next_up("Some ideas only land when they’re felt", "/books/poetry/", "A few short poems from the books.") }}
+</div></section>
+{% endblock %}

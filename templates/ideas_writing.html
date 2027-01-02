@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, ideas_nav, next_up %}
+{% set title = "Writing" %}
+{% set description = "Writing and frameworks by Naveen Gadde: thought experiments that each ask one question, and simple models for leadership, AI and reliability." %}
+{% block content %}
+<div data-ideas data-page-size="6">
+<section class="page-head"><div class="wrap"><p class="series-kicker"><a href="{{ base }}/ideas/">Ideas</a></p><h1>Writing</h1><p class="page-sub">Each post asks one question to get you thinking. A three-minute read.</p>{{ ideas_nav(path) }}</div></section>
+<section class="sub-body ideas-section compact-cards"><div class="wrap">
+  <ul class="cards">{% for i in posts %}{{ card(i, eager=loop.index <= 3, level=2) }}{% endfor %}</ul>
+  <p class="cards-more" hidden><button type="button" class="button quiet">Show more</button></p>
+  {{ next_up("See an idea take shape", "/ideas/frameworks/", "One picture and a few clear steps you can use.") }}
+</div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/assets/js/ideas.js?v={{ asset_version }}" defer></script>{% endblock %}

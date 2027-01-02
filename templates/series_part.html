@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import next_up, reader_invite %}
+{% set book = "/books-audio/" ~ s.slug ~ "/" %}
+{% set total = s.parts|length %}
+{% set title = ("Part " ~ p.n ~ ": " ~ p.title if p else (s.thread_title if end else "Before you begin")) ~ " | " ~ s.name %}
+{% set description = (p.get('experiment') or p.get('carry')) if p else s.blurb %}
+{% block content %}
+<article class="article reader">
+  <header class="wrap narrow article-head">
+    <p class="series-kicker"><a href="{{ base }}{{ book }}">{{ s.name }}</a>{% if p %} · Part {{ p.n }} of {{ total }}{% endif %}</p>
+    <div class="reader-bar" aria-hidden="true">{% for q in s.parts %}<span{% if end or (p and q.n <= p.n) %} class="on"{% endif %}></span>{% endfor %}</div>
+    <h1>{% if p %}{{ p.title }}{% elif end %}{{ s.thread_title }}{% else %}Before you begin{% endif %}</h1>
+  </header>
+  <div class="wrap narrow prose">
+  {% if p %}
+    {% if p.get('text') %}
+    {% for t in p.text %}<p>{{ t }}</p>{% endfor %}
+    <p class="part-label">Carry this question</p>
+    <p class="part-turn">{{ p.carry }}</p>
+    {% else %}
+    <p class="part-experiment">{{ p.experiment }}</p>
+    <p>{{ p.idea }}</p>
+    {% if p.get('flow') %}<p class="part-flow">{{ p.flow }}</p>{% endif %}
+    {% if p.get('note') %}<p class="part-label">{{ p.note_label }}</p>
+    <p>{{ p.note }}</p>{% endif %}
+    <p class="part-line">{{ p.line }}</p>
+    <p class="part-label">Your turn</p>
+    <p class="part-turn">{{ p.turn }}</p>
+    <p class="part-closing">{{ p.closing }}</p>
+    {% endif %}
+    {% if p.get('post') %}<p class="part-post"><a href="{{ base }}/posts/{{ p.post }}/">Read the post for this part <span aria-hidden="true">→</span></a></p>{% endif %}
+    {% if nxt %}{{ next_up(nxt.title, book ~ "read/" ~ nxt.n ~ "/", nxt.get('experiment', ''), "Next · Part " ~ nxt.n) }}{% else %}{{ next_up(s.thread_title, book ~ "read/end/", "", "Last page") }}{% endif %}
+  {% elif end %}
+    {% for t in s.thread %}<p>{{ t }}</p>{% endfor %}
+    {% if s.get('key_ideas') %}<ol class="key-ideas">{% for k in s.key_ideas %}<li>{{ k }}</li>{% endfor %}</ol>{% endif %}
+    <p class="part-closing">{{ s.thread_close }}</p>
+    {% for c in s.get('closing_lines', []) %}<p>{{ c }}</p>{% endfor %}
+    {{ reader_invite() }}
+    <div class="get-full">
+      <h2>Continue with the full book</h2>
+      <p>You have read the question behind each part. The full edition adds {{ s.get('full_edition', 'seven short chapters for every part, the diagrams, a closing poem and “Your Turn” pages for your own answers') }}.</p>
+      <p class="series-actions">{% if s.get('kindle_url') %}<a class="button rd-o" href="{{ s.kindle_url }}" rel="noopener">Read on Kindle</a>{% endif %}{% if s.get('spotify_url') %}<a class="button ls-o" href="{{ s.spotify_url }}" rel="noopener">Listen on Spotify</a>{% endif %}</p>
+    </div>
+    {% if s.get('framework') %}{{ next_up(s.framework.title, s.framework.url, s.framework.meta.card_summary, "Use it: the framework from this book") }}{% endif %}
+    {% if s.get('audio_note') %}<p class="series-note">{{ s.audio_note }}</p>{% endif %}
+  {% else %}
+    {% for t in s.intro %}<p>{{ t }}</p>{% endfor %}
+    {% if s.get('intro_ways') %}<p class="part-label">{{ s.intro_ways_label }}</p><ul class="key-ideas">{% for w in s.intro_ways %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
+    {% set f = s.parts[0] %}{{ next_up(f.title, book ~ "read/" ~ f.n ~ "/", f.get('experiment', ''), "Begin · Part " ~ f.n) }}
+  {% endif %}
+  </div>
+</article>
+{% endblock %}

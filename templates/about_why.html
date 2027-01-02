@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import about_nav, next_up %}
+{% set title = "Why I write" %}
+{% set description = "Why Naveen Gadde writes thought experiments, poetry and short books." %}
+{% block content %}
+<section class="page-head"><div class="wrap"><p class="series-kicker"><a href="{{ base }}/about/">About</a></p><h1>Why I write</h1>{{ about_nav(path) }}</div></section>
+<section class="sub-body"><div class="wrap narrow-left prose">
+{% for para in site.about_bio %}<p>{{ para }}</p>{% endfor %}
+<p class="about-poem">{% for line in site.about_poem %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+{{ item.body_html|safe }}
+{{ next_up("Open the bookshelf", "/books/", "Pick the question that interests you.") }}
+</div></section>
+{% endblock %}

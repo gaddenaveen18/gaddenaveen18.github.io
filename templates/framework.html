@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import question_loop, card, topic_style, share_bar, subscribe_box %}
+{% from "_macros.html" import question_loop, card, topic_style, share_bar, next_up, subscribe_line %}
 {% set title = item.title %}
 {% set description = item.excerpt %}
 {% set og_image = item.meta.get('image') %}
@@ -9,7 +9,7 @@
 {% set topic = item.meta.get('topic') %}
 <article class="article fw-page"{{ topic_style(topic) }}>
   <header class="wrap narrow article-head">
-    <p class="series-kicker"><a href="{{ base }}/ideas/#frameworks">Framework</a>{% if topic %} · <span class="topic-text">{{ topic }}</span>{% endif %}</p>
+    <p class="series-kicker"><a href="{{ base }}/ideas/frameworks/">Framework</a>{% if topic %} · <span class="topic-text">{{ topic }}</span>{% endif %}</p>
     <h1>{{ item.title }}</h1>
     {% if item.meta.get('tagline') %}<p class="fw-tagline">{{ item.meta.tagline }}</p>{% endif %}
     {% if item.meta.get('from_book') %}
@@ -35,14 +35,8 @@
   </div>
   <div class="wrap narrow article-foot">
     {{ share_bar(item) }}
-    {{ subscribe_box("Get the next framework in your inbox") }}
+    {% if item.meta.get('next') %}{{ next_up(item.meta.next.title, item.meta.next.url, item.meta.next.meta.get('card_summary') or item.meta.next.excerpt, "Next framework") }}{% endif %}
+    {{ subscribe_line("The next framework, by email.") }}
   </div>
-  {% if item.meta.get('next') %}
-  <aside class="wrap fw-next">
-    <h2 class="section-title">Up next</h2>
-    <ul class="cards cards-single">{{ card(item.meta.next) }}</ul>
-    <p class="more"><a href="{{ base }}/ideas/#frameworks">All frameworks</a></p>
-  </aside>
-  {% endif %}
 </article>
 {% endblock %}

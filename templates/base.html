@@ -45,9 +45,9 @@
         <span class="brand-text"><span class="brand-name">{{ site.title }}</span>{% if site.get('motto') and site.get('show_motto_in_header') %}<span class="brand-motto">{{ site.motto }}</span>{% endif %}</span>
       </a>
       <nav aria-label="Main">
-        <a href="{{ base }}/about/" {% if path.startswith('/about') %}aria-current="page"{% endif %}>About</a>
+        <a href="{{ base }}/about/" {% if path.startswith('/about') %}aria-current="{{ 'page' if path == '/about/' else 'true' }}"{% endif %}>About</a>
         <a href="{{ base }}/ideas/" {% if path.startswith(('/ideas', '/posts', '/frameworks')) %}aria-current="{{ 'page' if path == '/ideas/' else 'true' }}"{% endif %}>Ideas</a>
-        {% if nav_series or nav_books %}<a href="{{ base }}/books/" {% if path.startswith(('/books', '/music-poetry')) %}aria-current="{{ 'page' if path == '/books/' else 'true' }}"{% endif %}>Books</a>{% endif %}
+        {% if nav_series or nav_books %}<a href="{{ base }}/books/" {% if path.startswith('/books') %}aria-current="{{ 'page' if path == '/books/' else 'true' }}"{% endif %}>Books</a>{% endif %}
         {% if not site.get('hide_substack_link') %}<a class="nav-subscribe" href="{{ base }}/subscribe/" {% if path.startswith('/subscribe') %}aria-current="page"{% endif %}>Subscribe</a>{% endif %}
         <a class="nav-search" href="{{ base }}/search/" aria-label="Search" title="Search" {% if path.startswith('/search') %}aria-current="page"{% endif %}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
       </nav>
@@ -80,7 +80,7 @@
         {% if site.get('facebook_url') %}<a href="{{ site.facebook_url }}" rel="me noopener">Facebook</a>{% endif %}
       </span>
     </div>
-    {% if nav_topics|length > 1 %}<nav class="wrap colophon-topics" aria-label="Topics"><span class="colophon-topics-label">Browse by topic:</span>{% for t in nav_topics %}<a href="{{ base }}/ideas/#{{ t|slug }}">{{ t }}</a>{% endfor %}</nav>{% endif %}
+    {% if nav_topics|length > 1 %}<nav class="wrap colophon-topics" aria-label="Topics"><span class="colophon-topics-label">Browse by topic:</span>{% for t in nav_topics %}<a href="{{ base }}/ideas/frameworks/#{{ t|slug }}">{{ t }}</a>{% endfor %}</nav>{% endif %}
     {% if not site.goatcounter %}<p class="wrap colophon-note">This site does not use analytics, advertising cookies or tracking scripts. If you subscribe or follow a link to Substack, LinkedIn, Spotify or another site, that site's own privacy practices apply.</p>{% endif %}
   </footer>
   {% block scripts %}{% endblock %}

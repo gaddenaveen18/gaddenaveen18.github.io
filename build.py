@@ -271,13 +271,18 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(env.get_template(template).render(path=rel, **ctx), encoding="utf-8")
 
+    book_sections = (["audiobooks", "start"] + (["poetry", "music"] if cfg.get("music_poetry") else [])) if series_list else []
+    about_sections = bool(cfg.get("about_bio") and cfg.get("journey_image"))
+
     write("/", "home.html", posts=posts, frameworks=frameworks, books=books, series_list=series_list,
           writing_start=writing_start)
-    # Writing and frameworks share one page; the old list pages lead to it
+    # One short page for ideas, with writing and frameworks as sub-pages
     write("/ideas/", "ideas.html", posts=posts, frameworks=frameworks, topics=fw_topics,
           writing_start=writing_start, page_size=cfg.get("cards_per_page", 12))
-    write("/posts/", "redirect.html", to="/ideas/", anchor="#writing", to_title="Ideas")
-    write("/frameworks/", "redirect.html", to="/ideas/", anchor="#frameworks", to_title="Ideas")
+    write("/ideas/writing/", "ideas_writing.html", posts=posts)
+    write("/ideas/frameworks/", "ideas_frameworks.html", frameworks=frameworks, topics=fw_topics)
+    write("/posts/", "redirect.html", to="/ideas/writing/", to_title="Writing")
+    write("/frameworks/", "redirect.html", to="/ideas/frameworks/", to_title="Frameworks")
     write("/subscribe/", "subscribe.html")
     for p in posts:
         write(p.url, "post.html", item=p)
@@ -287,9 +292,18 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
         write("/books/", "series_index.html", series_list=series_list)
         for s in series_list:
             write(f"/books-audio/{s['slug']}/", "series.html", s=s, series_list=series_list)
+            parts = s.get("parts", [])  # the summary: one short page per part, each leading to the next
+            if parts:
+                write(f"/books-audio/{s['slug']}/read/", "series_part.html", s=s, p=None, nxt=None, end=False)
+                for i, p in enumerate(parts):
+                    write(f"/books-audio/{s['slug']}/read/{p['n']}/", "series_part.html", s=s, p=p, end=False,
+                          nxt=parts[i + 1] if i + 1 < len(parts) else None)
+                write(f"/books-audio/{s['slug']}/read/end/", "series_part.html", s=s, p=None, nxt=None, end=True)
+        for name in book_sections:
+            write(f"/books/{name}/", f"books_{name.replace('audiobooks', 'audio')}.html", series_list=[s for s in series_list if not s.get("no_page")])
         # the old list addresses lead to /books/; each series keeps its own /books-audio/ address
         write("/books-audio/", "redirect.html", to="/books/", to_title="Books")
-        write("/audiobooks/", "redirect.html", to="/books/", to_title="Books")
+        write("/audiobooks/", "redirect.html", to="/books/audiobooks/", to_title="Audiobooks")
     elif books:
         write("/books/", "books.html", books=books)
     elif cfg.get("books_coming_soon"):
@@ -303,14 +317,22 @@ def build(out: Path = OUT, today: date | None = None) -> dict:
     for b in books:
         write(b.url, "book.html", item=b)
     for pg in pages:
+        if pg.slug == "music-poetry" and "music" in book_sections:
+            write(pg.url, "redirect.html", to="/books/music/", to_title="Music")
+            continue
         write(pg.url, "page.html", item=pg)
+        if pg.slug == "about" and about_sections:
+            write("/about/journey/", "about_journey.html")
+            write("/about/why-i-write/", "about_why.html", item=pg)
     write("/search/", "search.html")
     index = [{"kind": kind, "title": i.title, "url": base + i.url, "topic": i.meta.get("topic", ""), "summary": i.excerpt}
              for kind, group in (("Framework", frameworks), ("Book", books), ("Post", posts)) for i in group]
     index += [{"kind": "Series", "title": s['name'], "url": f"{base}/books-audio/{s['slug']}/", "topic": "", "summary": s["blurb"]} for s in series_list]
     (out / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     write("404.html", "404.html")
-    write("sitemap.xml", "sitemap.xml", urls=["/", "/ideas/", "/subscribe/"] + (["/books/"] + [f"/books-audio/{s['slug']}/" for s in series_list] if series_list else []) + (["/books/"] if not series_list and (books or cfg.get("books_coming_soon")) else []) + (["/audiobooks/"] if not series_list and (audiobook_catalog.get("series") or cfg.get("audiobooks_coming_soon")) else []) + [i.url for i in posts + frameworks + books + pages],
+    write("sitemap.xml", "sitemap.xml", urls=["/", "/ideas/", "/ideas/writing/", "/ideas/frameworks/", "/subscribe/"] + (["/about/journey/", "/about/why-i-write/"] if about_sections else []) + [f"/books/{n}/" for n in book_sections]
+          + [f"/books-audio/{s['slug']}/read/{r}" for s in series_list if s.get("parts") for r in ["", *(f"{p['n']}/" for p in s["parts"]), "end/"]]
+          + (["/books/"] + [f"/books-audio/{s['slug']}/" for s in series_list] if series_list else []) + (["/books/"] if not series_list and (books or cfg.get("books_coming_soon")) else []) + (["/audiobooks/"] if not series_list and (audiobook_catalog.get("series") or cfg.get("audiobooks_coming_soon")) else []) + [i.url for i in posts + frameworks + books + pages if not (i.slug == "music-poetry" and book_sections)],
           lastmod={i.url: i.date.isoformat() for i in posts + frameworks + books if i.date})
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
@@ -363,6 +385,9 @@ def shape_framework(f):
         inner = m.group(2).replace("<ul>", "<ol>").replace("</ul>", "</ol>")
         return f'<section class="try-box"><h2>{m.group(1)}</h2>{inner}</section>'
     body = re.sub(r"<h2>(Try it (?:with your team|yourself))</h2>(.+?)(?=<h2>|$)", team, body, flags=re.S)
+    # the steps open one at a time, so the page starts with the picture and the idea
+    body = re.sub(r'<section class="try-box"><h2>(.+?)</h2>(.+?)</section>', r'<details class="fold"><summary>\1</summary><div class="try-box">\2</div></details>', body, flags=re.S)
+    body = re.sub(r'<h2>(.+?)</h2>(.+?)(?=<h2>|<aside class="key-box">|<details|$)', r'<details class="fold"><summary>\1</summary>\2</details>', body, flags=re.S)
     f.body_html = body
 
 

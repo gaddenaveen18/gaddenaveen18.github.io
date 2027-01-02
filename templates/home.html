@@ -26,7 +26,7 @@
       <h2 class="home-music-title" id="home-music-title">{{ home_music.title }}</h2>
       <p class="home-music-sub">{{ home_music.subtitle }}</p>
       <audio controls preload="none" src="{{ base }}/assets/{{ home_music.audio }}" aria-label="{{ home_music.get('audio_label', home_music.title) }}"></audio>
-      <p class="home-music-note">{{ home_music.get('audio_note', '') }} <a href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
+      <p class="home-music-note">{{ home_music.get('audio_note', '') }} <a href="{{ base }}/books/music/">More music</a></p>
     </div>
   </div></div>
 </section>
@@ -62,7 +62,7 @@
       {% set ht = site.get('home_thought') %}
       {% if ht and not site.get('hero_portrait') %}{{ thought(ht) }}{% endif %}
       {% if not sh and not site.get('photo') %}<p class="intro-links">
-        {% if frameworks %}<a class="button" href="{{ base }}/ideas/#frameworks">Explore the frameworks</a>{% else %}<a class="button" href="{{ base }}/ideas/">Read the Thought Experiments</a>{% endif %}
+        {% if frameworks %}<a class="button" href="{{ base }}/ideas/frameworks/">Explore the frameworks</a>{% else %}<a class="button" href="{{ base }}/ideas/">Read the Thought Experiments</a>{% endif %}
       </p>{% endif %}
       {% if sh and not site.get('photo') %}<p class="start-here">{{ sh.text }} <a href="{{ base }}{{ sh.url }}">{{ sh.title }}</a> <span aria-hidden="true">→</span></p>{% endif %}
     </div>
@@ -155,46 +155,8 @@
     <h2 class="home-title" id="home-books-title">Books</h2>
     <p class="home-sub">{{ site.book_series_name }}</p>
     {{ book_shelf(live) }}
-    <p class="home-more"><a class="button" href="{{ base }}/books/">Explore the Books</a></p>
+    <p class="home-more"><a class="button rd" href="{{ base }}/books-audio/{{ live[1].slug if live|length > 1 else live[0].slug }}/read/">Read Free</a> <a class="button quiet" href="{{ base }}/books/">Explore the Books</a></p>
   </div>
-</section>
-{% endif %}
-
-{% set sh = site.get('start_here') %}
-{% if sh and live %}
-<section class="home-section" aria-labelledby="start-free-heading">
-  <div class="wrap">
-    <div class="start-free">
-      <h2 class="start-free-heading" id="start-free-heading">{{ sh.heading }}</h2>
-      <p class="start-free-text">{{ sh.text }}</p>
-      <p class="start-free-actions">
-        <a class="button rd" href="{{ base }}{{ sh.url }}">Read Free</a>
-        <a class="start-free-alt" href="{{ base }}/books/#start-free">Or choose another book to read, watch or listen to</a>
-      </p>
-      {% if sh.get('collection_line') %}<p class="start-free-note">{{ sh.collection_line }}</p>{% endif %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{% if posts or frameworks %}
-<section class="home-section compact-cards" aria-labelledby="home-ideas-title">
-  <div class="wrap">
-    <h2 class="home-title" id="home-ideas-title">Ideas</h2>
-    <p class="home-sub">{{ site.ideas_intro }}</p>
-    <ul class="cards">
-      {% if writing_start and posts and writing_start[0].post.slug != posts[0].slug %}{{ card(writing_start[0].post, kicker='Writing · Start here', level=3) }}{% endif %}
-      {% if posts %}{{ card(posts[0], kicker='Writing · Latest', level=3) }}{% endif %}
-      {% if frameworks %}{{ card(frameworks[0], kicker='Framework · Latest', level=3) }}{% endif %}
-    </ul>
-    <p class="home-more"><a class="button quiet" href="{{ base }}/ideas/">Explore all Ideas</a></p>
-  </div>
-</section>
-{% endif %}
-
-{% if site.get('about_poem') %}
-<section class="home-section home-about" aria-label="The idea behind this site">
-  <div class="wrap"><p class="home-poem-lines">{% for l in site.about_poem %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p></div>
 </section>
 {% endif %}
 

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, ideas_nav, next_up %}
+{% set title = "Frameworks" %}
+{% set description = "Writing and frameworks by Naveen Gadde: thought experiments that each ask one question, and simple models for leadership, AI and reliability." %}
+{% block content %}
+<div data-ideas data-page-size="6">
+<section class="page-head"><div class="wrap"><p class="series-kicker"><a href="{{ base }}/ideas/">Ideas</a></p><h1>Frameworks</h1><p class="page-sub">One picture and a few clear steps you can use.</p>{{ ideas_nav(path) }}
+{% if topics|length > 1 %}<div class="chips topic-chips" role="group" aria-label="Filter frameworks by topic" hidden>
+  <button type="button" class="chip" aria-pressed="true" data-topic="">All topics</button>
+  {% for t in topics %}<button type="button" class="chip" aria-pressed="false" data-topic="{{ t }}" data-slug="{{ t|slug }}"{% if topic_colors.get(t) %} style="--t: {{ topic_colors[t] }}"{% endif %}>{{ t }}</button>{% endfor %}
+</div>{% endif %}</div></section>
+<section class="sub-body ideas-section compact-cards"><div class="wrap">
+  <ul class="cards">{% for i in frameworks %}{{ card(i, eager=loop.index <= 3, level=2) }}{% endfor %}</ul>
+  <p class="cards-more" hidden><button type="button" class="button quiet">Show more</button></p>
+  {{ next_up("Take the conversation deeper", "/books/", "Open the bookshelf.") }}
+</div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/assets/js/ideas.js?v={{ asset_version }}" defer></script>{% endblock %}

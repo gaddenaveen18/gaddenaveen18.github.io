@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import books_nav, next_up %}
+{% set title = "Poetry" %}
+{% set description = "Short poems by Naveen Gadde from his books and writing." %}
+{% set mp = site.music_poetry %}
+{% block content %}
+<section class="page-head"><div class="wrap"><p class="series-kicker"><a href="{{ base }}/books/">Books</a></p><h1>Poetry</h1><p class="page-sub">{{ mp.intro.split(" Now, I")[0] }}</p>{{ books_nav(path) }}</div></section>
+<section class="sub-body"><div class="wrap">
+<div class="verse-grid">
+  {% for poem in mp.poems %}{% set lines = site.get(poem.use) if poem.get('use') else poem.lines %}
+  <figure class="verse-card"><p>{% for line in lines %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% if poem.get('source') %}<figcaption>{{ poem.source }}</figcaption>{% endif %}</figure>
+  {% endfor %}
+</div>
+{{ next_up("Hear the words as music", "/books/music/", mp.get('featured', {}).get('title', '') ~ ", and New Year greetings in three languages." if mp.get('videos') else "") }}
+</div></section>
+{% endblock %}

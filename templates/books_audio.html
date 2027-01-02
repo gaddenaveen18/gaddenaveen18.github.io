@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import books_nav, next_up %}
+{% set title = "Audiobooks" %}
+{% set description = "Audiobooks of Thought Experiments with Naveen Gadde, on Spotify." %}
+{% block content %}
+<section class="page-head"><div class="wrap"><p class="series-kicker"><a href="{{ base }}/books/">Books</a></p><h1>Audiobooks</h1><p class="page-sub">Listen to the complete books on a walk, a drive or a commute. Narrated in the author’s digitally recreated voice.</p>{{ books_nav(path) }}</div></section>
+<section class="sub-body"><div class="wrap">
+<ul class="start-rows">
+  {% for s in series_list if s.get('spotify_url') %}
+  <li class="start-row"><span class="start-name"><a href="{{ base }}/books-audio/{{ s.slug }}/">{{ s.name }}</a><span class="start-q">{{ s.question }}</span></span>
+    <span class="start-badges"><a class="start-badge is-listen" href="{{ s.spotify_url }}" rel="noopener">Listen on Spotify<span class="visually-hidden">: {{ s.name }}</span></a></span></li>
+  {% endfor %}
+</ul>
+{{ next_up("Try a summary first", "/books/start/", "Read, watch or listen before you choose.") }}
+</div></section>
+{% endblock %}

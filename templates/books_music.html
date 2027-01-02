@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import books_nav, next_up, music_list %}
+{% set title = "Music" %}
+{% set description = "Music by Naveen Gadde: poems and reflections set to music." %}
+{% set mp = site.music_poetry %}
+{% block content %}
+<section class="page-head"><div class="wrap"><p class="series-kicker"><a href="{{ base }}/books/">Books</a></p><h1>Music</h1><p class="page-sub">{{ mp.music_text }}</p>{{ books_nav(path) }}</div></section>
+<section class="sub-body"><div class="wrap">
+{% set ft = mp.get('featured') %}
+{% if ft and ft.get('audio') %}
+<section class="mp-featured music-feature" aria-labelledby="mp-featured-title">
+  <h2 class="mp-featured-title" id="mp-featured-title">{{ ft.title }}</h2>
+  <p class="mp-featured-sub">{{ ft.subtitle }}</p>
+  <audio controls preload="none" src="{{ base }}/assets/{{ ft.audio }}" aria-label="{{ ft.get('audio_label', ft.title) }}"></audio>
+  {% if ft.get('audio_note') %}<p class="mp-featured-note">{{ ft.audio_note }}</p>{% endif %}
+</section>
+{% endif %}
+{% if mp.get('videos') %}{% set nv = mp.videos %}
+<h2 class="doors-title" id="mp-videos-title">{{ nv.heading }}</h2>
+{% if nv.get('text') %}<p class="books-free-lead">{{ nv.text }}</p>{% endif %}
+<div class="video-grid">
+  {% for v in nv['items'] %}
+  <figure class="mp-video"><video controls playsinline preload="none" width="1280" height="720" poster="{{ base }}/assets/{{ v.poster }}" aria-label="{{ nv.heading }} greeting in {{ v.label }} ({{ v.length }})"><source src="{{ base }}/assets/{{ v.src }}" type="video/mp4"></video>
+    <figcaption class="mp-video-label">{{ v.label }}{% if v.get('native') %} <span lang="{{ v.lang }}">· {{ v.native }}</span>{% endif %}</figcaption></figure>
+  {% endfor %}
+</div>
+{% if nv.get('note') %}<p class="mp-featured-note">{{ nv.note }}</p>{% endif %}
+{% endif %}
+{% for s in series_list if s.get('music') and not s.get('no_page') %}{% if loop.first %}<h2 class="doors-title">Music from the books</h2>{% endif %}{{ music_list(s, name=true) }}{% endfor %}
+{{ next_up("Go back to the books", "/books/", "Pick the question that interests you.") }}
+</div></section>
+{% endblock %}
