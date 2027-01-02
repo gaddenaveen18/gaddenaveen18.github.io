@@ -168,8 +168,8 @@
       <h2 class="start-free-heading" id="start-free-heading">{{ sh.heading }}</h2>
       <p class="start-free-text">{{ sh.text }}</p>
       <p class="start-free-actions">
-        <a class="button rd" href="{{ base }}/books/#read-free">Read Free</a>
-        <a class="button ls" href="{{ base }}/books/#listen-free">Listen Free</a>
+        <a class="button rd" href="{{ base }}{{ sh.url }}">Read Free</a>
+        <a class="start-free-alt" href="{{ base }}/books/#start-free">Or choose another book to read, watch or listen to</a>
       </p>
       {% if sh.get('collection_line') %}<p class="start-free-note">{{ sh.collection_line }}</p>{% endif %}
     </div>

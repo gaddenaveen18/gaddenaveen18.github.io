@@ -9,8 +9,15 @@
     <div>
     {% if site.get('book_series_name') %}<p class="series-kicker">A book series · {{ site.book_series_name }}</p>{% endif %}
     <h1>Books</h1>
-    <p class="page-sub books-sub">Short thought experiments to read and to listen to. Each book is also an audiobook.</p>
+    <p class="page-sub books-sub">Short thought experiments to read and to listen to. Each book is also an audiobook, narrated in the author’s digitally recreated voice.</p>
     <p class="books-lead">Different questions. Explore the conversation that interests you.</p>
+    <nav class="chips books-chips" aria-label="On this page">
+      <a class="chip" href="#books">Books</a>
+      {% if live|selectattr('spotify_url', 'defined')|list %}<a class="chip" href="#audio">Audiobooks</a>{% endif %}
+      <a class="chip" href="#start-free">Start free</a>
+      {% if site.get('music_poetry') %}<a class="chip" href="#poetry">Poetry</a>
+      <a class="chip" href="#music">Music</a>{% endif %}
+    </nav>
     </div>
     {{ who_box() }}
     {% if offer %}<aside class="series-more" aria-label="{{ offer.label }}"><span class="series-more-label">{{ offer.label }}</span><p>{{ offer.text }}</p></aside>{% endif %}
@@ -18,10 +25,23 @@
 </section>
 
 {# Every published book, standing on its piece of shelf. Only formats that exist get a link. #}
-<section class="books-featured" aria-label="The books">
+<section class="books-featured" id="books" aria-label="The books">
   <div class="wrap">
     {{ book_rows(live) }}
     <aside class="series-more" aria-label="More books are coming"><span class="series-more-label">The story continues</span><p>More in the <em>Thought Experiments with Naveen Gadde</em> series is on the way. <strong>Bookmark this page</strong> and check back, or <a href="https://gaddenaveen.substack.com/subscribe" rel="noopener">subscribe on Substack</a> to hear when the next book arrives.</p></aside>
+  </div>
+</section>
+
+<section class="books-free" id="audio" aria-labelledby="audio-title">
+  <div class="wrap">
+    <h2 id="audio-title">Audiobooks</h2>
+    <p class="books-free-lead">Listen to the complete books on a walk, a drive or a commute.</p>
+    <ul class="start-rows">
+      {% for s in live if s.get('spotify_url') %}
+      <li class="start-row"><span class="start-name">{{ s.name }}</span>
+        <span class="start-badges"><a class="start-badge is-listen" href="{{ s.spotify_url }}" rel="noopener">Audiobook on Spotify<span class="visually-hidden">: {{ s.name }}</span></a></span></li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
@@ -30,48 +50,49 @@
   <div class="wrap">
     <h2 id="start-free-title">Start free</h2>
     <p class="books-free-lead">Every book has a free summary to read. Some also have one to watch or listen to.</p>
-    <div class="books-free-grid">
-      <div class="books-free-col" id="read-free">
-        <h3>Read free</h3>
-        <ul class="books-free-list">
-          {% for s in live if s.get('parts') or s.get('summary_pdf') %}
-          <li><span class="books-free-name">{{ s.name }}</span>
-            <span class="books-free-links">{% if s.get('parts') %}<a href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read the free summary<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}{% if s.get('parts') and s.get('summary_pdf') %} · {% endif %}{% if s.get('summary_pdf') %}<a href="{{ base }}/assets/{{ s.summary_pdf }}" download>{{ s.get('summary_pdf_label', 'Free PDF') }}<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div class="books-free-col" id="listen-free">
-        <h3>Listen free</h3>
-        <ul class="books-free-list">
-          {% for s in live %}{% if s.get('summary_spotify_url') or s.get('summary_youtube_url') %}
-          <li><span class="books-free-name">{{ s.name }}</span>
-            <span class="books-free-links">{% if s.get('summary_spotify_url') %}<a href="{{ s.summary_spotify_url }}" rel="noopener">Free summary on Spotify<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}{% if s.get('summary_spotify_url') and s.get('summary_youtube_url') %} · {% endif %}{% if s.get('summary_youtube_url') %}<a href="{{ s.summary_youtube_url }}" rel="noopener">{{ s.get('summary_youtube_short', 'Free summary on YouTube') }}<span class="visually-hidden">: {{ s.name }}</span></a>{% endif %}</span></li>
-          {% endif %}{% endfor %}
-        </ul>
-      </div>
-    </div>
+    <span id="read-free"></span><span id="listen-free"></span>
+    <ul class="start-rows">
+      {% for s in live if s.get('parts') %}{% set vh %}<span class="visually-hidden">: {{ s.name }}</span>{% endset %}
+      <li class="start-row"><span class="start-name">{{ s.name }}</span>
+        <span class="start-badges"><a class="start-badge is-read" href="{{ base }}/books-audio/{{ s.slug }}/#summary">Read{{ vh }}</a>
+          {% if s.get('summary_pdf') %}<a class="start-badge" href="{{ base }}/assets/{{ s.summary_pdf }}" download>PDF{{ vh }}</a>{% endif %}
+          {% if s.get('summary_youtube_url') %}<a class="start-badge is-watch" href="{{ s.summary_youtube_url }}" rel="noopener">Watch on YouTube{{ vh }}</a>{% endif %}
+          {% if s.get('summary_spotify_url') %}<a class="start-badge is-listen" href="{{ s.summary_spotify_url }}" rel="noopener">Listen on Spotify{{ vh }}</a>{% endif %}</span></li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
 {# Poetry is part of every book; music appears here only once a piece is released #}
 {% set mp = site.get('music_poetry') %}
 {% if mp %}
-<section class="books-poetry" aria-labelledby="books-poetry-title">
+<section class="books-poetry" id="poetry" aria-labelledby="books-poetry-title">
   <div class="wrap">
-    <h2 id="books-poetry-title">The poetry in the books</h2>
+    <h2 id="books-poetry-title">Poetry</h2>
     <p class="books-poetry-text">{{ mp.intro }}</p>
+    {% set bp = mp.get('poems', [])|selectattr('lines', 'defined')|list|last %}
+    {% if bp %}<blockquote class="books-verse"><p>{{ bp.lines|join('<br>')|safe }}</p><footer>{{ bp.source }}</footer></blockquote>{% endif %}
+    <p class="books-poetry-more"><a class="button quiet" href="{{ base }}/music-poetry/#poetry">Read the poetry</a></p>
+  </div>
+</section>
+<section class="books-poetry" id="music" aria-labelledby="books-music-title">
+  <div class="wrap">
+    <h2 id="books-music-title">Music</h2>
     {% set ft = mp.get('featured') %}
-    {% if ft and ft.get('audio') %}<p class="books-poetry-text"><a href="{{ base }}/music-poetry/#mp-featured-title">Listen to “{{ ft.title }}”</a> <span aria-hidden="true">·</span> <em>{{ ft.subtitle }}</em></p>{% endif %}
+    <ul class="start-rows">
+      {% if ft and ft.get('audio') %}<li class="start-row"><span class="start-name">{{ ft.title }} <span class="start-sub">{{ ft.subtitle }}</span></span>
+        <span class="start-badges"><a class="start-badge is-listen" href="{{ base }}/music-poetry/#mp-featured-title">Listen<span class="visually-hidden">: {{ ft.title }}</span></a></span></li>{% endif %}
+      {% set mv = mp.get('videos') %}{% if mv and mv.get('items') %}<li class="start-row"><span class="start-name">{{ mv.heading }} <span class="start-sub">{{ mv['items']|map(attribute='label')|join(', ') }}</span></span>
+        <span class="start-badges"><a class="start-badge is-watch" href="{{ base }}/music-poetry/#mp-videos-title">Watch<span class="visually-hidden">: {{ mv.heading }}</span></a></span></li>{% endif %}
+    </ul>
     {% for s in live if s.get('music') %}{% if loop.first %}<h3>Music from the books</h3>{% endif %}{{ music_list(s, name=true) }}{% endfor %}
     <p class="books-poetry-more"><a class="button quiet" href="{{ base }}/music-poetry/">Explore Music &amp; Poetry</a></p>
   </div>
 </section>
 {% endif %}
 
-<section class="books-why" aria-labelledby="why-books-title">
+<section class="books-why">
   <div class="wrap">
-    <h2 class="why-books-title" id="why-books-title">Why I Wrote These Books</h2>
-    {% if site.get('books_interests') %}<p class="books-why-text">{{ site.books_interests }}</p>{% endif %}
     {{ reader_invite() }}
   </div>
 </section>

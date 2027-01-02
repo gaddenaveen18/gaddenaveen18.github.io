@@ -1081,3 +1081,28 @@ h2.subscribe-title { letter-spacing: 0; }
 .book-framework { margin: 2.5rem 0; }
 .book-framework-pic img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(25,14,4,.18); }
 .book-framework p { margin: .9rem 0 0; }
+
+/* ---------- Start free: one line per book ---------- */
+.start-rows { list-style: none; margin: 0; padding: .35rem 1.15rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); font-family: var(--sans); }
+.start-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; padding: .7rem 0; }
+.start-row + .start-row { border-top: 1px solid rgba(29,91,143,.2); }
+.start-name { font-weight: 600; }
+.start-badges { display: flex; flex-wrap: wrap; gap: .5rem; }
+.start-badge { display: inline-flex; align-items: center; min-height: 2.1rem; padding: .2rem .85rem; border: 1px solid #51606f; border-radius: 999px; background: #fff; color: #33414f; font-size: .92rem; font-weight: 600; text-decoration: none; }
+.start-badge.is-read { background: #1e7a46; border-color: #1e7a46; color: #fff; }
+.start-badge.is-watch { border-color: #a84a0c; color: #a84a0c; }
+.start-badge.is-listen { border-color: #1f5d99; color: #1f5d99; }
+.start-badge:hover { text-decoration: underline; }
+#read-free, #listen-free, #start-free { scroll-margin-top: 5rem; }
+.start-free-alt { align-self: center; font-family: var(--sans); }
+@media (max-width: 700px) { .start-row { flex-direction: column; align-items: flex-start; } .start-badge { min-height: 2.5rem; } }
+
+/* ---------- Books page: sub-categories at the top ---------- */
+a.chip { text-decoration: none; display: inline-flex; align-items: center; min-height: 2.5rem; box-sizing: border-box; font-size: .98rem; border-color: #51606f; }
+a.chip:hover, a.chip:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.books-chips { margin-top: 1.1rem; }
+#books, #audio, #start-free, #poetry, #music { scroll-margin-top: 5rem; }
+.books-verse { margin: 1.1rem 0; padding: .2rem 0 .2rem 1.1rem; border-left: 3px solid #c28a2a; font: italic 400 1.2rem/1.5 var(--serif); }
+.books-verse p { margin: 0; } .books-verse footer { margin-top: .3rem; font: 400 .92rem/1.4 var(--sans); color: var(--muted); }
+.start-sub { font-weight: 400; color: #4a5867; } .start-sub::before { content: "· "; }
+.books-free + .books-free { padding-top: 0; }
