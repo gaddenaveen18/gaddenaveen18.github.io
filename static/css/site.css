@@ -1175,3 +1175,24 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 .pm-doors .door { border-top: 3px solid #c28a2a; }
 .pm-kind { font: 600 1rem/1.3 var(--sans); color: #92590a; }
 .home-music-by { font-weight: 600; margin-bottom: 0; } .home-music-by + .home-music-note { margin-top: .2rem; }
+
+/* ---------- Homepage hero: one column, the welcome video leads ---------- */
+.cine { padding: 3.25rem 0 2rem; }
+.cine-stage { box-sizing: border-box; width: 100%; max-width: calc(1280px + 4rem); margin: 0 auto; padding: 0 2rem; }
+.cine-kicker { margin: 0 0 1.35rem; text-align: center; font: 600 clamp(.82rem, 1.1vw, 1rem)/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); text-wrap: balance; }
+.cine-video { margin: 0; }
+.cine-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 14px; background: #f3efe6; box-shadow: 0 2px 4px rgba(11,18,38,.08), 0 22px 50px rgba(11,18,38,.18); }
+.cine-text { text-align: center; }
+.cine-lede { margin: 2.75rem auto 0; max-width: 21ch; font: 500 clamp(1.95rem, 4.4vw, 3.5rem)/1.16 var(--serif); font-variation-settings: "opsz" 60; letter-spacing: -.018em; color: var(--ink); text-wrap: balance; }
+.cine-question { margin: 1.15rem 0 0; font: italic 400 clamp(1.1rem, 1.6vw, 1.3rem)/1.45 var(--serif); }
+.cine .who-box { max-width: 46rem; margin: 2.75rem auto 0; text-align: left; }
+.cine-body { max-width: 40rem; margin: 1.75rem auto 0; font-size: 1.1rem; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+.cine .home-thought { margin: 2.75rem auto 0; }
+@media (max-width: 1150px) { .cine-stage { padding: 0 1.5rem; } }
+@media (max-width: 700px) {
+  .cine { padding: 2rem 0 1rem; } .cine-stage { padding: 0 var(--gutter, 1.5rem); } .cine-kicker { margin-bottom: 1rem; letter-spacing: .1em; } .cine-video video { border-radius: 10px; }
+  .cine-lede { margin-top: 1.75rem; } .cine .who-box { margin-top: 2rem; }
+}
+@media (max-width: 700px) { .cine-stage { padding: 0 1.15rem; } }
+@media (min-width: 1000px) { .cine-lede { max-width: 56rem; font-size: 3.15rem; } }
+.cine .home-thought { margin-bottom: 1.5rem; }

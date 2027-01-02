@@ -33,6 +33,29 @@
 </section>
 {% endif %}
 
+{% if site.get('hero_layout') == 'cinematic' and site.get('home_video') %}
+{# One column: identity line, the welcome video, the opening line, then who I am #}
+{% set hv = site.home_video %}{% set accent = site.get('tagline_accent', '') %}
+<section class="cine">
+  <h1 class="visually-hidden">{{ site.author }}</h1>
+  <div class="cine-stage">
+    <p class="cine-kicker">{{ site.roles }}</p>
+    <figure class="cine-video">
+        <video controls playsinline preload="none" width="{{ hv.w }}" height="{{ hv.h }}" poster="{{ base }}/assets/{{ hv.poster }}" aria-label="{{ hv.label }}">
+          <source src="{{ base }}/assets/{{ hv.src }}" type="video/mp4">
+          <a href="{{ base }}/assets/{{ hv.src }}">Watch the welcome video</a>
+        </video>
+    </figure>
+  </div>
+  <div class="wrap cine-text">
+    <p class="cine-lede">{% if accent and accent in site.tagline %}{{ site.tagline.split(accent)[0] }}<em class="lede-accent">{{ accent }}</em>{{ site.tagline.split(accent, 1)[1] }}{% else %}{{ site.tagline }}{% endif %}</p>
+    {% if site.get('home_question') %}<p class="cine-question"><a href="{{ base }}{{ site.home_question.url }}">{{ site.home_question.text }} <span aria-hidden="true">→</span></a></p>{% endif %}
+    {{ who_box() }}
+    {% if site.get('intro_line') %}<p class="cine-body">{{ site.intro_line }}</p>{% endif %}
+    {% if site.get('home_thought') %}{{ thought(site.home_thought) }}{% endif %}
+  </div>
+</section>
+{% else %}
 <section class="intro{% if site.get('photo') %} intro-hero{% endif %}">
   <h1 class="visually-hidden">{{ site.author }}</h1>
   <div class="wrap intro-grid{% if site.get('hero_portrait') %} has-portrait{% elif site.get('journey_image') or (not loop_fw and not site.get('photo')) %} solo{% endif %}">
@@ -122,6 +145,7 @@
     {% endif %}
   </div>
 </section>
+{% endif %}
 
 {% set journey = site.get('journey_image') %}
 {% if journey and site.get('journey_on_home', true) %}
