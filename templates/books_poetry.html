@@ -11,6 +11,6 @@
   <figure class="verse-card"><p>{% for line in lines %}<span class="vl">{{ line }}</span>{% endfor %}</p>{% if poem.get('source') %}<figcaption>{{ poem.source }}</figcaption>{% endif %}</figure>
   {% endfor %}
 </div>
-{{ next_up("Hear the words as music", "/books/music/", mp.get('featured', {}).get('title', '') ~ ", and New Year greetings in three languages." if mp.get('videos') else "") }}
+{{ next_up("Hear the words as music", "/books/music/", mp.get('featured', {}).get('title', '') ~ (", " ~ mp.song.title if mp.get('song') else "") ~ " and New Year greetings in three languages." if mp.get('videos') else "") }}
 </div></section>
 {% endblock %}

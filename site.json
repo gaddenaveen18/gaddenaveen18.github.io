@@ -125,6 +125,15 @@
       "audio_label": "Play A Road Lit by Gratitude (2 minutes 17 seconds)",
       "audio_note": "Narrated in the author’s digitally recreated voice."
     },
+    "song": {
+      "title": "Golden Welcome 2027",
+      "subtitle": "My Telugu New Year song, with the words on screen",
+      "src": "video/golden-welcome-2027-telugu.mp4",
+      "poster": "video/golden-welcome-2027-telugu-poster.jpg",
+      "length": "1 minute 19 seconds",
+      "credit": "రచన: నవీన్ గద్దె · Lyrics by Naveen Gadde. Music created with AI.",
+      "youtube": "https://youtu.be/5lKTm8Gu1AE"
+    },
     "videos": {
       "heading": "New Year 2027",
       "text": "A short New Year greeting, in the three languages I read, write and speak.",

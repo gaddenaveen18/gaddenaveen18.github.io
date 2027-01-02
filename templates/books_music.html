@@ -15,6 +15,19 @@
   {% if ft.get('audio_note') %}<p class="mp-featured-note">{{ ft.audio_note }}</p>{% endif %}
 </section>
 {% endif %}
+{% set sg = mp.get('song') %}
+{% if sg %}
+<section class="music-song" aria-labelledby="mp-song-title">
+  <div class="mp-video"><video controls playsinline preload="none" width="1280" height="720" poster="{{ base }}/assets/{{ sg.poster }}" aria-label="{{ sg.title }}, Telugu song ({{ sg.length }})"><source src="{{ base }}/assets/{{ sg.src }}" type="video/mp4"></video></div>
+  <div>
+    <p class="song-label"><span aria-hidden="true">♪</span> Song · Telugu <span lang="te">పాట</span></p>
+    <h2 class="mp-featured-title" id="mp-song-title">{{ sg.title }}</h2>
+    <p class="mp-featured-sub">{{ sg.subtitle }}</p>
+    <p class="mp-featured-note">{{ sg.credit }}</p>
+    {% if sg.get('youtube') %}<p class="music-song-link"><a class="start-badge is-watch" href="{{ sg.youtube }}" rel="noopener">Watch on YouTube<span class="visually-hidden">: {{ sg.title }}</span></a></p>{% endif %}
+  </div>
+</section>
+{% endif %}
 {% if mp.get('videos') %}{% set nv = mp.videos %}
 <h2 class="doors-title" id="mp-videos-title">{{ nv.heading }}</h2>
 {% if nv.get('text') %}<p class="books-free-lead">{{ nv.text }}</p>{% endif %}
