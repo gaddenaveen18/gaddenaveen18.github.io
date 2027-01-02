@@ -127,7 +127,7 @@
 
 {% macro spine(s, n) %}<a class="bc-spine bc-h{{ n % 3 }}" href="{{ base }}/books-audio/{{ s.slug }}/" tabindex="-1" style="--spine: {{ s.get('spine', '#1a2233') }}; --ink: {{ s.get('spine_ink', '#f6efdf') }}"><span class="spine-title">{{ s.name }}</span><span class="spine-author">Naveen Gadde</span></a>{% endmacro %}
 
-{% macro book_rows(books) %}
+{% macro book_rows(books, level=2) %}
 {# Books page: the shelf shows the covers, the rows below hold the details. Phones show the cover inside each row instead. #}
 {% set half = (books|length + 1) // 2 %}
 <div class="bookcase" aria-hidden="true">
@@ -142,7 +142,7 @@
     <div class="bc-cell bc-plant"><svg viewBox="0 0 140 190" role="presentation"><g fill="#5f8a63"><path d="M68 118C44 100 36 66 46 34c18 20 28 50 26 84z"/><path d="M72 118c0-36 8-70 30-88 6 34-4 68-26 88z" fill="#78a37a"/><path d="M66 120C40 118 18 102 10 78c26 2 48 18 60 42z" fill="#78a37a"/><path d="M76 120c6-24 26-42 54-46-6 26-26 44-54 46z"/><path d="M70 118c-8-30-6-66 2-96 10 30 12 66 2 96z" fill="#8db88c"/></g><path d="M32 118h78l-8 58c-1 6-5 10-11 10H51c-6 0-10-4-11-10z" fill="#f4f1ea"/><path d="M32 118h78l-2 14H34z" fill="#d9d3c6"/></svg></div>
   </div>
 </div>
-<h2 class="doors-title">Pick the question that interests you</h2>
+<h{{ level }} class="doors-title">Pick the question that interests you</h{{ level }}>
 <ul class="doors">
   {% for s in books %}<li><a class="door" href="{{ base }}/books-audio/{{ s.slug }}/"><span class="door-q">{{ s.question }}</span><span class="door-name">{{ s.name }}</span></a></li>
   {% endfor %}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import question_loop, book_shelf, card, subscribe_box, who_box %}
+{% from "_macros.html" import question_loop, book_rows, card, subscribe_box, who_box %}
 {% block header_class %} masthead-map{% endblock %}
 {% block header_extra %}{% if site.get('highlights') %}
 <div class="highlights-band">
@@ -134,6 +134,18 @@
 </section>
 {% endif %}
 
+{% set live = series_list|rejectattr('no_page')|list %}
+{% if live %}
+<section class="home-section home-shelf" aria-labelledby="home-books-title">
+  <div class="wrap">
+    <h2 class="home-title" id="home-books-title">Books</h2>
+    <p class="home-sub">{{ site.book_series_name }}</p>
+    {{ book_rows(live, level=3) }}
+    <p class="home-more"><a class="button rd" href="{{ base }}/books-audio/{{ live[1].slug if live|length > 1 else live[0].slug }}/read/">Read Free</a> <a class="button quiet" href="{{ base }}/books/">Explore the Books</a></p>
+  </div>
+</section>
+{% endif %}
+
 {% if site.get('journey_steps') %}
 <section class="home-section home-go" aria-labelledby="home-journey-title">
   <div class="wrap">
@@ -144,18 +156,6 @@
       <li><a href="{{ base }}{{ o.url }}"><span class="go-role">{{ o.role }}</span><span class="go-title">{{ o.title }}</span><span class="go-text">{{ o.text }}</span></a></li>
       {% endfor %}
     </ol>
-  </div>
-</section>
-{% endif %}
-
-{% set live = series_list|rejectattr('no_page')|list %}
-{% if live %}
-<section class="home-section home-books" aria-labelledby="home-books-title">
-  <div class="wrap">
-    <h2 class="home-title" id="home-books-title">Books</h2>
-    <p class="home-sub">{{ site.book_series_name }}</p>
-    {{ book_shelf(live) }}
-    <p class="home-more"><a class="button rd" href="{{ base }}/books-audio/{{ live[1].slug if live|length > 1 else live[0].slug }}/read/">Read Free</a> <a class="button quiet" href="{{ base }}/books/">Explore the Books</a></p>
   </div>
 </section>
 {% endif %}

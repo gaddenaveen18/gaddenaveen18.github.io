@@ -1162,3 +1162,4 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 .article-head.about-wide, .prose.about-wide { max-width: var(--wrap, 68rem); } .prose.about-wide > * { max-width: 44rem; }
 .subnav + .topic-chips { margin-top: 1.4rem; }
 .next-up + .next-up { margin-top: 1rem; }
+.home-shelf { padding-top: 1rem; } .home-shelf .bookcase { margin-top: 1.5rem; }
