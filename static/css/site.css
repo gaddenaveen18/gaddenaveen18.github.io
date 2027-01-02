@@ -1170,3 +1170,8 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 @media (max-width: 700px) { .music-song { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
 .song-label { margin: 0 0 .4rem; font: 600 1rem/1.3 var(--sans); color: #92590a; }
 .start-badge { font-family: var(--sans); }
+
+.pm-doors { max-width: 52rem; margin: 1.25rem auto 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.pm-doors .door { border-top: 3px solid #c28a2a; }
+.pm-kind { font: 600 1rem/1.3 var(--sans); color: #92590a; }
+.home-music-by { font-weight: 600; margin-bottom: 0; } .home-music-by + .home-music-note { margin-top: .2rem; }

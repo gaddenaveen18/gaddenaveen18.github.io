@@ -26,6 +26,7 @@
       <h2 class="home-music-title" id="home-music-title">{{ home_music.title }}</h2>
       <p class="home-music-sub">{{ home_music.subtitle }}</p>
       <audio controls preload="none" src="{{ base }}/assets/{{ home_music.audio }}" aria-label="{{ home_music.get('audio_label', home_music.title) }}"></audio>
+      <p class="home-music-note home-music-by">Written by Naveen Gadde</p>
       <p class="home-music-note">{{ home_music.get('audio_note', '') }} <a href="{{ base }}/books/music/">More music</a></p>
     </div>
   </div></div>
@@ -142,6 +143,20 @@
     <p class="home-sub">{{ site.book_series_name }}</p>
     {{ book_rows(live, level=3) }}
     <p class="home-more"><a class="button rd" href="{{ base }}/books-audio/{{ live[1].slug if live|length > 1 else live[0].slug }}/read/">Read Free</a> <a class="button quiet" href="{{ base }}/books/">Explore the Books</a></p>
+  </div>
+</section>
+{% endif %}
+
+{% set pm = site.get('music_poetry') %}
+{% if pm and live %}
+<section class="home-section home-pm" aria-labelledby="home-pm-title">
+  <div class="wrap">
+    <h2 class="home-title" id="home-pm-title">Poetry &amp; Music</h2>
+    <p class="home-sub">Some ideas land only when they’re felt.</p>
+    <ul class="doors pm-doors">
+      <li><a class="door" href="{{ base }}/books/poetry/"><span class="pm-kind">Poetry</span><span class="door-q">“The engineer in me builds the question. The poet in me leaves it open.”</span><span class="door-name">Read the poems</span></a></li>
+      <li><a class="door" href="{{ base }}/books/music/"><span class="pm-kind">Music</span><span class="door-q">{% if pm.get('featured') %}{{ pm.featured.title }}{% endif %}{% if pm.get('song') %}, and {{ pm.song.title }}, my Telugu song{% endif %}</span><span class="door-name">Listen to the music</span></a></li>
+    </ul>
   </div>
 </section>
 {% endif %}
