@@ -1204,21 +1204,16 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 @media (max-width: 1000px) { .book-top.has-clip { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .book-clip { max-width: 40rem; } }
 @media (max-width: 700px) { .book-clip video { border-radius: 8px; } }
 
-/* Homepage welcome: name, roles, the welcome video, one line */
-.welcome { padding: 3.5rem 0 1.5rem; }
-.welcome-head { text-align: center; margin-bottom: 2.25rem; }
-.welcome-name { margin: 0; font: 500 clamp(2.4rem, 5.2vw, 3.9rem)/1.08 var(--serif); font-variation-settings: "opsz" 60; letter-spacing: -.02em; color: var(--ink); }
-.welcome-roles { margin: .85rem 0 0; font: 600 clamp(.8rem, 1.1vw, .95rem)/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); text-wrap: balance; }
+/* Homepage welcome: the welcome video (name and roles are on its cover), one line */
+.welcome { padding: 3rem 0 1.5rem; }
 .welcome-line { margin: 2.75rem auto 0; max-width: 34rem; font: 400 clamp(1.25rem, 2.2vw, 1.55rem)/1.5 var(--serif); font-style: italic; color: var(--muted); text-wrap: balance; }
 .welcome .home-thought { margin: 3rem auto 1rem; }
 .welcome-greeting .home-music { padding: 1rem 0 3rem; }
 .welcome-greeting .home-music-card { max-width: 40rem; margin: 0 auto; }
 .welcome-greeting .home-music-art { height: 9.5rem; }
 .welcome-greeting .home-music-body { padding-top: 9rem; }
-@media (max-width: 760px) {
-  .welcome { padding: 2.25rem 0 1rem; }
-  .welcome-head { margin-bottom: 1.5rem; }
-  .welcome-roles { letter-spacing: .1em; }
+@media (max-width: 700px) {
+  .welcome { padding: 1.75rem 0 1rem; }
   .welcome-line { margin-top: 1.9rem; }
   .welcome-greeting .home-music { padding-bottom: 2rem; }
 }
