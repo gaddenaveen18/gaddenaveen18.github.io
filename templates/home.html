@@ -16,8 +16,9 @@
         <figcaption class="home-thought-by">{{ ht.by }}</figcaption>
       </figure>
 {% endmacro %}
+{% set minimal = site.get('home_minimal') %}
 {% set loop_fw = [] if site.get('photo') else frameworks|selectattr('meta.diagram', 'equalto', 'question-loop')|list %}
-{% if home_music %}
+{% macro music_card() %}
 <section class="home-music" aria-labelledby="home-music-title">
   <div class="wrap"><div class="home-music-card">
     <img class="home-music-art" src="{{ base }}/assets/art/fireworks.svg" alt="" width="1040" height="260">
@@ -31,9 +32,32 @@
     </div>
   </div></div>
 </section>
-{% endif %}
+{% endmacro %}
+{% if home_music and not minimal %}{{ music_card() }}{% endif %}
 
-{% if site.get('hero_layout') == 'cinematic' and site.get('home_video') %}
+{% if minimal and site.get('home_video') %}
+{# A personal welcome: name, roles, the welcome video, one line. Books, poetry and music stay one click away in the menu. #}
+{% set hv = site.home_video %}
+<section class="cine welcome">
+  <div class="wrap welcome-head">
+    <h1 class="welcome-name">{{ site.author }}</h1>
+    <p class="welcome-roles">{{ site.roles }}</p>
+  </div>
+  <div class="cine-stage">
+    <figure class="cine-video">
+        <video controls playsinline preload="none" width="{{ hv.w }}" height="{{ hv.h }}" poster="{{ base }}/assets/{{ hv.poster }}" aria-label="{{ hv.label }}">
+          <source src="{{ base }}/assets/{{ hv.src }}" type="video/mp4">
+          <a href="{{ base }}/assets/{{ hv.src }}">Watch the welcome video</a>
+        </video>
+    </figure>
+  </div>
+  <div class="wrap cine-text">
+    <p class="welcome-line">{{ site.get('home_intro', site.tagline) }}</p>
+    {% if site.get('home_thought') %}{{ thought(site.home_thought) }}{% endif %}
+  </div>
+</section>
+{% if home_music %}<div class="welcome-greeting">{{ music_card() }}</div>{% endif %}
+{% elif site.get('hero_layout') == 'cinematic' and site.get('home_video') %}
 {# One column: identity line, the welcome video, the opening line, then who I am #}
 {% set hv = site.home_video %}{% set accent = site.get('tagline_accent', '') %}
 <section class="cine">
@@ -159,7 +183,7 @@
 </section>
 {% endif %}
 
-{% set live = series_list|rejectattr('no_page')|list %}
+{% set live = [] if minimal else series_list|rejectattr('no_page')|list %}
 {% if live %}
 <section class="home-section home-shelf" aria-labelledby="home-books-title">
   <div class="wrap">
@@ -185,7 +209,7 @@
 </section>
 {% endif %}
 
-{% if site.get('journey_steps') %}
+{% if site.get('journey_steps') and not minimal %}
 <section class="home-section home-go" aria-labelledby="home-journey-title">
   <div class="wrap">
     <h2 class="home-title" id="home-journey-title">The Journey of an Idea</h2>
@@ -199,7 +223,9 @@
 </section>
 {% endif %}
 
+{% if not minimal %}
 <section class="home-section home-subscribe">
   <div class="wrap">{{ subscribe_box(tag="h2") }}</div>
 </section>
+{% endif %}
 {% endblock %}
